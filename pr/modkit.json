@@ -21,7 +21,7 @@
       "name": "CareerDay",
       "game": "ff5",
       "title": "Career Day for FINAL FANTASY V Pixel Remaster",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "plugin": {
         "project": "plugin/CareerDayPlugin",
         "files": [

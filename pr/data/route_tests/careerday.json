@@ -1,0 +1,19 @@
+{
+ "_about": "Career Day's route test (gate G8, tools/route_batch.py): on the installed seed, New Game, then the WarpShard from the field item menu to the warp area, and from its stars to each world the seed opens. Made into build/batches/cd-route.json; the run goes in the cd gate after cd-make (the seed it plays).",
+ "mod": "cd",
+ "game": "ff5",
+ "name": "cd-route",
+ "set": {"savesandbox": "C:/Projects/Gamedev/ff6-mod/pr/build/ff5_check/saves"},
+ "minutes": 20,
+ "start": ["titlesettle", "newgame", "until \\[snesev\\] start: New Game on map 240 check logfile",
+           "until done: 120 check snesev status every 2 repeat press action",
+           "until scene field; map 1;(?!.*title window) 90 every 2 repeat press action", "sleep 3",
+           "snesev items", "state"],
+ "start_pass": ["field state Player", "items: 1 item events; content \\d+ \\(SNES item 238\\)"],
+ "legs": [
+  {"id": "warp-area", "about": "the WarpShard (owned from the start) used from the field: Career Day's warp event on the VM takes the party to the warp area", "do": "useitem", "map": 217, "snes_map": 510},
+  {"id": "world-1", "about": "the warp area's world 1 star: back to world 1", "from": "warp-area", "do": "talk e9000", "answer": [0], "map": 1},
+  {"id": "world-2", "about": "the warp area's world 2 star", "from": "warp-area", "do": "talk e9001", "answer": [0], "map": 12},
+  {"id": "world-3", "about": "the warp area's world 3 star", "from": "warp-area", "do": "talk e9002", "answer": [0], "map": 19}
+ ]
+}

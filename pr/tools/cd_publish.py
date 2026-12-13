@@ -34,6 +34,8 @@ PARTS = [
     ("pr/tools", CD_TOOLS),
     ("pr/tests", ["test_cd.py"]),
     ("pr/data", ["career_day.json", "cd_assets.json"]),
+    ("pr/data/route_tests", ["careerday.json"]),              # gate G8: the route test's data
+    ("pr/data/port_check/mod_hooks", ["careerday.json"]),     # gate G2: each hook ported or a known limit
     ("pr/docs", ["ff5-career-day-scope.md"]),
 ]
 
