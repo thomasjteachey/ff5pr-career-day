@@ -13,12 +13,12 @@
   "C0A5A4": {"status": "ported", "what": "event command DE: the seed's reward from slot n", "by": "event_vm.json#pr_ops"},
   "C0A5A6": {"status": "ported", "what": "event command DF: the reward's obtained line", "by": "event_vm.json#pr_ops"},
   "C0A5C2": {"status": "partly", "what": "event command ED: a vehicle shown when flags are set", "reason": "read as a vehicle placement (SetVehicle); the Hiryuu Call / Submarine Key world 2 vehicle writes are not ported"},
-  "C0A580": {"status": "not ported", "what": "event command CC: stores the next warp's destination", "reason": "the event VM has no primitive for it (the command is skipped)"},
+  "C0A580": {"status": "ported", "what": "event command CC: stores the next warp's destination (nothing in this build reads it: its one reader in menu_hook.asm is commented out, so the VM's skip is the whole effect)", "by": "event_dialect.json#ops"},
   "C0A5C0": {"status": "not ported", "what": "event command EC: job setting (random or four-job mode)", "reason": "the VM skips it; the start party's jobs come from the port's New Game event"},
-  "C0A5C4": {"status": "not ported", "what": "event command EE: event flags set on a world warp (Ronka access, vehicles, rift exit)", "reason": "the VM skips it: no primitive yet"},
-  "C0A5C6": {"status": "not ported", "what": "event command EF: the Rift tablet check on a warp", "reason": "the VM skips it: no primitive yet"},
+  "C0A5C4": {"status": "ported", "what": "event command EE: event flags set on a world warp (Ronka access, vehicles, rift exit)", "by": "event_vm.json#bit_cases"},
+  "C0A5C6": {"status": "ported", "what": "event command EF: the Rift tablet check on a warp", "by": "event_vm.json#bit_cases"},
   "C0A5CC": {"status": "not ported", "what": "event command F2: the Phoenix Tower name check", "reason": "the VM skips it: no primitive yet"},
-  "C0046C": {"status": "not ported", "what": "key item locks: a trigger's condition lists swapped for set map/cell spots (KeyItemLockingHook)", "reason": "the port reads trigger conditions only through the trigger's own list; the per-spot swap has no PR equivalent yet"},
+  "C0046C": {"status": "partly", "what": "key item locks: a trigger's condition lists swapped for set map/cell spots (KeyItemLockingHook)", "reason": "the spots' own condition lists are ported (event_vm.json cond_overrides); the Big Bridge (SNES map 316), Solitary Shrine (387) and Phoenix Tower (434) lock cells have no PR trigger object, so those locks don't stop the party yet"},
   "C00654": {"status": "not ported", "what": "entry cells and flags for the world 2 submarine and the Lonka, Falls and Castle rifts (XYCoordinateHook)", "reason": "no PR equivalent yet"},
   "C0061E": {"status": "not ported", "what": "the airship can enter Torna Canal when grounded (CanalAccessFix)", "reason": "vehicle rules are the PR's own"},
   "C02F9C": {"status": "not ported", "what": "Odin's spot gets its own NPC case list (NPC locks)", "reason": "no PR equivalent yet"},
@@ -33,9 +33,9 @@
   "C23F8E": {"status": "not ported", "what": "experience modifier from the seed's reward settings", "reason": "the port uses the PR's own combat and rewards"},
   "C24D27": {"status": "not ported", "what": "ABP x2 / x4 from the seed's reward settings (ABPHook)", "reason": "the port uses the PR's own job progression"},
   "C2EFF0": {"status": "partly", "what": "a magic sword spell given with its shop item (CheckMagicSwordAward)", "reason": "item shops are ported; the shop's extra award is not"},
-  "C2F012": {"status": "partly", "what": "ability and crystal shops sell abilities and jobs (shop award)", "reason": "item shops are ported; ability and job sales are not"},
-  "C2F05B": {"status": "partly", "what": "a shop skips rewards the party already owns", "reason": "item shops are ported; the owned check is not"},
-  "C2F12B": {"status": "partly", "what": "the shop list for ability and crystal shops (ShopHook)", "reason": "item shops are ported; ability and crystal shops are not"},
-  "C2F2BF": {"status": "partly", "what": "magic and ability shop prices from the mod's tables (ReindexShop)", "reason": "item prices are ported; ability and crystal shop prices are not checked"}
+  "C2F012": {"status": "ported", "what": "ability and crystal shops sell abilities and jobs (shop award)", "by": "event_vm.json#ability_shops"},
+  "C2F05B": {"status": "ported", "what": "a shop skips rewards the party already owns", "by": "event_vm.json#ability_shops"},
+  "C2F12B": {"status": "ported", "what": "the shop list for ability and crystal shops (ShopHook)", "by": "event_vm.json#ability_shops"},
+  "C2F2BF": {"status": "ported", "what": "magic and ability shop prices from the mod's tables (ReindexShop)", "by": "event_vm.json#ability_shops"}
  }
 }
