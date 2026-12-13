@@ -1,0 +1,1409 @@
+{
+ "about": "Career Day (Studio Big Bridge, github.com/caerulius/FFVCareerDay, MIT): reward slots and key items, made by tools/career_day_data.py",
+ "reward_slots": [
+  {
+   "idx": 0,
+   "address": 12647090,
+   "style": "event",
+   "area": "Wind Shrine",
+   "description": "Wind Crystal",
+   "original": {
+    "kind": "job",
+    "id": 0
+   }
+  },
+  {
+   "idx": 1,
+   "address": 12647092,
+   "style": "event",
+   "area": "Wind Shrine",
+   "description": "Wind Crystal",
+   "original": {
+    "kind": "job",
+    "id": 13
+   }
+  },
+  {
+   "idx": 2,
+   "address": 12647094,
+   "style": "event",
+   "area": "Wind Shrine",
+   "description": "Wind Crystal",
+   "original": {
+    "kind": "job",
+    "id": 10
+   }
+  },
+  {
+   "idx": 3,
+   "address": 12647096,
+   "style": "event",
+   "area": "Wind Shrine",
+   "description": "Wind Crystal",
+   "original": {
+    "kind": "job",
+    "id": 9
+   }
+  },
+  {
+   "idx": 4,
+   "address": 12647098,
+   "style": "event",
+   "area": "Wind Shrine",
+   "description": "Wind Crystal",
+   "original": {
+    "kind": "job",
+    "id": 1
+   }
+  },
+  {
+   "idx": 5,
+   "address": 12647100,
+   "style": "event",
+   "area": "Wind Shrine",
+   "description": "Wind Crystal",
+   "original": {
+    "kind": "job",
+    "id": 2
+   }
+  },
+  {
+   "idx": 6,
+   "address": 12647102,
+   "style": "event",
+   "area": "Karnak",
+   "description": "Fire Crystal",
+   "original": {
+    "kind": "job",
+    "id": 15
+   }
+  },
+  {
+   "idx": 7,
+   "address": 12647104,
+   "style": "event",
+   "area": "Karnak",
+   "description": "Fire Crystal",
+   "original": {
+    "kind": "job",
+    "id": 17
+   }
+  },
+  {
+   "idx": 8,
+   "address": 12647106,
+   "style": "event",
+   "area": "Karnak",
+   "description": "Fire Crystal",
+   "original": {
+    "kind": "job",
+    "id": 4
+   }
+  },
+  {
+   "idx": 9,
+   "address": 12647108,
+   "style": "event",
+   "area": "Crescent Island",
+   "description": "Black Choco Crystals",
+   "original": {
+    "kind": "job",
+    "id": 18
+   }
+  },
+  {
+   "idx": 10,
+   "address": 12647110,
+   "style": "event",
+   "area": "Crescent Island",
+   "description": "Black Choco Crystals",
+   "original": {
+    "kind": "job",
+    "id": 7
+   }
+  },
+  {
+   "idx": 11,
+   "address": 12647112,
+   "style": "event",
+   "area": "Flying Lonka Ruins",
+   "description": "Earth Crystal",
+   "original": {
+    "kind": "job",
+    "id": 5
+   }
+  },
+  {
+   "idx": 12,
+   "address": 12647114,
+   "style": "event",
+   "area": "Flying Lonka Ruins",
+   "description": "Earth Crystal",
+   "original": {
+    "kind": "job",
+    "id": 3
+   }
+  },
+  {
+   "idx": 13,
+   "address": 12647116,
+   "style": "event",
+   "area": "Flying Lonka Ruins",
+   "description": "Earth Crystal",
+   "original": {
+    "kind": "job",
+    "id": 16
+   }
+  },
+  {
+   "idx": 14,
+   "address": 12647118,
+   "style": "event",
+   "area": "Flying Lonka Ruins",
+   "description": "Earth Crystal",
+   "original": {
+    "kind": "job",
+    "id": 19
+   }
+  },
+  {
+   "idx": 15,
+   "address": 12647120,
+   "style": "event",
+   "area": "Istory Falls",
+   "description": "Leviathan Esper",
+   "original": {
+    "kind": "spell",
+    "id": 85
+   }
+  },
+  {
+   "idx": 16,
+   "address": 12647122,
+   "style": "event",
+   "area": "Karnak",
+   "description": "Titan",
+   "original": {
+    "kind": "spell",
+    "id": 78
+   }
+  },
+  {
+   "idx": 17,
+   "address": 12647124,
+   "style": "event",
+   "area": "Exdeath's Castle",
+   "description": "Carbuncle",
+   "original": {
+    "kind": "spell",
+    "id": 81
+   }
+  },
+  {
+   "idx": 18,
+   "address": 12647126,
+   "style": "event",
+   "area": "Pirate's Cave",
+   "description": "Syldra",
+   "original": {
+    "kind": "spell",
+    "id": 82
+   }
+  },
+  {
+   "idx": 19,
+   "address": 12647128,
+   "style": "event",
+   "area": "Bal Castle",
+   "description": "Odin",
+   "original": {
+    "kind": "spell",
+    "id": 83
+   }
+  },
+  {
+   "idx": 20,
+   "address": 12647130,
+   "style": "event",
+   "area": "Phoenix Tower",
+   "description": "Phoenix",
+   "original": {
+    "kind": "spell",
+    "id": 84
+   }
+  },
+  {
+   "idx": 21,
+   "address": 12647132,
+   "style": "event",
+   "area": "Hiryuu Valley",
+   "description": "Bahamut",
+   "original": {
+    "kind": "spell",
+    "id": 86
+   }
+  },
+  {
+   "idx": 22,
+   "address": 12647134,
+   "style": "event",
+   "area": "Crescent Island",
+   "description": "Life Song",
+   "original": {
+    "kind": "spell",
+    "id": 89
+   }
+  },
+  {
+   "idx": 23,
+   "address": 12647136,
+   "style": "event",
+   "area": "Lix",
+   "description": "Temptation Song at Lix",
+   "original": {
+    "kind": "spell",
+    "id": 26
+   }
+  },
+  {
+   "idx": 24,
+   "address": 12647138,
+   "style": "event",
+   "area": "Istory Falls",
+   "description": "Love Song at Istory",
+   "original": {
+    "kind": "spell",
+    "id": 93
+   }
+  },
+  {
+   "idx": 25,
+   "address": 12647140,
+   "style": "event",
+   "area": "Kelb",
+   "description": "Requiem Song at Kelb",
+   "original": {
+    "kind": "spell",
+    "id": 92
+   }
+  },
+  {
+   "idx": 26,
+   "address": 12647142,
+   "style": "event",
+   "area": "Surgate Castle",
+   "description": "Speed Song at Surgate",
+   "original": {
+    "kind": "spell",
+    "id": 88
+   }
+  },
+  {
+   "idx": 27,
+   "address": 12647144,
+   "style": "event",
+   "area": "Ancient Library",
+   "description": "Magic Song at Ancient Library",
+   "original": {
+    "kind": "spell",
+    "id": 90
+   }
+  },
+  {
+   "idx": 28,
+   "address": 12647146,
+   "style": "event",
+   "area": "Crescent Island",
+   "description": "Power Song from Crescent Town",
+   "original": {
+    "kind": "spell",
+    "id": 87
+   }
+  },
+  {
+   "idx": 29,
+   "address": 12647148,
+   "style": "event",
+   "area": "Crescent Island",
+   "description": "Hero Song from Crescent Town",
+   "original": {
+    "kind": "spell",
+    "id": 91
+   }
+  },
+  {
+   "idx": 30,
+   "address": 12647150,
+   "style": "event",
+   "area": "Fork Tower",
+   "description": "Fork Tower, two Magics",
+   "original": {
+    "kind": "spell",
+    "id": 15
+   }
+  },
+  {
+   "idx": 31,
+   "address": 12647152,
+   "style": "event",
+   "area": "Fork Tower",
+   "description": "Fork Tower, two Magics",
+   "original": {
+    "kind": "spell",
+    "id": 16
+   }
+  },
+  {
+   "idx": 32,
+   "address": 12647154,
+   "style": "event",
+   "area": "Great Trench",
+   "description": "Meteo",
+   "original": {
+    "kind": "spell",
+    "id": 69
+   }
+  },
+  {
+   "idx": 33,
+   "address": 12647156,
+   "style": "event",
+   "area": "Wind Shrine",
+   "description": "5 potions (from NPC)",
+   "original": {
+    "kind": "item",
+    "id": 224,
+    "count": 5
+   }
+  },
+  {
+   "idx": 34,
+   "address": 12647158,
+   "style": "event",
+   "area": "Pirate's Cave",
+   "description": "8 potions (from NPC)",
+   "original": {
+    "kind": "item",
+    "id": 224,
+    "count": 8
+   }
+  },
+  {
+   "idx": 35,
+   "address": 12647160,
+   "style": "event",
+   "area": "Tycoon Castle",
+   "description": "Chancellor at Tycoon",
+   "original": {
+    "kind": "item",
+    "id": 59
+   }
+  },
+  {
+   "idx": 36,
+   "address": 12647162,
+   "style": "event",
+   "area": "North Mountain",
+   "description": "Magisa & Forza",
+   "original": {
+    "kind": "item",
+    "id": 140
+   }
+  },
+  {
+   "idx": 37,
+   "address": 12647164,
+   "style": "event",
+   "area": "Kelb",
+   "description": "CornaJar at Kelb",
+   "original": {
+    "kind": "item",
+    "id": 197
+   }
+  },
+  {
+   "idx": 38,
+   "address": 12647166,
+   "style": "event",
+   "area": "Rugor",
+   "description": "Ribbon from girl in Rugor",
+   "original": {
+    "kind": "item",
+    "id": 149
+   }
+  },
+  {
+   "idx": 39,
+   "address": 12647170,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 11
+   }
+  },
+  {
+   "idx": 40,
+   "address": 12647172,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 74
+   }
+  },
+  {
+   "idx": 41,
+   "address": 12647174,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 21
+   }
+  },
+  {
+   "idx": 42,
+   "address": 12647176,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 78
+   }
+  },
+  {
+   "idx": 43,
+   "address": 12647178,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 81
+   }
+  },
+  {
+   "idx": 44,
+   "address": 12647180,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 31
+   }
+  },
+  {
+   "idx": 45,
+   "address": 12647182,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 47
+   }
+  },
+  {
+   "idx": 46,
+   "address": 12647184,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 55
+   }
+  },
+  {
+   "idx": 47,
+   "address": 12647186,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 39
+   }
+  },
+  {
+   "idx": 48,
+   "address": 12647188,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 61
+   }
+  },
+  {
+   "idx": 49,
+   "address": 12647190,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 12
+   }
+  },
+  {
+   "idx": 50,
+   "address": 12647192,
+   "style": "event",
+   "area": "Kuzar",
+   "description": "12 Kuzar Events",
+   "original": {
+    "kind": "item",
+    "id": 69
+   }
+  },
+  {
+   "idx": 51,
+   "address": 12647194,
+   "style": "event",
+   "area": "Walse",
+   "description": "Shiva",
+   "original": {
+    "kind": "spell",
+    "id": 75
+   }
+  },
+  {
+   "idx": 52,
+   "address": 12647196,
+   "style": "event",
+   "area": "Ancient Library",
+   "description": "Ifrit",
+   "original": {
+    "kind": "spell",
+    "id": 77
+   }
+  },
+  {
+   "idx": 53,
+   "address": 12647198,
+   "style": "event",
+   "area": "Walse",
+   "description": "Water Crystal",
+   "original": {
+    "kind": "job",
+    "id": 5
+   }
+  },
+  {
+   "idx": 54,
+   "address": 12647200,
+   "style": "event",
+   "area": "Walse",
+   "description": "Water Crystal",
+   "original": {
+    "kind": "job",
+    "id": 6
+   }
+  },
+  {
+   "idx": 55,
+   "address": 12647202,
+   "style": "event",
+   "area": "Walse",
+   "description": "Water Crystal",
+   "original": {
+    "kind": "job",
+    "id": 8
+   }
+  },
+  {
+   "idx": 56,
+   "address": 12647204,
+   "style": "event",
+   "area": "Walse",
+   "description": "Water Crystal",
+   "original": {
+    "kind": "job",
+    "id": 11
+   }
+  },
+  {
+   "idx": 57,
+   "address": 12647206,
+   "style": "event",
+   "area": "Walse",
+   "description": "Water Crystal",
+   "original": {
+    "kind": "job",
+    "id": 12
+   }
+  },
+  {
+   "idx": 58,
+   "address": 12647208,
+   "style": "event",
+   "area": "Mua",
+   "description": "Brave Blade",
+   "original": {
+    "kind": "item",
+    "id": 97
+   }
+  },
+  {
+   "idx": 59,
+   "address": 12647210,
+   "style": "event",
+   "area": "Mua",
+   "description": "Chicken Knife",
+   "original": {
+    "kind": "item",
+    "id": 99
+   }
+  },
+  {
+   "idx": 60,
+   "address": 12647212,
+   "style": "event",
+   "area": "Tycoon Castle",
+   "description": "Tycoon Castle Cabin",
+   "original": {
+    "kind": "item",
+    "id": 241
+   }
+  },
+  {
+   "idx": 61,
+   "address": 12647214,
+   "style": "event",
+   "area": "Tycoon Castle",
+   "description": "Tycoon Castle Cabin",
+   "original": {
+    "kind": "item",
+    "id": 241
+   }
+  },
+  {
+   "idx": 62,
+   "address": 12647216,
+   "style": "event",
+   "area": "Walse",
+   "description": "Walse Tower Chest",
+   "original": {
+    "name": "GoGo"
+   }
+  },
+  {
+   "idx": 63,
+   "address": 12647218,
+   "style": "event",
+   "area": "Pyramid",
+   "description": "Pyramid Top",
+   "original": {
+    "name": "Pyramid Tablet"
+   }
+  },
+  {
+   "idx": 64,
+   "address": 12647220,
+   "style": "event",
+   "area": "Istory Falls",
+   "description": "Toad Event",
+   "original": {
+    "kind": "spell",
+    "id": 41
+   }
+  },
+  {
+   "idx": 65,
+   "address": 12647222,
+   "style": "event",
+   "area": "Mua",
+   "description": "Aegis Shield Chest",
+   "original": {
+    "kind": "item",
+    "id": 134
+   }
+  },
+  {
+   "idx": 66,
+   "address": 12647224,
+   "style": "event",
+   "area": "Carwen",
+   "description": "Lone Wolf Barrel",
+   "original": {
+    "kind": "item",
+    "id": 241
+   }
+  },
+  {
+   "idx": 67,
+   "address": 12647226,
+   "style": "event",
+   "area": "Bal Castle",
+   "description": "Lone Wolf Chest",
+   "original": {
+    "kind": "item",
+    "id": 77
+   }
+  },
+  {
+   "idx": 68,
+   "address": 12647228,
+   "style": "event",
+   "area": "Bal Castle",
+   "description": "Moat Item",
+   "original": {
+    "kind": "item",
+    "id": 18
+   }
+  },
+  {
+   "idx": 69,
+   "address": 12647230,
+   "style": "event",
+   "area": "Bal Castle",
+   "description": "Shop Backdoor",
+   "original": {
+    "kind": "item",
+    "id": 73
+   }
+  },
+  {
+   "idx": 70,
+   "address": 12647232,
+   "style": "event",
+   "area": "Istory Falls",
+   "description": "Top of the Falls",
+   "original": {
+    "kind": "item",
+    "id": 239
+   }
+  },
+  {
+   "idx": 323,
+   "address": 12647280,
+   "style": "key",
+   "area": "Ancient Library",
+   "description": "Byblos",
+   "original": null
+  },
+  {
+   "idx": 324,
+   "address": 12647282,
+   "style": "key",
+   "area": "Wind Shrine",
+   "description": "WingRaptor",
+   "original": null
+  },
+  {
+   "idx": 325,
+   "address": 12647284,
+   "style": "key",
+   "area": "Torna Canal",
+   "description": "Karlabos",
+   "original": null
+  },
+  {
+   "idx": 326,
+   "address": 12647286,
+   "style": "key",
+   "area": "Ship Graveyard",
+   "description": "Siren",
+   "original": null
+  },
+  {
+   "idx": 327,
+   "address": 12647288,
+   "style": "key",
+   "area": "North Mountain",
+   "description": "Magisa & Forza",
+   "original": null
+  },
+  {
+   "idx": 328,
+   "address": 12647290,
+   "style": "key",
+   "area": "Walse Tower",
+   "description": "Galura",
+   "original": null
+  },
+  {
+   "idx": 329,
+   "address": 12647292,
+   "style": "key",
+   "area": "Steamship",
+   "description": "LiquiFlame",
+   "original": null
+  },
+  {
+   "idx": 330,
+   "address": 12647294,
+   "style": "key",
+   "area": "Karnak",
+   "description": "Sergeant & DeathClaw",
+   "original": null
+  },
+  {
+   "idx": 331,
+   "address": 12647296,
+   "style": "key",
+   "area": "Desert of Shifting Sands",
+   "description": "Sandworm",
+   "original": null
+  },
+  {
+   "idx": 332,
+   "address": 12647298,
+   "style": "key",
+   "area": "Tycoon Meteor",
+   "description": "AdamanTiMi",
+   "original": null
+  },
+  {
+   "idx": 333,
+   "address": 12647300,
+   "style": "key",
+   "area": "Flying Lonka Ruins",
+   "description": "Sol Cannon",
+   "original": null
+  },
+  {
+   "idx": 334,
+   "address": 12647302,
+   "style": "key",
+   "area": "Flying Lonka Ruins",
+   "description": "ArchaeAvis",
+   "original": null
+  },
+  {
+   "idx": 335,
+   "address": 12647304,
+   "style": "key",
+   "area": "Lonka Meteor",
+   "description": "Chim.Brain",
+   "original": null
+  },
+  {
+   "idx": 336,
+   "address": 12647306,
+   "style": "key",
+   "area": "Walse Meteor",
+   "description": "Puroboros",
+   "original": null
+  },
+  {
+   "idx": 337,
+   "address": 12647308,
+   "style": "key",
+   "area": "Karnak Meteor",
+   "description": "Titan",
+   "original": null
+  },
+  {
+   "idx": 338,
+   "address": 12647350,
+   "style": "key",
+   "area": "Ancient Library",
+   "description": "Ifrit",
+   "original": null
+  },
+  {
+   "idx": 339,
+   "address": 12647352,
+   "style": "key",
+   "area": "Walse Kingdom",
+   "description": "Shiva",
+   "original": null
+  },
+  {
+   "idx": 340,
+   "address": 12647354,
+   "style": "key",
+   "area": "Catapult",
+   "description": "Crayclaw",
+   "original": null
+  },
+  {
+   "idx": 341,
+   "address": 12647310,
+   "style": "key",
+   "area": "Exdeath's Castle",
+   "description": "Gilgamesh 1",
+   "original": null
+  },
+  {
+   "idx": 342,
+   "address": 12647312,
+   "style": "key",
+   "area": "Big Bridge",
+   "description": "Gilgamesh 2",
+   "original": null
+  },
+  {
+   "idx": 343,
+   "address": 12647314,
+   "style": "key",
+   "area": "Moogle Waterway",
+   "description": "Tyrasaurus",
+   "original": null
+  },
+  {
+   "idx": 344,
+   "address": 12647316,
+   "style": "key",
+   "area": "Bal Castle",
+   "description": "Abductor",
+   "original": null
+  },
+  {
+   "idx": 345,
+   "address": 12647318,
+   "style": "key",
+   "area": "Hiryuu Valley",
+   "description": "HiryuuPlant",
+   "original": null
+  },
+  {
+   "idx": 346,
+   "address": 12647320,
+   "style": "key",
+   "area": "Zeza Fleet",
+   "description": "Gilgamesh 3 & Enkidou",
+   "original": null
+  },
+  {
+   "idx": 347,
+   "address": 12647322,
+   "style": "key",
+   "area": "Barrier Tower",
+   "description": "Atmos",
+   "original": null
+  },
+  {
+   "idx": 348,
+   "address": 12647324,
+   "style": "key",
+   "area": "Mua Forest",
+   "description": "Guardians",
+   "original": null
+  },
+  {
+   "idx": 349,
+   "address": 12647326,
+   "style": "key",
+   "area": "Exdeath's Castle",
+   "description": "Carbunkle",
+   "original": null
+  },
+  {
+   "idx": 350,
+   "address": 12647328,
+   "style": "key",
+   "area": "Exdeath's Castle",
+   "description": "Gilgamesh 4",
+   "original": null
+  },
+  {
+   "idx": 351,
+   "address": 12647330,
+   "style": "key",
+   "area": "Tule Pass",
+   "description": "Antlion",
+   "original": null
+  },
+  {
+   "idx": 352,
+   "address": 12647332,
+   "style": "key",
+   "area": "Pyramid",
+   "description": "Merugene",
+   "original": null
+  },
+  {
+   "idx": 353,
+   "address": 12647334,
+   "style": "key",
+   "area": "Bal Castle",
+   "description": "Odin",
+   "original": null
+  },
+  {
+   "idx": 354,
+   "address": 12647336,
+   "style": "key",
+   "area": "Great Trench",
+   "description": "Triton, Neregeid & Phobos",
+   "original": null
+  },
+  {
+   "idx": 355,
+   "address": 12647338,
+   "style": "key",
+   "area": "Fork Tower",
+   "description": "Omniscient",
+   "original": null
+  },
+  {
+   "idx": 356,
+   "address": 12647340,
+   "style": "key",
+   "area": "Fork Tower",
+   "description": "Minotauros",
+   "original": null
+  },
+  {
+   "idx": 357,
+   "address": 12647342,
+   "style": "key",
+   "area": "Istory Falls",
+   "description": "Leviathan",
+   "original": null
+  },
+  {
+   "idx": 358,
+   "address": 12647344,
+   "style": "key",
+   "area": "Solitary Island",
+   "description": "Stalker",
+   "original": null
+  },
+  {
+   "idx": 359,
+   "address": 12647346,
+   "style": "key",
+   "area": "Walse Tower",
+   "description": "GoGo",
+   "original": null
+  },
+  {
+   "idx": 360,
+   "address": 12647348,
+   "style": "key",
+   "area": "North Mountain",
+   "description": "Bahamut",
+   "original": null
+  }
+ ],
+ "key_items": {
+  "0": {
+   "name": "Walse Tower Key",
+   "bit": [
+    2634,
+    128
+   ],
+   "ram": [
+    [
+     "clear",
+     2663,
+     32
+    ],
+    [
+     "set",
+     2664,
+     1
+    ]
+   ]
+  },
+  "1": {
+   "name": "Steamship Key",
+   "bit": [
+    2634,
+    64
+   ],
+   "ram": []
+  },
+  "2": {
+   "name": "Ifrit's Fire",
+   "bit": [
+    2634,
+    32
+   ],
+   "ram": [
+    [
+     "set",
+     2617,
+     1
+    ],
+    [
+     "set",
+     2617,
+     2
+    ],
+    [
+     "clear",
+     2694,
+     127
+    ]
+   ]
+  },
+  "3": {
+   "name": "Sandworm Bait",
+   "bit": [
+    2634,
+    16
+   ],
+   "ram": [
+    [
+     "set",
+     2587,
+     8
+    ]
+   ]
+  },
+  "4": {
+   "name": "Big Bridge Key",
+   "bit": [
+    2634,
+    8
+   ],
+   "ram": []
+  },
+  "5": {
+   "name": "Hiryuu Call",
+   "bit": [
+    2634,
+    4
+   ],
+   "ram": [],
+   "world_writes": [
+    {
+     "world": 2,
+     "writes": [
+      [
+       2789,
+       44
+      ],
+      [
+       2790,
+       0
+      ],
+      [
+       2791,
+       172
+      ],
+      [
+       2792,
+       165
+      ]
+     ]
+    }
+   ]
+  },
+  "6": {
+   "name": "Submarine Key",
+   "bit": [
+    2634,
+    2
+   ],
+   "ram": [],
+   "world_writes": [
+    {
+     "world": 2,
+     "writes": [
+      [
+       2793,
+       48
+      ],
+      [
+       2794,
+       0
+      ],
+      [
+       2795,
+       173
+      ],
+      [
+       2796,
+       165
+      ]
+     ]
+    }
+   ]
+  },
+  "7": {
+   "name": "Anti Barrier",
+   "bit": [
+    2634,
+    1
+   ],
+   "ram": [
+    [
+     "clear",
+     2591,
+     64
+    ]
+   ]
+  },
+  "8": {
+   "name": "Bracelet",
+   "bit": [
+    2635,
+    128
+   ],
+   "ram": [
+    [
+     "set",
+     2620,
+     32
+    ]
+   ]
+  },
+  "11": {
+   "name": "Pyramid Page",
+   "bit": [
+    2635,
+    16
+   ],
+   "ram": []
+  },
+  "12": {
+   "name": "Shrine Page",
+   "bit": [
+    2635,
+    8
+   ],
+   "ram": []
+  },
+  "13": {
+   "name": "Trench Page",
+   "bit": [
+    2635,
+    4
+   ],
+   "ram": []
+  },
+  "14": {
+   "name": "Falls Page",
+   "bit": [
+    2635,
+    2
+   ],
+   "ram": []
+  },
+  "18": {
+   "name": "Mirage Radar",
+   "bit": [
+    2636,
+    32
+   ],
+   "ram": [
+    [
+     "set",
+     2583,
+     16
+    ],
+    [
+     "set",
+     2583,
+     32
+    ]
+   ]
+  },
+  "21": {
+   "name": "Adamantite",
+   "bit": [
+    2636,
+    4
+   ],
+   "ram": [
+    [
+     "set",
+     2643,
+     4
+    ],
+    [
+     "set",
+     2735,
+     1
+    ]
+   ]
+  },
+  "22": {
+   "name": "Moogle Suit",
+   "bit": [
+    2636,
+    2
+   ],
+   "ram": [
+    [
+     "set",
+     2617,
+     16
+    ]
+   ]
+  },
+  "24": {
+   "name": "Elder Branch",
+   "bit": [
+    2637,
+    128
+   ],
+   "ram": [
+    [
+     "set",
+     2594,
+     2
+    ]
+   ]
+  },
+  "26": {
+   "name": "1st Tablet",
+   "bit": [
+    2637,
+    32
+   ],
+   "ram": [
+    [
+     "set",
+     2596,
+     8
+    ]
+   ]
+  },
+  "27": {
+   "name": "2nd Tablet",
+   "bit": [
+    2637,
+    16
+   ],
+   "ram": [
+    [
+     "set",
+     2597,
+     64
+    ]
+   ]
+  },
+  "28": {
+   "name": "3rd Tablet",
+   "bit": [
+    2637,
+    8
+   ],
+   "ram": [
+    [
+     "set",
+     2598,
+     2
+    ]
+   ]
+  },
+  "29": {
+   "name": "4th Tablet",
+   "bit": [
+    2637,
+    4
+   ],
+   "ram": [
+    [
+     "set",
+     2598,
+     8
+    ]
+   ]
+  }
+ }
+}

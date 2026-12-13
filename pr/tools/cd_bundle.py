@@ -1,0 +1,186 @@
+"""Build what the Career Day plugin needs besides its DLL: the seed generator a player runs in game (Python, Career
+Day's own generator, our porter, the data it reads), with no ROM and none of the PR's files.
+
+  .venv/Scripts/python tools/cd_bundle.py [OUT_DIR] [--check]   (default pr/build/CareerDay)
+
+OUT_DIR/plugin/  -> BepInEx/CareerDay/ (the plugin's data folder)
+  generator/python/       CPython copied from this PC's install (gen_bundle; no download); no pandas or numpy:
+                          tools/cd_seed.py stands in for them (the website's options never call them)
+  generator/tools/        the porter: the scripts cd_seed.py and cd_gamedata.py need (gen_bundle.copy_tools)
+  generator/careerday/    Career Day's generator (bigbridge-web/careerdayapi; MIT, LICENSE.txt): its modules,
+                          local-config.ini, tables/ and portal_boss_ai/ (what a seed reads); no server, GUI or tests
+  generator/data/         cd_base.bin (tools/cd_basedata.py: the tables the port reads, no code, no RPGe text),
+                          cd_assets.json (the same tool: where those tables and texts are and how the text is
+                          encoded, in the kit's own asset-table form: none of the disassembly's files ship) and the
+                          porter's correspondence tables (idmap, line map, song map, names, tile alignment)
+  generator/vanilla/      the PR files the port reads: left out of the zip, made on the player's machine from their
+                          own game (cd_gamedata.py setup; gamedata.json lists them)
+  generator/bundle.json   written last: {"mod", "built"}
+
+--check: a seed made and ported with the bundled Python alone (a fresh environment, no ROM), compared file by file
+with the project's port of the same seed from the ROMs.
+"""
+import datetime
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PR = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+try:
+    import kitpath  # noqa: E402,F401  (the kit's tools: the public repository's kit/ submodule)
+except ImportError:
+    pass
+import gen_bundle as GB  # noqa: E402
+
+OUT = os.path.join(PR, "build", "CareerDay")
+ENTRY_TOOLS = ["cd_seed", "cd_gamedata", "cd_basedata", "port_ff5"]
+OTHER_MODS = {"bnw_plugin_data", "port_bnw", "profile_bnw", "wc_seed", "wc_live", "wc_run", "wc_romfree",
+              "wc_basedata", "wc_gamedata", "wc_bundle", "wc_events", "bc_seed", "bc_live", "bc_gamedata", "bc_bundle"}
+GEN_SKIP_FILES = ["server.py", "boss_testing.py", "log_analyzer.py", "ram_watch_util_supplement.py", "convert_script.py",
+                  "*backup*.py", "*.exe", "*.sfc", "*.smc", "*.log"]
+GEN_DIRS = ["tables", "portal_boss_ai"]
+DATA = ["ff5_idmap.json", "ff5_line_map.json", "ff5_song_map.json", "ff5_names.json", "snes_tile_alignment_ff5.json"]
+TRACE_SEEDS = ["12345", "777", "4242"]
+
+
+def careerday(dst):
+    import cd_seed
+    src = cd_seed.GENERATOR
+    os.makedirs(dst, exist_ok=True)
+    import fnmatch
+    for f in sorted(os.listdir(src)):
+        p = os.path.join(src, f)
+        if os.path.isfile(p) and (f.endswith(".py") or f == "local-config.ini") and \
+                not any(fnmatch.fnmatch(f, x) for x in GEN_SKIP_FILES):
+            shutil.copy2(p, os.path.join(dst, f))
+    for d in GEN_DIRS:
+        GB.copytree(os.path.join(src, d), os.path.join(dst, d), skip_dirs={"__pycache__"})
+    lic = os.path.join(src, "..", "..", "LICENSE")
+    shutil.copy2(lic, os.path.join(dst, "LICENSE.txt"))
+
+
+def traced_inputs(work):
+    """(PR files, disassembly files) a seed's ROM-free port opens, over a few seeds (an audit hook)"""
+    code = r"""
+import os, sys, json
+sys.path.insert(0, sys.argv[1])
+seen = set()
+def hook(ev, args):
+    if ev == "open" and isinstance(args[0], str):
+        seen.add(os.path.abspath(args[0]))
+sys.addaudithook(hook)
+import cd_seed, cd_basedata
+for s in sys.argv[3:]:
+    out = os.path.join(sys.argv[2], s)
+    os.makedirs(out, exist_ok=True)
+    patch, _, _ = cd_seed.generate(s, cd_seed.options_from([]))
+    with open(os.path.join(out, "cd_seed.asm"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(patch)
+    cd_basedata.port_romfree(os.path.join(out, "cd_seed.asm"), "CdTrace", os.path.join(out, "port"))
+print(json.dumps(sorted(seen)))
+"""
+    p = subprocess.run([sys.executable, "-c", code, HERE, work, *TRACE_SEEDS], cwd=PR, capture_output=True, text=True,
+                       encoding="utf-8")
+    if p.returncode:
+        raise SystemExit(f"bundle: tracing the port failed: {p.stderr[-1500:]}")
+    seen = json.loads(p.stdout.strip().splitlines()[-1])
+    from prkit import games
+    van = os.path.abspath(games.get("ff5").vanilla)
+    disasm = os.path.abspath(os.path.join(PR, "build", "ff5-disasm"))
+    pr_files = sorted(os.path.relpath(f, van) for f in seen if f.startswith(van + os.sep) and os.path.isfile(f))
+    dis = sorted(os.path.relpath(f, disasm) for f in seen if f.startswith(disasm + os.sep) and os.path.isfile(f))
+    return pr_files, dis
+
+
+def build(out=OUT):
+    t0 = time.time()
+    from prkit import games
+    plugin = os.path.join(out, "plugin")
+    magicite = os.path.join(out, "magicite", "CareerDay")
+    shutil.rmtree(out, ignore_errors=True)
+    gen = os.path.join(plugin, "generator")
+    notes = [GB.python_runtime(os.path.join(gen, "python"))]
+    needed, total = GB.copy_tools(os.path.join(gen, "tools"), ENTRY_TOOLS, OTHER_MODS)
+    notes.append(f"{len(needed)} of {total} tool scripts")
+    careerday(os.path.join(gen, "careerday"))
+    os.makedirs(os.path.join(gen, "data"), exist_ok=True)
+    import cd_basedata
+    if not os.path.exists(cd_basedata.PATH):
+        raise SystemExit("bundle: no data/cd_base.bin: python tools/cd_basedata.py build (and check)")
+    for f in DATA + [os.path.basename(cd_basedata.PATH), os.path.basename(cd_basedata.ASSETS)]:
+        shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
+    pr_files, dis = traced_inputs(os.path.join(out, "trace"))
+    shutil.rmtree(os.path.join(out, "trace"), ignore_errors=True)
+    van = games.get("ff5").vanilla
+    for rel in pr_files:
+        dst = os.path.join(gen, "vanilla", rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(os.path.join(van, rel), dst)
+    if dis:   # the ROM-free port reads the asset table (cd_assets.json); its guard refuses the disassembly's files
+        raise SystemExit(f"bundle: the port opened {len(dis)} disassembly files: {dis[:4]}")
+    notes.append(f"{len(pr_files)} PR files ({GB.size(os.path.join(gen, 'vanilla')) >> 20} MB, made on the player's "
+                 f"machine), no disassembly files")
+    GB.precompile(gen, ["python/Lib", "careerday", "tools"])
+    import cd_gamedata
+    os.makedirs(magicite, exist_ok=True)
+    manifest = cd_gamedata.make_recipe(gen, plugin, magicite)
+    with open(os.path.join(gen, "vanilla", cd_gamedata.MARK), "w", encoding="utf-8") as f:
+        f.write(manifest["id"])
+    notes.append(f"gamedata.json: {len(manifest['files'])} game files for a player's setup")
+    GB.no_roms(out)
+    with open(os.path.join(gen, "bundle.json"), "w", encoding="utf-8") as f:
+        json.dump({"mod": "CareerDay",
+                   "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, f)
+    parts = {n: GB.size(os.path.join(gen, n)) >> 20 for n in os.listdir(gen) if os.path.isdir(os.path.join(gen, n))}
+    print(f"bundle: {'; '.join(notes)}; generator {GB.size(gen) >> 20} MB {parts}; {time.time() - t0:.0f} s -> {out}")
+
+
+def check(out, seed="20261213"):
+    """A seed made and ported with the bundled Python alone = the project's ROM port of the same seed."""
+    gen = os.path.join(out, "plugin", "generator")
+    py = os.path.join(gen, "python", "python.exe")
+    dest = os.path.join(out, "check_seed")
+    shutil.rmtree(dest, ignore_errors=True)
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHON", "VIRTUAL_ENV"))}
+    env["PYTHONIOENCODING"] = "utf-8"
+    t = time.time()
+    p = subprocess.run([py, "-I", "-B", os.path.join(gen, "tools", "cd_seed.py"), "--seed", seed, "--out", dest,
+                        "--port", os.path.join(dest, "port"), "--name", "CdBundleCheck"],
+                       cwd=os.path.join(gen, "tools"), env=env, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")
+    print("\n".join(p.stdout.strip().splitlines()[-2:]) if p.returncode == 0 else p.stdout[-500:] + p.stderr[-1500:])
+    took = time.time() - t
+    ok = p.returncode == 0
+    if ok:
+        import cd_basedata
+        import snes_patch as SP
+        van, base = cd_basedata._roms()
+        mine = os.path.join(out, "check_project")
+        cd_basedata._port(SP.load(os.path.join(dest, "cd_seed.asm"), van, base=base), "CdBundleCheck", van, mine)
+        a, b = cd_basedata.manifest(mine), cd_basedata.manifest(os.path.join(dest, "port"))
+        diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+        print(f"bundle parity: {len(a)} files, " + ("the project's ROM port, every one" if not diff else
+                                                     f"{len(diff)} differ: {', '.join(diff[:6])}"))
+        ok = not diff
+        if ok:
+            shutil.rmtree(mine, ignore_errors=True)
+    print(f"bundle check: {'ok' if ok else 'FAILED (kept: check_seed, check_project)'} (seed + port {took:.1f} s)")
+    if ok:
+        shutil.rmtree(dest, ignore_errors=True)
+    GB.clean_bytecode(os.path.join(gen, "tools"))
+    return ok
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    out = os.path.abspath(args[0]) if args else OUT
+    if "--check-only" not in sys.argv:
+        build(out)
+    if ("--check" in sys.argv or "--check-only" in sys.argv) and not check(out):
+        sys.exit(1)

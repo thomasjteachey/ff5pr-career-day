@@ -1,0 +1,233 @@
+{
+ "style": "colon",
+ "version": "0.1.0",
+ "flags": {
+  "place_all_rewards": {
+   "label": "Place all rewards",
+   "help": "Every unique ability, item and spell is somewhere at least once.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "enforce_all_jobs": {
+   "label": "Enforce all jobs",
+   "help": "Every job crystal is placed (harder seeds). Needs Place all rewards.",
+   "port": "yes",
+   "type": "bool",
+   "requires": [
+    {
+     "place_all_rewards": "true"
+    }
+   ]
+  },
+  "tiering_config": {
+   "label": "Reward tiering",
+   "help": "Rewards follow tiers of value, better ones later.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "tiering_percentage": {
+   "label": "Overflow percent",
+   "help": "Chance that a reward comes from a higher tier.",
+   "port": "yes",
+   "type": "int",
+   "default": "5",
+   "min": 0,
+   "max": 100
+  },
+  "tiering_threshold": {
+   "label": "Overflow tiers",
+   "help": "How many tiers up an overflow may reach.",
+   "port": "yes",
+   "type": "int",
+   "default": "1",
+   "min": 1,
+   "max": 10
+  },
+  "key_items_in_mib": {
+   "label": "Key items in monster boxes",
+   "help": "Some key items wait in monster-in-a-box chests.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "trapped_chests": {
+   "label": "Random trapped chests",
+   "help": "Trapped chests hold random encounters.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "hints_flag": {
+   "label": "Hints",
+   "help": "Fifteen townspeople give hints to where rewards are.",
+   "port": "partly",
+   "type": "bool"
+  },
+  "default_abilities": {
+   "label": "Random starting abilities",
+   "help": "Each job's own ability slots are random.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "learning_abilities": {
+   "label": "Random job abilities",
+   "help": "The abilities each job learns by level are shuffled among all jobs'.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "free_shops": {
+   "label": "Free shops",
+   "help": "Everything in every shop costs nothing.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "music_randomization": {
+   "label": "Random music",
+   "help": "The songs are shuffled.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "exp_mult": {
+   "label": "EXP multiplier",
+   "help": "Battle EXP x1, x2 or x4.",
+   "port": "partly",
+   "type": "int",
+   "default": "4",
+   "choices": [
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  "progressive_bosses": {
+   "label": "Progressive bosses",
+   "help": "Bosses of worlds 1 and 2 get stronger where world 2 or 3 key items are needed.",
+   "port": "partly",
+   "type": "bool"
+  },
+  "boss_exp_percent": {
+   "label": "Boss EXP percent",
+   "help": "Bosses give EXP by their HP, times this percent.",
+   "port": "yes",
+   "type": "int",
+   "default": "100",
+   "min": 0,
+   "max": 999
+  },
+  "remove_ned": {
+   "label": "No Neo Exdeath",
+   "help": "Neo Exdeath leaves the boss pool; his fight becomes a Goblin.",
+   "port": "partly",
+   "type": "bool"
+  },
+  "portal_boss": {
+   "label": "Portal boss",
+   "help": "The custom end boss beside Neo Exdeath.",
+   "port": "partly",
+   "type": "str",
+   "default": "Random",
+   "choices": [
+    "Random",
+    "DragonClan",
+    "RainSenshi",
+    "SomberMage",
+    "Tetsudono"
+   ]
+  }
+ },
+ "sections": [
+  {
+   "title": "Rewards",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "place_all_rewards"
+    },
+    {
+     "kind": "flag",
+     "flag": "enforce_all_jobs"
+    },
+    {
+     "kind": "flag",
+     "flag": "tiering_config"
+    },
+    {
+     "kind": "flag",
+     "flag": "tiering_percentage"
+    },
+    {
+     "kind": "flag",
+     "flag": "tiering_threshold"
+    },
+    {
+     "kind": "flag",
+     "flag": "key_items_in_mib"
+    },
+    {
+     "kind": "flag",
+     "flag": "trapped_chests"
+    },
+    {
+     "kind": "flag",
+     "flag": "hints_flag"
+    }
+   ],
+   "port": "partly"
+  },
+  {
+   "title": "Jobs",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "default_abilities"
+    },
+    {
+     "kind": "flag",
+     "flag": "learning_abilities"
+    }
+   ],
+   "port": "yes"
+  },
+  {
+   "title": "World",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "free_shops"
+    },
+    {
+     "kind": "flag",
+     "flag": "music_randomization"
+    },
+    {
+     "kind": "flag",
+     "flag": "exp_mult"
+    }
+   ],
+   "port": "partly"
+  },
+  {
+   "title": "Bosses",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "progressive_bosses"
+    },
+    {
+     "kind": "flag",
+     "flag": "boss_exp_percent"
+    },
+    {
+     "kind": "flag",
+     "flag": "remove_ned"
+    },
+    {
+     "kind": "flag",
+     "flag": "portal_boss"
+    }
+   ],
+   "port": "partly"
+  }
+ ],
+ "presets": {
+  "Website defaults": "place_all_rewards tiering_config tiering_percentage:5 tiering_threshold:1 key_items_in_mib trapped_chests hints_flag default_abilities learning_abilities free_shops music_randomization exp_mult:4 boss_exp_percent:100 remove_ned portal_boss:Random"
+ }
+}

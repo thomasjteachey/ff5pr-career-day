@@ -1,0 +1,6 @@
+[submodule "kit"]
+	path = kit
+	url = https://github.com/thomasjteachey/ffpr-kit.git
+[submodule "mods/career-day/source"]
+	path = mods/career-day/source
+	url = https://github.com/caerulius/FFVCareerDay.git

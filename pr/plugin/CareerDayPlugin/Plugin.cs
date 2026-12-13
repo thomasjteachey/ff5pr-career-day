@@ -1,0 +1,108 @@
+using System;
+using System.IO;
+using BepInEx;
+using BepInEx.Unity.IL2CPP;
+using HarmonyLib;
+using PrKit;
+using PrKit.Seeds;
+using UnityEngine;
+
+namespace CareerDay
+{
+    // Career Day (the FF V open-world randomizer, github.com/caerulius/FFVCareerDay, MIT) on FINAL FANTASY V Pixel
+    // Remaster: seeds made in the game by Career Day's own generator and ported with no ROM (tools/cd_seed.py, the
+    // bundle tools/cd_bundle.py), played on the kit's hosts (FeatureHost: the event VM, KIT:learn/get, SNES ATB).
+    //   build + install on the PC:  .venv/Scripts/python tools/kit.py deploy cd --pc
+    //   player zip:                 .venv/Scripts/python tools/kit.py package cd
+    [BepInPlugin(Guid, "Career Day for FINAL FANTASY V Pixel Remaster", Version)]
+    public class Plugin : BasePlugin
+    {
+        public const string Guid = "prmod.cd";
+        public const string Version = "0.1.0";
+        public const string ModFolder = "CareerDay";   // its Magicite folder and its data folder (BepInEx/CareerDay)
+        internal static FeatureHost Features;
+        internal static ModDataDir Data;
+        internal static FlagSet FlagDefs;
+        internal static CdScreen Screen;
+
+        public override void Load()
+        {
+            Kit.Init(Log, "Career Day");
+            // built against FINAL FANTASY V's code: in another PR it stays off
+            if (!Game.Require(PrGame.FF5)) return;
+            var folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location) ?? ".";
+            Data = new ModDataDir(ModFolder, "[cd]");
+            Directory.CreateDirectory(Data.Root);
+            CdSeeds.Gen.PythonSetting = Config.Bind("Generator", "Python", "",
+                "python.exe for the seed generator. Empty: the bundled one (BepInEx/CareerDay/generator/python), else ProjectDir's pr/.venv.").Value.Trim();
+            CdSeeds.Gen.ScriptSetting = Config.Bind("Generator", "Script", "",
+                "cd_seed.py. Empty: the bundled one (generator/tools), else ProjectDir's pr/tools.").Value.Trim();
+            CdSeeds.Gen.ProjectDir = Config.Bind("Generator", "ProjectDir", "",
+                "The ff6-mod project folder, for a development PC without the bundle.").Value.Trim();
+            CdSeeds.Lib.Keep = Config.Bind("Seeds", "Keep", 10, "How many generated seeds to keep.").Value;
+            CdSeeds.Setup.Data = Data;
+            CdSeeds.Setup.EnsureSetUp();   // a player's install: the game's files the port reads, made from this game (once)
+            var harmony = new Harmony(Guid);
+            // Career Day's own saves, apart from the game's own and other mods' (PrKit/ModSaves.cs)
+            ModSaves.Apply(harmony, ModFolder);
+            // the installed seed's port on the kit's hosts; one controller, one input on the Steam Deck; test runs
+            Features = new FeatureHost(Config, harmony);
+            Features.Add(new SingleGamepad());
+            Features.ApplyAll();
+            CdSeeds.Init();
+            try
+            {
+                FlagDefs = FlagSet.Load(File.ReadAllText(Path.Combine(folder, "cd_flags.json")));
+            }
+            catch (Exception e)
+            {
+                Kit.Error($"[cd] can't read cd_flags.json: {e.Message}; the Career Day screen is off");
+            }
+            if (FlagDefs != null)
+            {
+                Screen = new CdScreen { Defs = FlagDefs, Lib = CdSeeds.Lib, Gen = CdSeeds.Gen, ModOn = () => true };
+                PadInput.Tag = "[cd]";
+                PadInput.Patch(harmony);
+                TitleMenuEntry.Label = "Career Day";
+                TitleMenuEntry.Tag = "[cd]";
+                TitleMenuEntry.Open = () => Screen.Show(true);
+                TitleMenuEntry.Chosen = id =>
+                {
+                    if (id == Last.Defaine.TitleCommandId.NewGame && CdSeeds.RestartNeeded)
+                        Kit.Warn($"[cd] New Game with seed {CdSeeds.Started} still running; seed {CdSeeds.Installed} needs a restart");
+                };
+                TitleMenuEntry.Patch(harmony);
+            }
+            CdHarness.Register();
+            var (py, script, err) = CdSeeds.Gen.Resolve();
+            Kit.Info($"[cd] Career Day {Version}: {FlagDefs?.Flags.Count ?? 0} options; generator: {err ?? $"{py} {script}"}");
+            AddComponent<CareerDayRunner>();
+        }
+    }
+
+    // Unity calls this every frame; it ticks the features. Every plugin needs its own runner class
+    // with its own name: IL2CPP registers injected classes by name, two of one name would clash.
+    public class CareerDayRunner : MonoBehaviour
+    {
+        public CareerDayRunner(IntPtr ptr) : base(ptr) { }
+
+        void Update()
+        {
+            try
+            {
+                Plugin.Features?.Update();
+                if (Plugin.Screen != null && Plugin.Screen.Active) { Plugin.Screen.Poll(); Plugin.Screen.Update(); }
+                CdHarness.Update();
+            }
+            catch (Exception e) { Hooks.WarnOnce("cd-update", e); }
+        }
+
+        void OnGUI()
+        {
+            Plugin.Features?.OnGUI();
+            if (Plugin.Screen == null || !Plugin.Screen.Active) return;
+            try { Plugin.Screen.Draw(); }
+            catch (Exception e) { Hooks.WarnOnce("cd-draw", e); }
+        }
+    }
+}

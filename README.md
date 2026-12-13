@@ -1,0 +1,40 @@
+# Career Day for FINAL FANTASY V Pixel Remaster
+
+[FFV: Career Day](https://www.bigbridge.studio/careerday/), Studio Big Bridge's open-world randomizer for
+FINAL FANTASY V, played in the Steam Pixel Remaster: make seeds in the game with the website's options, play
+them, switch between them. No ROM and no emulator: the mod makes the game data it works from out of your own
+copy of the game on the first start.
+
+**Beta.** Pre-releases only for now; expect rough edges. Report problems in this repository's issues.
+
+## Play
+
+Download `CareerDay-PR.zip` from the [releases](../../releases) and follow its README: BepInEx 6 (IL2CPP,
+bleeding edge) and Magicite first, then extract the zip into the FINAL FANTASY V PR folder. Steam Deck / Linux:
+add `WINEDLLOVERRIDES="winhttp=n,b" %command%` to the game's launch options.
+
+On the title screen choose **Career Day**, pick options, make a seed, then restart the game once (the seed's data
+loads at start) and start a New Game: it begins where Career Day's own intro puts the party.
+
+## How it works
+
+- `pr/plugin/CareerDayPlugin`: the BepInEx plugin (the in-game seed screen, the generator runner, the seed
+  library; the kit's SNES event VM, monster AI and battle hosts run the seed's port).
+- `pr/tools`: the generator, run in the game with a bundled Python: Career Day's own code (the
+  `mods/career-day/source` submodule, untouched) makes a seed's patch, and the kit's FF V porter turns it into
+  Pixel Remaster data with no ROM (`cd_basedata.py`: the bytes the porter reads, made once from the ROMs by the
+  maintainer and shipped in the player zip only).
+- `kit/`: the [modding kit](https://github.com/thomasjteachey/ffpr-kit) this mod builds on (a submodule).
+
+## Build
+
+    git clone --recurse-submodules <this repo>
+
+then see `kit/pr/MODDING.md`. Building the player zip needs the maintainer's ROM-derived data file
+(`pr/data/cd_base.bin`), which is not in this repository.
+
+## Credits and license
+
+FFV: Career Day is by Studio Big Bridge (caerulius and contributors), MIT licensed: see `NOTICE` and the
+submodule's own `LICENSE`. This port's original work is MIT licensed (`LICENSE`, `LICENSE-SCOPE.md`).
+FINAL FANTASY is a trademark of Square Enix; no game files are distributed.

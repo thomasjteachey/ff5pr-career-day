@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PrGame>ff5</PrGame>
+    <AssemblyName>CareerDay.PR</AssemblyName>
+    <RootNamespace>CareerDay</RootNamespace>
+    <PrKitSeeds>true</PrKitSeeds>   <!-- the kit's seed system (PrKit/Seeds): flags, screen, generator, seed library -->
+  </PropertyGroup>
+  <!-- the kit: plugin/PrKit/*.cs, the game's BepInEx + interop references (pr/MODDING.md); PrKit beside this plugin
+       (the project), else in the kit/ submodule (the public repository) -->
+  <PropertyGroup>
+    <KitProps>$(MSBuildThisFileDirectory)..\PrKit\PrKit.props</KitProps>
+    <KitProps Condition="!Exists('$(KitProps)')">$(MSBuildThisFileDirectory)..\..\..\kit\pr\plugin\PrKit\PrKit.props</KitProps>
+  </PropertyGroup>
+  <Import Project="$(KitProps)" />
+  <ItemGroup>
+    <None Include="cd_flags.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

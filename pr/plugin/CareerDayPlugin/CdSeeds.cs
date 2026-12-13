@@ -1,0 +1,107 @@
+using System;
+using System.IO;
+using System.Text.Json;
+using PrKit;
+using PrKit.Seeds;
+
+namespace CareerDay
+{
+    // Career Day's seeds made in game (BepInEx/CareerDay/seeds/<id>/, tools/cd_seed.py: Career Day's own generator,
+    // then the ROM-free port of its patch into the seed's port/ folder) on the kit's seed library. A seed's port is a
+    // whole Magicite folder (tables, text, map scripts, the event VM's package, combat.json): applying one copies it
+    // over the CareerDay Magicite folder, and the game takes it at its next start (the event host and Magicite read
+    // their files when the game starts). So: one seed at a time, and a restart after each new one.
+    static class CdSeeds
+    {
+        public const string Marker = "cd_installed.txt";   // in the Magicite folder: the seed id its port came from
+
+        public sealed class Seed : SeedInfo
+        {
+            public string Port = "port";                  // the port's folder, in the seed's folder
+        }
+
+        internal static readonly SeedGenerator Gen = new SeedGenerator
+        {
+            Tag = "cd", Script = "cd_seed.py", SeedJson = "cd_seed.json", BundleDir = () => Plugin.Data?.Generator ?? "",
+            InProcess = true,   // the bundle's Python DLL in the game: the player zip has no python.exe (EmbeddedPython)
+        };
+
+        // a player's install: the PR files the port reads, made from this game on its first start (tools/cd_gamedata.py
+        // with the bundled Python; the zip carries none of them)
+        internal static readonly GameData Setup = new GameData
+        {
+            Tag = "[cd]", Title = "Career Day", Script = "cd_gamedata.py", MagiciteFolder = Plugin.ModFolder, Generator = Gen,
+            Info = msg => Kit.Info(msg), Fail = msg => Kit.Error(msg),
+        };
+
+        internal static readonly SeedLibrary Lib = new SeedLibrary
+        {
+            Tag = "[cd]", TestTag = "[cd test]", JsonName = "cd_seed.json",
+            Root = () => Plugin.Data.Seeds, BaselineDir = () => Plugin.Data.Baseline,
+            ModDir = () => MagiciteDir.FolderPath(Plugin.ModFolder),
+            Parse = Parse,
+            // no live switching: a seed takes hold at the next start, so the library neither syncs files at start nor
+            // brings a save's seed back on load (that would swap the port under a running game)
+            ModOn = () => false,
+            AfterApply = Install,
+        };
+
+        // the seed whose port the game started with ("" none), and the one installed since (a restart takes it)
+        public static string Started { get; private set; } = "";
+        public static string Installed => ReadMarker();
+        public static bool RestartNeeded => Installed != Started;
+
+        public static void Init()
+        {
+            Started = ReadMarker();
+            Lib.Init();
+            Kit.Info($"[cd] started with {(Started == "" ? "no seed" : "seed " + Started)}; library active: {Lib.Describe(Lib.Active)}");
+        }
+
+        static string ReadMarker()
+        {
+            try
+            {
+                var f = Path.Combine(MagiciteDir.FolderPath(Plugin.ModFolder), Marker);
+                return File.Exists(f) ? File.ReadAllText(f).Trim() : "";
+            }
+            catch { return ""; }
+        }
+
+        static SeedInfo Parse(string id, string dir)
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "cd_seed.json")));
+            var r = doc.RootElement;
+            var s = new Seed { Id = id, Dir = dir };
+            SeedLibrary.ReadCommon(s, r);
+            if (r.TryGetProperty("port", out var p) && p.ValueKind == JsonValueKind.String) s.Port = p.GetString();
+            return Directory.Exists(Path.Combine(dir, s.Port)) ? s : null;   // a seed without its port can't be played
+        }
+
+        // the seed's port over the Magicite folder (null: the folder goes, the game's own data at the next start)
+        static void Install(SeedInfo info)
+        {
+            var target = MagiciteDir.FolderPath(Plugin.ModFolder);
+            var staging = target + ".new";
+            if (Directory.Exists(staging)) Directory.Delete(staging, true);
+            if (info is Seed s)
+            {
+                Copy(Path.Combine(s.Dir, s.Port), staging);
+                File.WriteAllText(Path.Combine(staging, Marker), s.Id);
+            }
+            if (Directory.Exists(target)) Directory.Delete(target, true);
+            if (Directory.Exists(staging)) Directory.Move(staging, target);
+            Kit.Info($"[cd] installed {(info == null ? "no seed" : "seed " + info.Id)} in {target}; " +
+                     (RestartNeeded ? "it takes hold at the next start" : "the game started with it"));
+        }
+
+        static void Copy(string from, string to)
+        {
+            foreach (var dir in Directory.GetDirectories(from, "*", SearchOption.AllDirectories))
+                Directory.CreateDirectory(Path.Combine(to, Path.GetRelativePath(from, dir)));
+            Directory.CreateDirectory(to);
+            foreach (var f in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
+                File.Copy(f, Path.Combine(to, Path.GetRelativePath(from, f)), true);
+        }
+    }
+}
