@@ -240,7 +240,7 @@ the Hydra, power 5 never landed: no cast either time). A vanilla proc weapon (24
 | ~~+ FF V battle-engine and AI dialects~~: out of scope, the port uses the PR's combat (user, 2026-12-11) | — |
 | Ceiling: menu hooks and QoL menus the PR lacks stay hand-built | ~80–85% |
 
-## Beta checklist (M5, 2026-12-13; CD ~45% -> ~51%, ~56% -> ~62% of the PR-combat scope; 16 of 16 items done, v0.1.2 out)
+## Beta checklist (M5, 2026-12-13; CD ~45% -> ~51%, ~56% -> ~62% of the PR-combat scope; 16 of 16 items done, v0.1.2 out; v0.1.3 Track menu)
 
 The robust-porter plan's M5 (`docs/porter-robust-plan.md`): a beta is a seed a player makes in the game, with no
 ROM, then plays. Ordered by what blocks that. Done items name their proof.
@@ -280,6 +280,21 @@ What 0.1.2 adds (checklist B11-B13) and how. Kit side: ffpr-kit PR #36 (porter r
   the test sets the page bit so the key item case lets the party through without it. ED's world 2 vehicle writes, F2, EC not ported.
 - **Released** 2026-12-13: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.2 (pre-release; zip sha256 f5c72446..., 737 files, no exe/ROM;
   gate `build/test_logs/20261213-180146_cd-0.1.2-gate@laptop.json` 18/18, build e3e9804fdcef; kit main 2d7845b = PR #36; CD repo 77740ac). Check A: 8 -> 15 ported, 25 -> 18 limits.
+
+### Track menu (v0.1.3, 2026-12-13)
+
+Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3 (pre-release; zip sha256 f56a0756..., no exe/ROM; gate
+`build/test_logs/20261213-201800_cd-0.1.3-gate@laptop.json` 21/21, build b10ae7123fba; kit main b8408a4 = PR #37; CD repo be03622).
+
+- **Kit.** `Seeds/FieldMenuEntry` (a mod's field menu entries above Config, Last.* types), `SeedScreen.ShowPages` (the options screen as
+  read-only pages; `ListText` for tests), `Events/PortTrack` (Progress, Key Items with their locks, Worlds, Checks from `track.json`, own row
+  types so builds without `Seeds/` compile), `port_ff5.write_track` (key items and the lock spots testing their bits, either polarity;
+  reward slots by PR area with a done rule: job released / content owned / ability chain learned; world maps). Career Day adds a Seed page.
+- **Test.** `cd-track` in `build/batches/cd-0.1.3-gate.json`: `track menu` / `track open` / `track text`, the Red Mage slot's own event on
+  the VM (089FD), the row dim after. Shots show the menu's Track entry only (harness-gaps 19: `shot` misses IMGUI).
+- **Open:** 48 of 109 checks have no place (their reward event is called from another event: "Elsewhere"); "Elsewhere" sorts first,
+  not last (culture string order of "~": order by an empty-key flag instead); the CD golden case re-recorded for track.json
+  (`build/golden/record_cd_track.out`).
 
 ## Test bed (built 2026-12-10)
 
@@ -809,6 +824,14 @@ the compares: next section.
   `only` (an object test, `pr_chests.is_chest`), which port_ff5's chest and reward-chest steps pass. Map_30521_8's
   box gets a fresh entity_id (10) instead of the trigger's 3. port-check PASS, golden re-recorded, ledger:
   ff5-learn 17/17 PASS (20261212-010948), smoke-cd 4/4 PASS (20261212-011710).
+
+## Deck reports, 0.1.4 (2026-12-13): hand-over
+
+- **No input at all on the Steam Deck (fixed in 0.1.4).** The seed's `map_script` Magicite folder (the porter's Map_Script package: the game's 16 resident scripts plus the WarpShard's `sc_prkit_item_ee`) left FF V with no pad or keyboard input, title included. Found by turning parts off one at a time on the Deck (user launches): plain FF V, BepInEx alone, Magicite + Syldra all fine; the seed's data on: no input; without `map_script`: input. Kit PR 40: the porter writes no Map_Script (the kit's `ItemEvents.AfterRequest` takes the menu's request by script id; FF V never found the script anyway). Career Day 0.1.4 deletes an installed seed's `map_script` at start and skips it on install. Also in 0.1.4: kit PR 38 (merged 2dedcbd) `PadFocus`: FF V's Unity input defaults to `ResetAndDisableNonBackgroundDevices` (0), set to `IgnoreFocus` (2). Headless gates can't see real input (harness gap 21); the CD harness verb `pad` reports both.
+- **Literal `\n` in the VM's own lines (fixed in kit PR 40).** `ff5_line_map` writes line breaks in the message files' form (a literal backslash-n, which the game's loader converts); the VM sets its lines straight into the game's text. `SnesEventPackage` now converts them, so seeds already made are fixed too.
+- **The WarpShard's warp area is space (fixed in kit PR 40).** SNES map 510 (a starfield) has no PR room; it stands in Ship Graveyard PR map 217 (same shape). Kit `RoomBackdrops.Add(510, backdrops/snes_510.png)` hides the room's tile layers and draws the SNES map's own picture (512x1024, from the SNES map's tiles) in their place. Placement: the field draws the room through `CameraTileMap` (bottom/ground/upper layers at z 354/254/154 on Unity layer 8/24, the characters between them); the minimap has its own copy on Unity layer 18 (z 350/250/150) and `CameraMinimapViewRT`. The picture takes the bottom layer's Unity layer and z, so the characters stand on it (shot `build/shots/cd/cd-warp-area.png`). Harness: `backdrop`, `backdrop off|on`, `backdrop renderers` (cameras + renderers).
+- **0.1.4 release, steps left (2026-12-14):** kit PR 40 (rebased on main 52db86d) regress, then `kit.py merge-pr 40`; full gate `build/batches/cd-0.1.4-gate.json` on the zip built against kit main (`dotnet build plugin/CareerDayPlugin -c Release` BEFORE `kit.py package cd`: package doesn't build, harness-gaps 22); `tools/cd_publish.py --kit origin/main`; `release_gate.py release --mod cd --tag v0.1.4 --prerelease`; install on the Deck's FF V and set the Deck launcher's `installed.json` cd tag to v0.1.4 (it holds v0.1.3 now so the launcher keeps the 0.1.4 test build). Then remove the kit worktrees `ffpr-kit--pad-focus` and `ffpr-kit--no-map-script`.
+- **Not looked at yet:** `missing primitive: warp to SNES map 13 (no PR arrival)` in the Deck log early in a new game.
 
 ## Seeds from Career Day's own generator, no ROM (M5 B1-B3, 2026-12-13)
 

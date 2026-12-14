@@ -19,6 +19,8 @@ namespace CareerDay
         internal static void Register()
         {
             Harness.Register("cd", _ => Status(), "cd: Career Day's generator, seeds, installed seed and event host");
+            Harness.Register("pad", _ => Pad(),
+                "pad: the gamepad focus setting (kit PadFocus) and whether the installed seed still has a map_script folder");
             Harness.Register("track", Track, "track [open|text|close|menu]: the Track pages (open: as the field menu's pick; text: each page's rows, dim ones marked -)");
             Harness.Register("cdgen", Gen, "cdgen SEED [FLAGS...]: make a Career Day seed in game and install it (answers at once); `cd` reports it");
         }
@@ -31,6 +33,12 @@ namespace CareerDay
                    $"seeds {CdSeeds.Lib.Count()}, active {CdSeeds.Lib.Describe(CdSeeds.Lib.Active)}; " +
                    $"started with {(CdSeeds.Started == "" ? "none" : CdSeeds.Started)}, installed {(CdSeeds.Installed == "" ? "none" : CdSeeds.Installed)}" +
                    $"{(CdSeeds.RestartNeeded ? " (restart needed)" : "")}; event host: {SnesEventHost.State}; cdgen: {GenState()}";
+        }
+
+        static string Pad()
+        {
+            var scripts = Path.Combine(MagiciteDir.FolderPath(Plugin.ModFolder), "map_script");
+            return "pad: gamepads without window focus: " + PadFocus.State + "; map_script installed: " + Directory.Exists(scripts);
         }
 
         static string Track(string[] a)

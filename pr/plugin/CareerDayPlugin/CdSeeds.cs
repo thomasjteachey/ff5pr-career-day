@@ -53,6 +53,7 @@ namespace CareerDay
 
         public static void Init()
         {
+            DropOldScripts();
             Started = ReadMarker();
             Lib.Init();
             Kit.Info($"[cd] started with {(Started == "" ? "no seed" : "seed " + Started)}; library active: {Lib.Describe(Lib.Active)}");
@@ -95,13 +96,36 @@ namespace CareerDay
                      (RestartNeeded ? "it takes hold at the next start" : "the game started with it"));
         }
 
+        // Ports made before 0.1.4 carried a Map_Script package (the folder map_script): through Magicite it left FF V
+        // with no pad or keyboard input on the Steam Deck, title screen included (2026-12-13). The kit's item hook
+        // doesn't need it, so it goes from the installed folder at start (Magicite reads the folder after this
+        // plugin's Load) and isn't copied from an older seed's port.
+        const string OldScripts = "map_script";
+
+        static void DropOldScripts()
+        {
+            try
+            {
+                var d = Path.Combine(MagiciteDir.FolderPath(Plugin.ModFolder), OldScripts);
+                if (!Directory.Exists(d)) return;
+                Directory.Delete(d, true);
+                Kit.Info("[cd] the installed seed's map_script removed (it stopped pad input on the Steam Deck)");
+            }
+            catch (Exception e) { Kit.Warn("[cd] the installed seed's map_script not removed: " + e.Message); }
+        }
+
+        static bool Skipped(string rel) =>
+            rel == OldScripts || rel.StartsWith(OldScripts + Path.DirectorySeparatorChar) || rel.StartsWith(OldScripts + "/");
+
         static void Copy(string from, string to)
         {
             foreach (var dir in Directory.GetDirectories(from, "*", SearchOption.AllDirectories))
-                Directory.CreateDirectory(Path.Combine(to, Path.GetRelativePath(from, dir)));
+                if (!Skipped(Path.GetRelativePath(from, dir)))
+                    Directory.CreateDirectory(Path.Combine(to, Path.GetRelativePath(from, dir)));
             Directory.CreateDirectory(to);
             foreach (var f in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
-                File.Copy(f, Path.Combine(to, Path.GetRelativePath(from, f)), true);
+                if (!Skipped(Path.GetRelativePath(from, f)))
+                    File.Copy(f, Path.Combine(to, Path.GetRelativePath(from, f)), true);
         }
     }
 }
