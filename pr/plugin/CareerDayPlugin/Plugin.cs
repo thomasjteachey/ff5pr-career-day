@@ -18,7 +18,7 @@ namespace CareerDay
     public class Plugin : BasePlugin
     {
         public const string Guid = "prmod.cd";
-        public const string Version = "0.1.4";
+        public const string Version = "0.1.5";
         public const string ModFolder = "CareerDay";   // its Magicite folder and its data folder (BepInEx/CareerDay)
         internal static FeatureHost Features;
         internal static ModDataDir Data;
@@ -79,6 +79,9 @@ namespace CareerDay
             // the WarpShard's warp area (SNES map 510, a starfield) has no PR room: it stands in a Ship Graveyard room of
             // the same shape, drawn as the SNES's starfield (backdrops/snes_510.png, from the SNES map's own tiles)
             PrKit.Events.RoomBackdrops.Add(510, Path.Combine(Data.Root, "backdrops", "snes_510.png"));
+            // its three warp stars (NPCs the port added, entities 9000-9002) twinkle in the SNES's two pictures
+            foreach (int star in new[] { 9000, 9001, 9002 })
+                PrKit.Events.RoomBackdrops.AddActor(510, star, Path.Combine(Data.Root, "backdrops", "snes_510_star.png"), 0.2f);
             CdHarness.Register();
             var (py, script, err) = CdSeeds.Gen.Resolve();
             Kit.Info($"[cd] Career Day {Version}: {FlagDefs?.Flags.Count ?? 0} options; generator: {err ?? $"{py} {script}"}");
