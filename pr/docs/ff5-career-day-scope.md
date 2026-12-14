@@ -278,6 +278,8 @@ What 0.1.2 adds (checklist B11-B13) and how. Kit side: ffpr-kit PR #36 (porter r
   VM's SNES map (the trigger's); EE runs after a world warp, where the VM's map is the destination.
 - **Open:** the lock-open path into the Trench page event starts its boss (pack 62) whose fight doesn't end headless even with `endfight` (harness gap 18);
   the test sets the page bit so the key item case lets the party through without it. ED's world 2 vehicle writes, F2, EC not ported.
+- **Released** 2026-12-13: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.2 (pre-release; zip sha256 f5c72446..., 737 files, no exe/ROM;
+  gate `build/test_logs/20261213-180146_cd-0.1.2-gate@laptop.json` 18/18, build e3e9804fdcef; kit main 2d7845b = PR #36; CD repo 77740ac). Check A: 8 -> 15 ported, 25 -> 18 limits.
 
 ## Test bed (built 2026-12-10)
 

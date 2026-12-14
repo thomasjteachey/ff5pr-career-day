@@ -18,7 +18,7 @@ namespace CareerDay
     public class Plugin : BasePlugin
     {
         public const string Guid = "prmod.cd";
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.3";
         public const string ModFolder = "CareerDay";   // its Magicite folder and its data folder (BepInEx/CareerDay)
         internal static FeatureHost Features;
         internal static ModDataDir Data;
@@ -72,11 +72,40 @@ namespace CareerDay
                         Kit.Warn($"[cd] New Game with seed {CdSeeds.Started} still running; seed {CdSeeds.Installed} needs a restart");
                 };
                 TitleMenuEntry.Patch(harmony);
+                // Track in the field menu: the seed's key items, locks, worlds and checks (the kit's PortTrack pages)
+                FieldMenuEntry.Tag = "[cd]";
+                FieldMenuEntry.Add(harmony, "Track", OpenTrack, () => PrKit.Events.SnesEventHost.Hosting);
             }
             CdHarness.Register();
             var (py, script, err) = CdSeeds.Gen.Resolve();
             Kit.Info($"[cd] Career Day {Version}: {FlagDefs?.Flags.Count ?? 0} options; generator: {err ?? $"{py} {script}"}");
             AddComponent<CareerDayRunner>();
+        }
+
+        // the Track pages: the kit's (Progress, Key Items, Worlds, Checks), then the seed in play
+        internal static void OpenTrack()
+        {
+            var pages = new System.Collections.Generic.List<SeedScreen.ListPage>();
+            foreach (var p in PrKit.Events.PortTrack.Pages())
+            {
+                var rows = p.Rows;
+                pages.Add(new SeedScreen.ListPage { Title = p.Title, Rows = () => rows().ConvertAll(r =>
+                    new SeedScreen.Row { Label = r.Label, Value = r.Value, Help = r.Help, Header = r.Header, Disabled = r.Dim }) });
+            }
+            pages.Add(new SeedScreen.ListPage { Title = "Seed", Rows = SeedRows });
+            Screen.ShowPages("Career Day: Track", pages);
+        }
+
+        static System.Collections.Generic.List<SeedScreen.Row> SeedRows()
+        {
+            var s = CdSeeds.Lib.Active;
+            var rows = new System.Collections.Generic.List<SeedScreen.Row>();
+            if (s == null) { rows.Add(new SeedScreen.Row { Label = "No seed", Disabled = true }); return rows; }
+            rows.Add(new SeedScreen.Row { Label = "Seed", Value = s.SeedText });
+            rows.Add(new SeedScreen.Row { Label = "Hash", Value = s.Hash ?? "" });
+            rows.Add(new SeedScreen.Row { Label = "Options", Value = s.Flags ?? "", Help = s.Flags ?? "" });
+            rows.Add(new SeedScreen.Row { Label = "Made", Value = s.Created ?? "" });
+            return rows;
         }
     }
 

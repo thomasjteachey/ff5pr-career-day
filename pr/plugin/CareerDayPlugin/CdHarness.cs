@@ -19,6 +19,7 @@ namespace CareerDay
         internal static void Register()
         {
             Harness.Register("cd", _ => Status(), "cd: Career Day's generator, seeds, installed seed and event host");
+            Harness.Register("track", Track, "track [open|text|close|menu]: the Track pages (open: as the field menu's pick; text: each page's rows, dim ones marked -)");
             Harness.Register("cdgen", Gen, "cdgen SEED [FLAGS...]: make a Career Day seed in game and install it (answers at once); `cd` reports it");
         }
 
@@ -30,6 +31,18 @@ namespace CareerDay
                    $"seeds {CdSeeds.Lib.Count()}, active {CdSeeds.Lib.Describe(CdSeeds.Lib.Active)}; " +
                    $"started with {(CdSeeds.Started == "" ? "none" : CdSeeds.Started)}, installed {(CdSeeds.Installed == "" ? "none" : CdSeeds.Installed)}" +
                    $"{(CdSeeds.RestartNeeded ? " (restart needed)" : "")}; event host: {SnesEventHost.State}; cdgen: {GenState()}";
+        }
+
+        static string Track(string[] a)
+        {
+            var what = a.Length > 0 ? a[0] : "text";
+            switch (what)
+            {
+                case "open": return FieldMenuEntry.OpenByLabel("Track") + $"; {PortTrack.State}; " + Plugin.Screen.ListText();
+                case "close": Plugin.Screen?.Show(false); return "track closed";
+                case "menu": return $"field menu: {FieldMenuEntry.LastEntries} entries, ours [{FieldMenuEntry.LastAdded}]";
+                default: return $"track: {(Plugin.Screen?.Listing == true ? "open" : "closed")}; {PortTrack.State}; " + Plugin.Screen?.ListText();
+            }
         }
 
         static string GenState() => genId != null ? $"generating {genId} ({UnityEngine.Time.realtimeSinceStartup - genStarted:0} s)" : genState;
