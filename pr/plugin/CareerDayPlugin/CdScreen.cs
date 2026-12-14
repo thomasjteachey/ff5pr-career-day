@@ -18,7 +18,7 @@ namespace CareerDay
         public override string PresetHelp => "\"Website defaults\" sets every option as Career Day's website starts. Change any on the pages after this one (L/R).";
         public override string FlagsHelp => "A: edit as text (\"free_shops exp_mult:4 ...\"; Ctrl+V pastes).";
         public override string GenerateHelp => "Makes the seed (Career Day's generator, then the port to the Pixel Remaster: under a minute). " +
-                                               "Quit and start the game again to play it.";
+                                               "Then start a New Game with it.";
         public override string PortNote => "Options marked * work partly in the Pixel Remaster port so far. Every option still goes into Career Day's own seed.";
         public override string RandomSeed() => new System.Random().Next(1, 1_000_000_000).ToString();
         public override bool LooksLikeFlags(string text) => text.Contains(":") || text.Contains("_");

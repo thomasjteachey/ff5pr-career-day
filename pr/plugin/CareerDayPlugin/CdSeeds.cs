@@ -9,8 +9,8 @@ namespace CareerDay
     // Career Day's seeds made in game (BepInEx/CareerDay/seeds/<id>/, tools/cd_seed.py: Career Day's own generator,
     // then the ROM-free port of its patch into the seed's port/ folder) on the kit's seed library. A seed's port is a
     // whole Magicite folder (tables, text, map scripts, the event VM's package, combat.json): applying one copies it
-    // over the CareerDay Magicite folder, and the game takes it at its next start (the event host and Magicite read
-    // their files when the game starts). So: one seed at a time, and a restart after each new one.
+    // over the CareerDay Magicite folder. At the title screen the game takes it in at once (the kit's LivePort:
+    // Magicite's registry, the tables and texts, the event VM); elsewhere, or if that fails, at its next start.
     static class CdSeeds
     {
         public const string Marker = "cd_installed.txt";   // in the Magicite folder: the seed id its port came from
@@ -46,7 +46,8 @@ namespace CareerDay
             AfterApply = Install,
         };
 
-        // the seed whose port the game started with ("" none), and the one installed since (a restart takes it)
+        // the seed whose port the game plays ("" none: started with it, or taken in live), and the one installed (the
+        // same unless a restart is still needed)
         public static string Started { get; private set; } = "";
         public static string Installed => ReadMarker();
         public static bool RestartNeeded => Installed != Started;
@@ -83,6 +84,8 @@ namespace CareerDay
         static void Install(SeedInfo info)
         {
             var target = MagiciteDir.FolderPath(Plugin.ModFolder);
+            bool live = LivePort.Possible && Plugin.Features != null;
+            if (live) LivePort.Before(target);
             var staging = target + ".new";
             if (Directory.Exists(staging)) Directory.Delete(staging, true);
             if (info is Seed s)
@@ -92,8 +95,14 @@ namespace CareerDay
             }
             if (Directory.Exists(target)) Directory.Delete(target, true);
             if (Directory.Exists(staging)) Directory.Move(staging, target);
+            if (live)
+            {
+                var error = LivePort.After(Plugin.Features, target, Path.Combine(Plugin.Data.Generator, "vanilla"));
+                if (error == null) Started = Installed;
+                else Kit.Warn($"[cd] seed not taken in without a restart: {error}");
+            }
             Kit.Info($"[cd] installed {(info == null ? "no seed" : "seed " + info.Id)} in {target}; " +
-                     (RestartNeeded ? "it takes hold at the next start" : "the game started with it"));
+                     (RestartNeeded ? "it takes hold at the next start" : live ? "the game plays it now" : "the game started with it"));
         }
 
         // Ports made before 0.1.4 carried a Map_Script package (the folder map_script): through Magicite it left FF V
