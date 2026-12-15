@@ -68,6 +68,8 @@ def _port(mod, name, van, out):
     p = PF.Port(mod, name, van, out=out)
     p.log = lambda *a, **k: None
     p.run()
+    with open(os.path.join(out, "cd_port_version.txt"), "w", encoding="ascii") as f:
+        f.write("3\n")
     return out
 
 

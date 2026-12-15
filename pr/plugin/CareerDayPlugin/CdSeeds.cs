@@ -14,6 +14,8 @@ namespace CareerDay
     static class CdSeeds
     {
         public const string Marker = "cd_installed.txt";   // in the Magicite folder: the seed id its port came from
+        const string PortVersion = "cd_port_version.txt";
+        const string CurrentVersion = "3";
 
         public sealed class Seed : SeedInfo
         {
@@ -57,6 +59,11 @@ namespace CareerDay
             DropOldScripts();
             Started = ReadMarker();
             Lib.Init();
+            if (Started != "" && Setup.Done && !CurrentPort(MagiciteDir.FolderPath(Plugin.ModFolder)))
+            {
+                try { if (Lib.Load(Started) is Seed seed) Install(seed); }
+                catch (Exception e) { Kit.Error($"[cd] the installed seed could not be updated: {e.Message}"); }
+            }
             Kit.Info($"[cd] started with {(Started == "" ? "no seed" : "seed " + Started)}; library active: {Lib.Describe(Lib.Active)}");
         }
 
@@ -84,13 +91,14 @@ namespace CareerDay
         static void Install(SeedInfo info)
         {
             var target = MagiciteDir.FolderPath(Plugin.ModFolder);
+            var source = info is Seed seed ? PortFor(seed) : null;
             bool live = LivePort.Possible && Plugin.Features != null;
             if (live) LivePort.Before(target);
             var staging = target + ".new";
             if (Directory.Exists(staging)) Directory.Delete(staging, true);
             if (info is Seed s)
             {
-                Copy(Path.Combine(s.Dir, s.Port), staging);
+                Copy(source, staging);
                 File.WriteAllText(Path.Combine(staging, Marker), s.Id);
             }
             if (Directory.Exists(target)) Directory.Delete(target, true);
@@ -103,6 +111,28 @@ namespace CareerDay
             }
             Kit.Info($"[cd] installed {(info == null ? "no seed" : "seed " + info.Id)} in {target}; " +
                      (RestartNeeded ? "it takes hold at the next start" : live ? "the game plays it now" : "the game started with it"));
+        }
+
+        static bool CurrentPort(string path)
+        {
+            var version = Path.Combine(path, PortVersion);
+            return File.Exists(version) && File.ReadAllText(version).Trim() == CurrentVersion;
+        }
+
+        static string PortFor(Seed seed)
+        {
+            var original = Path.Combine(seed.Dir, seed.Port);
+            if (CurrentPort(original)) return original;
+            var updated = Path.Combine(seed.Dir, "port-v" + CurrentVersion);
+            if (CurrentPort(updated)) return updated;
+            var (_, script, error) = Gen.Resolve();
+            if (error != null) throw new InvalidOperationException(error);
+            var patch = Path.Combine(seed.Dir, "cd_seed.asm");
+            var code = Gen.RunScript(script, new[] { "--existing-patch", patch, "--port", updated, "--name", Plugin.ModFolder },
+                120000, line => Kit.Info(line), out error);
+            if (error != null || code != 0 || !CurrentPort(updated))
+                throw new InvalidOperationException(error ?? $"seed port failed ({code})");
+            return updated;
         }
 
         // Ports made before 0.1.4 carried a Map_Script package (the folder map_script): through Magicite it left FF V

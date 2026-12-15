@@ -225,6 +225,15 @@ def generate(seed, o, generator=GENERATOR):
     return patch, spoiler, info
 
 
+def port_patch(patch_path, name, out):
+    sys.path.insert(0, os.path.join(PR, "tools"))
+    if BUNDLED:
+        from prkit import games
+        games.set_vanilla("ff5", os.path.join(PR, "vanilla"))
+    import cd_basedata
+    cd_basedata.port_romfree(patch_path, name, out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--seed")
@@ -235,11 +244,17 @@ def main(argv=None):
     ap.add_argument("--port", metavar="DIR", help="also port the seed (ROM-free) to this Magicite folder")
     ap.add_argument("--port-sub", metavar="NAME", help="... to OUT/NAME (the plugin: its seed folder's port)")
     ap.add_argument("--name", default="CareerDay", help="the port's mod name")
+    ap.add_argument("--existing-patch", metavar="ASM", help="port a saved seed again without generating it")
     ap.add_argument("--options", action="store_true")
     a = ap.parse_args(argv)
     if a.options:
         for k, v in DEFAULTS.items():
             print(f"{k} = {v}")
+        return 0
+    if a.existing_patch:
+        if not a.port:
+            ap.error("--existing-patch needs --port")
+        port_patch(a.existing_patch, a.name, a.port)
         return 0
     if not a.seed or not a.out:
         ap.error("--seed and --out are needed")
@@ -259,12 +274,7 @@ def main(argv=None):
           f"sha256 {info['sha256'][:12]}" + (f" (stubs: {', '.join(info['stubbed'])})" if info["stubbed"] else ""))
     if a.port:
         t = time.time()
-        sys.path.insert(0, os.path.join(PR, "tools"))
-        if BUNDLED:                        # the PR files: the bundle's copy, made from the player's game
-            from prkit import games
-            games.set_vanilla("ff5", os.path.join(PR, "vanilla"))
-        import cd_basedata
-        cd_basedata.port_romfree(os.path.join(a.out, "cd_seed.asm"), a.name, a.port)
+        port_patch(os.path.join(a.out, "cd_seed.asm"), a.name, a.port)
         print(f"[cd] ported (no ROM) in {time.time() - t:.1f} s -> {a.port}")
         info["port"] = os.path.relpath(a.port, a.out) if a.port_sub else a.port
     # the kit's seed library reads these (SeedLibrary.ReadCommon); written last: a seed folder with it is finished

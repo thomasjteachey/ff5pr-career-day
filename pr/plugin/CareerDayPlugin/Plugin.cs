@@ -4,6 +4,7 @@ using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 using PrKit;
+using PrKit.Events;
 using PrKit.Seeds;
 using UnityEngine;
 
@@ -18,7 +19,7 @@ namespace CareerDay
     public class Plugin : BasePlugin
     {
         public const string Guid = "prmod.cd";
-        public const string Version = "0.1.8";
+        public const string Version = "0.1.12";
         public const string ModFolder = "CareerDay";   // its Magicite folder and its data folder (BepInEx/CareerDay)
         internal static FeatureHost Features;
         internal static ModDataDir Data;
@@ -42,14 +43,24 @@ namespace CareerDay
             CdSeeds.Lib.Keep = Config.Bind("Seeds", "Keep", 10, "How many generated seeds to keep.").Value;
             CdSeeds.Setup.Data = Data;
             CdSeeds.Setup.EnsureSetUp();   // a player's install: the game's files the port reads, made from this game (once)
+            CdSeeds.Init();                // update an installed seed before the event host reads its package
             var harmony = new Harmony(Guid);
+            // Career Day begins after the Tycoon Meteor rescue and the party's first meeting with Galuf.
+            NativeStoryFlags.Add(harmony, 0, 2, 0x132);
+            NativeStoryFlags.Add(harmony, 0, 3, 0x010);
+            NativeStoryFlags.Add(harmony, 0, 4, 0x010);
+            // The approach, lookout scenes and Faris recruitment at the Pirates' Hideout are also complete.
+            NativeStoryFlags.Add(harmony, 0, 7, 0x015);
+            NativeStoryFlags.Add(harmony, 0, 8, 0x013);
+            NativeStoryFlags.Add(harmony, 0, 9, 0x014);
+            NativeStoryFlags.Add(harmony, 0, 10, 0x11C);
+            NativeStoryFlags.Add(harmony, 0, 12, 0x015);
             // Career Day's own saves, apart from the game's own and other mods' (PrKit/ModSaves.cs)
             ModSaves.Apply(harmony, ModFolder);
             // the installed seed's port on the kit's hosts; one controller, one input on the Steam Deck; test runs
             Features = new FeatureHost(Config, harmony);
             Features.Add(new SingleGamepad());
             Features.ApplyAll();
-            CdSeeds.Init();
             try
             {
                 FlagDefs = FlagSet.Load(File.ReadAllText(Path.Combine(folder, "cd_flags.json")));
@@ -76,13 +87,13 @@ namespace CareerDay
                 FieldMenuEntry.Tag = "[cd]";
                 FieldMenuEntry.Add(harmony, "Track", OpenTrack, () => PrKit.Events.SnesEventHost.Hosting);
             }
-            // the WarpShard's warp area (SNES map 510, a starfield) has no PR room: it stands in a Ship Graveyard room of
-            // the same shape, drawn as the SNES's starfield (backdrops/snes_510.png, from the SNES map's own tiles)
+            PrKit.Events.RoomBackdrops.Add(13, Path.Combine(Data.Root, "backdrops", "snes_013.png"));
+            // The WarpShard's dedicated room uses the SNES starfield and star sprites.
             PrKit.Events.RoomBackdrops.Add(510, Path.Combine(Data.Root, "backdrops", "snes_510.png"));
             // its warp stars (SNES NPC slots 2-10: the three over the arrival, the cross of five, one shown later) twinkle in
             // the SNES's two pictures
             for (int star = 2; star <= 10; star++)
-                PrKit.Events.RoomBackdrops.AddActor(510, star, Path.Combine(Data.Root, "backdrops", "snes_510_star.png"), 0.2f);
+                PrKit.Events.RoomBackdrops.AddActor(harmony, 510, star, Path.Combine(Data.Root, "backdrops", "snes_510_star.png"), 0.2f);
             CdHarness.Register();
             var (py, script, err) = CdSeeds.Gen.Resolve();
             Kit.Info($"[cd] Career Day {Version}: {FlagDefs?.Flags.Count ?? 0} options; generator: {err ?? $"{py} {script}"}");
