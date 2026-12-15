@@ -85,8 +85,10 @@ for s in sys.argv[3:]:
     cd_basedata.port_romfree(os.path.join(out, "cd_seed.asm"), "CdTrace", os.path.join(out, "port"))
 print(json.dumps(sorted(seen)))
 """
+    # no cached facts (prkit.gdcache): the trace must see every game file a player's first seed reads
+    env = dict(os.environ, PRKIT_NO_CACHE="1")
     p = subprocess.run([sys.executable, "-c", code, HERE, work, *TRACE_SEEDS], cwd=PR, capture_output=True, text=True,
-                       encoding="utf-8")
+                       encoding="utf-8", env=env)
     if p.returncode:
         raise SystemExit(f"bundle: tracing the port failed: {p.stderr[-1500:]}")
     seen = json.loads(p.stdout.strip().splitlines()[-1])
@@ -95,7 +97,11 @@ print(json.dumps(sorted(seen)))
     disasm = os.path.abspath(os.path.join(PR, "build", "ff5-disasm"))
     pr_files = sorted(os.path.relpath(f, van) for f in seen if f.startswith(van + os.sep) and os.path.isfile(f))
     dis = sorted(os.path.relpath(f, disasm) for f in seen if f.startswith(disasm + os.sep) and os.path.isfile(f))
-    return pr_files, dis
+    # the porter's own data files it read (a porter change that reads a new one ships it without a list to keep)
+    data = os.path.abspath(os.path.join(PR, "data"))
+    own = sorted(os.path.relpath(f, data) for f in seen if f.startswith(data + os.sep) and os.path.isfile(f)
+                 and not f.lower().endswith((".sfc", ".smc")))
+    return pr_files, dis, own
 
 
 def build(out=OUT):
@@ -115,8 +121,14 @@ def build(out=OUT):
         raise SystemExit("bundle: no data/cd_base.bin: python tools/cd_basedata.py build (and check)")
     for f in DATA + [os.path.basename(cd_basedata.PATH), os.path.basename(cd_basedata.ASSETS)]:
         shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
-    pr_files, dis = traced_inputs(os.path.join(out, "trace"))
+    pr_files, dis, own = traced_inputs(os.path.join(out, "trace"))
     shutil.rmtree(os.path.join(out, "trace"), ignore_errors=True)
+    extra = [f for f in own if not os.path.exists(os.path.join(gen, "data", f))]
+    for f in extra:
+        os.makedirs(os.path.dirname(os.path.join(gen, "data", f)), exist_ok=True)
+        shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
+    if extra:
+        notes.append(f"data files the port read: {', '.join(extra)}")
     van = games.get("ff5").vanilla
     for rel in pr_files:
         dst = os.path.join(gen, "vanilla", rel)

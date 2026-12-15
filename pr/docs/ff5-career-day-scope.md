@@ -837,6 +837,8 @@ the compares: next section.
 
 - **0.1.6 released (2026-12-14):** github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.6 (pre-release, sha256 b824c2c0...), kit PR 43 merged main 989b66f (regress PASS on 5f0f2b5, all mods), CD repo 8a65ce8; gate cd-0.1.6-gate 21/21 on the laptop. Source gap: data/snes_patches.json (room_hosts, own_map) is in neither the kit nor the CD repo; only the built facts ship.
 
+- **0.1.7 released (2026-12-14):** github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.7 (pre-release, sha256 ee39dc3a...), kit PR 45 merged main d16f5d3 (regress PASS on 9640298, all mods), CD repo 96ddb48, gate cd-0.1.7-gate 24/24 on the laptop, installed on the Deck.
+
 ## User reports after 0.1.5 (2026-12-14): hand-over
 
 - **The warp area is still the ship (user, Deck): fixed for 0.1.6 (2026-12-14, kit PR 43).** SNES map 510 now gets a PR map of its own: map 655 `Map_30061_15`, made by the kit's `tools/prkit/new_map.py` from Map_30061_6 through `SnesPort.own_map` (room_hosts 510 `own_map`: 64x64, the SNES map's 131 blocked cells). It keeps only arrival points, plays the SNES song (map property byte 25, PR bgm 69), and has no sea sound, encounters or ship NPCs. Stars are added NPC slots 2-10 (`RoomBackdrops.AddActor(510, slot, ...)`), and each one's stand-in look is hidden under it. Laptop gate `cd-0.1.6-gate.json` cd-make + cd-route 10/10: map 655, stars 9002/9003/9008 over arrival p@33,32, minimap hidden, walk left 33 -> 23 (shot build/shots/cd-warp-area-0.1.6.png).
