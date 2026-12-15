@@ -1,9 +1,11 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using PrKit;
 using PrKit.Events;
 using PrKit.Seeds;
+using Last.Management;
 
 namespace CareerDay
 {
@@ -23,6 +25,18 @@ namespace CareerDay
                 "pad: the gamepad focus setting (kit PadFocus) and whether the installed seed still has a map_script folder");
             Harness.Register("track", Track, "track [open|text|close|menu]: the Track pages (open: as the field menu's pick; text: each page's rows, dim ones marked -)");
             Harness.Register("cdgen", Gen, "cdgen SEED [FLAGS...]: make a Career Day seed in game and install it (answers at once); `cd` reports it");
+            Harness.Register("cdbgm", Bgm, "cdbgm [volume]: the playing track and mixer volume, optionally set the test mixer's gain");
+        }
+
+        static string Bgm(string[] args)
+        {
+            var audio = AudioManager.Instance;
+            if (audio == null) return "cdbgm: no audio manager";
+            const AudioManager.SeadCategory category = AudioManager.SeadCategory.BGM;
+            if (args.Length == 1 && TestRun.Running && float.TryParse(args[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float gain))
+                audio.SetVolume(category, Math.Clamp(gain, 0, 1), 0);
+            float mixer = audio.seadCategory?[audio.GetSeadCategory(category)]?.Volume ?? -1;
+            return FormattableString.Invariant($"cdbgm: {audio.GetPlayingBgmId(0)}; mixer {mixer:0.00}; playing {audio.IsPlaying(BgmChannel.Primary)}");
         }
 
         static string Status()
