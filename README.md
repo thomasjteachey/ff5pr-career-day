@@ -42,6 +42,10 @@ python pr/tools/cd_seed.py --seed 4242 --out pr/build/website-seeds/4242
 python pr/tools/cd_basedata.py build pr/build/website-seeds/12345/cd_seed.asm pr/build/website-seeds/777/cd_seed.asm pr/build/website-seeds/4242/cd_seed.asm --profile website
 ```
 
+`cd_basedata.py build` also needs the kit's known-patch catalog (`pr/data/snes_patches.json`, maintainer
+only for now): the porter takes Career Day's own maps, warp flags and chest rewards from the patches it lists.
+Without the catalog the build stops, and so does `cd_bundle.py` for a data file built without it.
+
 ## Credits and license
 
 FFV: Career Day is by Studio Big Bridge (caerulius and contributors), MIT licensed: see `NOTICE` and the
