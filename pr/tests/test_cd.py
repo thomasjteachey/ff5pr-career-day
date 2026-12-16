@@ -12,6 +12,17 @@ import cd_seed  # noqa: E402
 from prkit import data, magicite, mods  # noqa: E402
 
 
+class CdPortVersion(unittest.TestCase):
+    def test_plugin_matches_porter(self):
+        import re
+        import cd_basedata
+        here = Path(__file__).resolve().parent.parent
+        cs = (here / "plugin" / "CareerDayPlugin" / "CdSeeds.cs").read_text(encoding="utf-8")
+        found = re.search(r'const string CurrentVersion = "([^"]+)"', cs)
+        self.assertIsNotNone(found)
+        self.assertEqual(found.group(1), cd_basedata.PORT_VERSION)
+
+
 class CdMod(unittest.TestCase):
     def setUp(self):
         self.mod = mods.get("cd")
