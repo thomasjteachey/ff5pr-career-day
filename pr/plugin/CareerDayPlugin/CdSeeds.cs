@@ -56,12 +56,24 @@ namespace CareerDay
 
         public static void Init()
         {
+            string installed = ReadMarker();
+            Setup.EnsureSetUp();
             DropOldScripts();
             Started = ReadMarker();
             Lib.Init();
-            if (Started != "" && Setup.Done && !CurrentPort(MagiciteDir.FolderPath(Plugin.ModFolder)))
+            // Refreshing the extracted game data can replace the Magicite folder and its marker.
+            string seedId = Started != "" ? Started : installed;
+            if (seedId == "") seedId = Lib.Active?.Id ?? "";
+            if (seedId != "" && Setup.Done && !CurrentPort(MagiciteDir.FolderPath(Plugin.ModFolder)))
             {
-                try { if (Lib.Load(Started) is Seed seed) Install(seed); }
+                try
+                {
+                    if (Lib.Load(seedId) is Seed seed)
+                    {
+                        Install(seed);
+                        Started = ReadMarker();
+                    }
+                }
                 catch (Exception e) { Kit.Error($"[cd] the installed seed could not be updated: {e.Message}"); }
             }
             Kit.Info($"[cd] started with {(Started == "" ? "no seed" : "seed " + Started)}; library active: {Lib.Describe(Lib.Active)}");
