@@ -129,6 +129,7 @@ def build(out=OUT):
         for f in files:
             if not os.path.isfile(os.path.join(PR, "data", f)):
                 raise SystemExit(f"bundle: missing data/{f}: build the {profile} data with tools/cd_basedata.py")
+        cd_basedata.verify(profile)
         tables.extend(files)
     for f in DATA + tables:
         shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
