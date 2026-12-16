@@ -33,7 +33,8 @@ PARTS = [
     ("pr/plugin/CareerDayPlugin", ["**"]),
     ("pr/tools", CD_TOOLS),
     ("pr/tests", ["test_cd.py"]),
-    ("pr/data", ["career_day.json", "cd_assets.json", "cd_assets_website.json"]),
+    # snes_patches_careerday.json: Career Day's own entries for the kit's known-patch catalogue (cd_basedata.CATALOG)
+    ("pr/data", ["career_day.json", "cd_assets.json", "cd_assets_website.json", "snes_patches_careerday.json"]),
     ("pr/data/route_tests", ["careerday.json"]),              # gate G8: the route test's data
     ("pr/data/port_check/mod_hooks", ["careerday.json"]),     # gate G2: each hook ported or a known limit
     ("pr/docs", ["ff5-career-day-scope.md"]),
@@ -82,6 +83,11 @@ python pr/tools/cd_seed.py --seed 777 --out pr/build/website-seeds/777
 python pr/tools/cd_seed.py --seed 4242 --out pr/build/website-seeds/4242
 python pr/tools/cd_basedata.py build pr/build/website-seeds/12345/cd_seed.asm pr/build/website-seeds/777/cd_seed.asm pr/build/website-seeds/4242/cd_seed.asm --profile website
 ```
+
+The porter takes Career Day's own maps, warp flags and chest rewards from the code patches it finds in the base.
+`cd_basedata.py build` scans with the kit's known-patch catalogue plus Career Day's own entries
+(`pr/data/snes_patches_careerday.json`). If the scan misses any of them, the build stops, and so does
+`cd_bundle.py` for a data file built without them.
 
 ## Credits and license
 

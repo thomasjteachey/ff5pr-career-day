@@ -1,0 +1,1316 @@
+{
+ "version": 1,
+ "patches": [
+  {
+   "id": "careerday/chest-reward-types",
+   "name": "Chest reward types (job, ability, key item)",
+   "base": "ff5",
+   "from": [
+    "career-day"
+   ],
+   "kind": "code",
+   "source": "career_day shared_asm/shared_core/reward_manager.asm (ChestHook1)",
+   "sites": [
+    {
+     "at": "C0/0E3A",
+     "bytes": "5C ?? ?? ??"
+    }
+   ],
+   "bodies": [
+    {
+     "bytes": "9C B0 0B BF 13 32 D1 85 ?? A5 ?? C9 50 F0 ?? A5 ?? C9 60 F0 ?? A5 ?? C9 20 F0 ?? A5 ?? C9 30 F0 ??"
+    }
+   ],
+   "pr": {
+    "status": "data",
+    "feature": "port_ff5 chests (ff5snes.Game.chests codes); the event reward command, its slots and key items are read from the mod's bytes (tools/ff5_mod_code.py)",
+    "data": {
+     "chest_codes": {
+      "20": "spell",
+      "30": "key",
+      "40": "item",
+      "50": "job",
+      "60": "ability"
+     }
+    },
+    "evidence": "pr/docs/ff5-career-day-scope.md 'Rewards'"
+   },
+   "notes": "The chest opener reads the flags byte as a reward type: $50 job (crystal id), $60 ability (learned-ability index; with the progressive option a progression slot), $20 spell (likewise), $30 key item, $40 item; gil and monster boxes as the game's own. The mod's events give their rewards from a table of the same (type, id) pairs (its DE command; tools/ff5_mod_code.py finds the command, the table, the slots its events read and the key item dispatcher by their code's shapes)."
+  },
+  {
+   "id": "careerday/progressive-rewards",
+   "name": "Progressive ability and magic rewards",
+   "base": "ff5",
+   "from": [
+    "career-day"
+   ],
+   "kind": "code",
+   "source": "career_day shared_asm/shared_core/reward_manager.asm (BranchToAbilityReward, BranchToMagicReward; !progressive = 1)",
+   "sites": [
+    {
+     "at": "F0/2000",
+     "bytes": "9C ?? ?? 9C ?? ?? A5 ?? 8D ?? ?? C2 20 0A 0A 0A"
+    }
+   ],
+   "pr": {
+    "status": "data",
+    "feature": "port_ff5 progression (an ability or magic reward id is a chain slot; KIT:learn a>b>c)",
+    "data": {
+     "progression": {
+      "ability": [
+       "F8/0600",
+       8
+      ],
+      "spell": [
+       "F8/0400",
+       4
+      ]
+     }
+    },
+    "evidence": "pr/docs/ff5-career-day-scope.md 'Progressive rewards'"
+   },
+   "notes": "Assembled with !progressive = 1, an ability or magic reward id is a slot in a table of chains (abilities: 8 learned-ability indices per slot at $F80600; spells: 4 spell ids per slot at $F80400; $FF ends a chain); the reward is the chain's first entry the party lacks (the last when it has them all). With !progressive = 0 the routine starts LDA !rewardid and this site doesn't match."
+  },
+  {
+   "id": "careerday/warp-flags",
+   "name": "Event commands EE (flags set on a world warp) and EF (the Rift tablet check)",
+   "base": "ff5",
+   "from": [
+    "career-day"
+   ],
+   "kind": "code",
+   "source": "career_day shared_asm/shared_core/new_event.asm (ConditionalEventFlags, RiftTabletConditional)",
+   "sites": [
+    {
+     "at": "C0/A5C4",
+     "bytes": "F8 CE"
+    },
+    {
+     "at": "C0/A5C6",
+     "bytes": "FC CE"
+    }
+   ],
+   "pr": {
+    "status": "data",
+    "feature": "port_ff5 port_bit_commands: each EE / EF command in the event package gets a bit-case entry (event_vm.json bit_cases); the kit's VM (PrKit/Events/SnesEventVm.cs RunBitCases) runs its first holding case's bit writes",
+    "data": {
+     "bit_commands": {
+      "EE": [
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           0
+          ]
+         ],
+         [
+          450,
+          1
+         ]
+        ],
+        "set": [
+         [
+          0,
+          0
+         ],
+         [
+          506,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           2
+          ]
+         ],
+         [
+          433,
+          1
+         ]
+        ],
+        "set": [
+         [
+          0,
+          0
+         ],
+         [
+          505,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [],
+        "set": [
+         [
+          0,
+          0
+         ]
+        ]
+       }
+      ],
+      "EF": [
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           220,
+           476
+          ]
+         ],
+         [
+          461,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           220,
+           476
+          ]
+         ],
+         [
+          460,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           220,
+           476
+          ]
+         ],
+         [
+          458,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           220,
+           476
+          ]
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           220,
+           476
+          ]
+         ]
+        ],
+        "set": [
+         [
+          360,
+          0
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           223,
+           479
+          ]
+         ],
+         [
+          461,
+          1
+         ],
+         [
+          460,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           223,
+           479
+          ]
+         ],
+         [
+          461,
+          1
+         ],
+         [
+          458,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           223,
+           479
+          ]
+         ],
+         [
+          461,
+          1
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           223,
+           479
+          ]
+         ],
+         [
+          460,
+          1
+         ],
+         [
+          458,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           223,
+           479
+          ]
+         ],
+         [
+          460,
+          1
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           223,
+           479
+          ]
+         ],
+         [
+          458,
+          1
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           223,
+           479
+          ]
+         ]
+        ],
+        "set": [
+         [
+          360,
+          0
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           236,
+           492
+          ]
+         ],
+         [
+          461,
+          1
+         ],
+         [
+          460,
+          1
+         ],
+         [
+          458,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           236,
+           492
+          ]
+         ],
+         [
+          461,
+          1
+         ],
+         [
+          460,
+          1
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           236,
+           492
+          ]
+         ],
+         [
+          461,
+          1
+         ],
+         [
+          458,
+          1
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           236,
+           492
+          ]
+         ],
+         [
+          460,
+          1
+         ],
+         [
+          458,
+          1
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           236,
+           492
+          ]
+         ]
+        ],
+        "set": [
+         [
+          360,
+          0
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           240,
+           496
+          ]
+         ],
+         [
+          461,
+          1
+         ],
+         [
+          460,
+          1
+         ],
+         [
+          458,
+          1
+         ],
+         [
+          459,
+          1
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           240,
+           496
+          ]
+         ]
+        ],
+        "set": [
+         [
+          360,
+          0
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [],
+        "set": [
+         [
+          360,
+          1
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    "evidence": "pr/docs/ff5-career-day-scope.md 'Key item locks, ability shops, EE/EF'"
+   },
+   "notes": "bit_commands: {command code: [{if: conditions, set: [[VM bit, 1|0]]}]}, first holding case wins; a condition is [bit, 1|0] or [\"snes_map\", \"==\", [maps]] (the VM's own SNES map: the warp's destination for EE, the trigger's map for EF). EE: the Rift-exit flag ($0A14 bit 0) cleared; world 1 with the Adamantite ($0A4C bit 2) opens Ronka ($0A53 bit 2); world 3 with the Submarine Key ($0A4A bit 1) puts the submarine on the airship ($0A53 bit 1). EF: the tablets ($0A4D bits 5, 4, 2, 3) counted against the Rift map's need (maps $DC/$DF/$EC/$F0, low byte only as the mod compares it: 1-4, else 0): enough sets $0A41 bits 0 and 1, too few clears bit 0 and sets bit 1."
+  },
+  {
+   "id": "careerday/warpshard",
+   "name": "WarpShard: an item that runs the world warp event",
+   "base": "ff5",
+   "from": [
+    "career-day"
+   ],
+   "kind": "code",
+   "source": "career_day core_code/custom_items.asm (CustomItem, UseableItemActionTable, AllowItemWarping); open_world/warp_area.asm",
+   "sites": [
+    {
+     "at": "C0/011F",
+     "bytes": "5C ?? ?? ??"
+    },
+    {
+     "at": "C2/BB02",
+     "bytes": "5C ?? ?? ??"
+    },
+    {
+     "at": "C2/BCB1",
+     "bytes": "5C ?? ?? ??"
+    }
+   ],
+   "pr": {
+    "status": "data",
+    "feature": "port_ff5 port_item_events: ff5_mod_code.item_events reads the item, its trigger list and the maps that refuse it from the hooks; the kit's KIT:item_event (PrKit/Events/ItemEvents.cs) runs the trigger on the event VM",
+    "data": {
+     "item_text": {
+      "EE": "D1/44D0"
+     },
+     "room_hosts": {
+      "13": {
+       "room": "Map_30061_7",
+       "dx": 16,
+       "dy": 12,
+       "scene_npcs": [
+        0
+       ],
+       "own_map": {
+        "size": [
+         40,
+         32
+        ],
+        "bgm_id": 0
+       }
+      },
+      "510": {
+       "room": "Map_30061_6",
+       "dx": 30,
+       "dy": 13,
+       "own_map": {
+        "size": [
+         64,
+         64
+        ],
+        "blocked": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          14
+         ],
+         [
+          0,
+          16
+         ],
+         [
+          0,
+          46
+         ],
+         [
+          1,
+          10
+         ],
+         [
+          1,
+          14
+         ],
+         [
+          1,
+          42
+         ],
+         [
+          1,
+          46
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          33
+         ],
+         [
+          2,
+          35
+         ],
+         [
+          2,
+          45
+         ],
+         [
+          3,
+          16
+         ],
+         [
+          3,
+          30
+         ],
+         [
+          3,
+          34
+         ],
+         [
+          4,
+          30
+         ],
+         [
+          4,
+          48
+         ],
+         [
+          4,
+          49
+         ],
+         [
+          4,
+          63
+         ],
+         [
+          5,
+          34
+         ],
+         [
+          5,
+          38
+         ],
+         [
+          5,
+          51
+         ],
+         [
+          5,
+          56
+         ],
+         [
+          5,
+          60
+         ],
+         [
+          5,
+          63
+         ],
+         [
+          6,
+          16
+         ],
+         [
+          6,
+          33
+         ],
+         [
+          6,
+          34
+         ],
+         [
+          6,
+          56
+         ],
+         [
+          6,
+          57
+         ],
+         [
+          6,
+          60
+         ],
+         [
+          7,
+          1
+         ],
+         [
+          7,
+          14
+         ],
+         [
+          7,
+          49
+         ],
+         [
+          7,
+          56
+         ],
+         [
+          8,
+          4
+         ],
+         [
+          8,
+          13
+         ],
+         [
+          8,
+          29
+         ],
+         [
+          8,
+          30
+         ],
+         [
+          8,
+          49
+         ],
+         [
+          8,
+          52
+         ],
+         [
+          9,
+          44
+         ],
+         [
+          10,
+          44
+         ],
+         [
+          10,
+          46
+         ],
+         [
+          11,
+          38
+         ],
+         [
+          11,
+          42
+         ],
+         [
+          11,
+          46
+         ],
+         [
+          12,
+          34
+         ],
+         [
+          13,
+          10
+         ],
+         [
+          13,
+          46
+         ],
+         [
+          14,
+          9
+         ],
+         [
+          14,
+          10
+         ],
+         [
+          14,
+          42
+         ],
+         [
+          14,
+          46
+         ],
+         [
+          14,
+          51
+         ],
+         [
+          15,
+          1
+         ],
+         [
+          15,
+          26
+         ],
+         [
+          15,
+          36
+         ],
+         [
+          15,
+          51
+         ],
+         [
+          16,
+          1
+         ],
+         [
+          16,
+          3
+         ],
+         [
+          16,
+          13
+         ],
+         [
+          16,
+          25
+         ],
+         [
+          16,
+          26
+         ],
+         [
+          16,
+          27
+         ],
+         [
+          16,
+          62
+         ],
+         [
+          17,
+          2
+         ],
+         [
+          17,
+          26
+         ],
+         [
+          17,
+          62
+         ],
+         [
+          18,
+          16
+         ],
+         [
+          18,
+          17
+         ],
+         [
+          18,
+          31
+         ],
+         [
+          19,
+          2
+         ],
+         [
+          19,
+          6
+         ],
+         [
+          19,
+          19
+         ],
+         [
+          19,
+          24
+         ],
+         [
+          19,
+          28
+         ],
+         [
+          19,
+          31
+         ],
+         [
+          19,
+          50
+         ],
+         [
+          19,
+          51
+         ],
+         [
+          20,
+          1
+         ],
+         [
+          20,
+          2
+         ],
+         [
+          20,
+          24
+         ],
+         [
+          20,
+          25
+         ],
+         [
+          20,
+          28
+         ],
+         [
+          20,
+          33
+         ],
+         [
+          20,
+          46
+         ],
+         [
+          20,
+          50
+         ],
+         [
+          20,
+          51
+         ],
+         [
+          21,
+          17
+         ],
+         [
+          21,
+          24
+         ],
+         [
+          21,
+          36
+         ],
+         [
+          21,
+          45
+         ],
+         [
+          21,
+          50
+         ],
+         [
+          21,
+          51
+         ],
+         [
+          21,
+          61
+         ],
+         [
+          21,
+          62
+         ],
+         [
+          22,
+          17
+         ],
+         [
+          22,
+          20
+         ],
+         [
+          23,
+          12
+         ],
+         [
+          24,
+          12
+         ],
+         [
+          24,
+          14
+         ],
+         [
+          25,
+          6
+         ],
+         [
+          25,
+          10
+         ],
+         [
+          25,
+          14
+         ],
+         [
+          25,
+          48
+         ],
+         [
+          25,
+          51
+         ],
+         [
+          26,
+          6
+         ],
+         [
+          26,
+          16
+         ],
+         [
+          26,
+          21
+         ],
+         [
+          26,
+          42
+         ],
+         [
+          27,
+          9
+         ],
+         [
+          27,
+          27
+         ],
+         [
+          27,
+          31
+         ],
+         [
+          27,
+          41
+         ],
+         [
+          27,
+          42
+         ],
+         [
+          28,
+          8
+         ],
+         [
+          28,
+          14
+         ],
+         [
+          28,
+          27
+         ],
+         [
+          28,
+          28
+         ],
+         [
+          28,
+          40
+         ],
+         [
+          28,
+          46
+         ],
+         [
+          28,
+          51
+         ],
+         [
+          28,
+          52
+         ],
+         [
+          28,
+          59
+         ],
+         [
+          28,
+          60
+         ],
+         [
+          29,
+          28
+         ],
+         [
+          29,
+          60
+         ],
+         [
+          30,
+          17
+         ],
+         [
+          31,
+          17
+         ],
+         [
+          31,
+          49
+         ]
+        ]
+       }
+      }
+     }
+    },
+    "evidence": "pr/docs/ff5-career-day-scope.md 'WarpShard'"
+   },
+   "notes": "item_text: the item's description (the mod wrote it over another item's description text and pointed the item at it). room_hosts: the warp area (SNES map 510: open space, 64 x 64 cells that wrap) has no PR room of its own; it becomes a PR map of its own (own_map) made from the PR's room for map 511 (Map_30061_6), 64 x 64, shifted (dx, dy) so the WarpShard's arrival (3,19) is near its middle; blocked: the cells the party can't step on, found by walking the whole map in Snes9x from the arrival (tools/snes_harness.py, seed 12345; the three stars are NPCs)."
+  }
+ ]
+}
