@@ -9,8 +9,8 @@ OUT_DIR/plugin/  -> BepInEx/CareerDay/ (the plugin's data folder)
   generator/tools/        the porter: the scripts cd_seed.py and cd_gamedata.py need (gen_bundle.copy_tools)
   generator/careerday/    Career Day's generator (bigbridge-web/careerdayapi; MIT, LICENSE.txt): its modules,
                           local-config.ini, tables/ and portal_boss_ai/ (what a seed reads); no server, GUI or tests
-  generator/data/         cd_base.bin (tools/cd_basedata.py: the tables the port reads, no code, no RPGe text),
-                          cd_assets.json (the same tool: where those tables and texts are and how the text is
+  generator/data/         cd_base*.bin (tools/cd_basedata.py: the tables the port reads for each supported base),
+                          cd_assets*.json (the same tool: where those tables and texts are and how the text is
                           encoded, in the kit's own asset-table form: none of the disassembly's files ship) and the
                           porter's correspondence tables (idmap, line map, song map, names, tile alignment)
   generator/vanilla/      the PR files the port reads: left out of the zip, made on the player's machine from their
@@ -38,6 +38,8 @@ except ImportError:
     pass
 import gen_bundle as GB  # noqa: E402
 
+# gen_bundle searches the calling mod's tool directory before the shared kit's.
+GB.HERE = HERE
 OUT = os.path.join(PR, "build", "CareerDay")
 ENTRY_TOOLS = ["cd_seed", "cd_gamedata", "cd_basedata", "port_ff5"]
 OTHER_MODS = {"bnw_plugin_data", "port_bnw", "profile_bnw", "wc_seed", "wc_live", "wc_run", "wc_romfree",
@@ -47,6 +49,7 @@ GEN_SKIP_FILES = ["server.py", "boss_testing.py", "log_analyzer.py", "ram_watch_
 GEN_DIRS = ["tables", "portal_boss_ai"]
 DATA = ["ff5_idmap.json", "ff5_line_map.json", "ff5_song_map.json", "ff5_names.json", "snes_tile_alignment_ff5.json"]
 TRACE_SEEDS = ["12345", "777", "4242"]
+LEGACY_TRACE_SEED = "20261213"
 
 
 def careerday(dst):
@@ -76,18 +79,22 @@ def hook(ev, args):
         seen.add(os.path.abspath(args[0]))
 sys.addaudithook(hook)
 import cd_seed, cd_basedata
-for s in sys.argv[3:]:
+legacy, *website = sys.argv[3:]
+for s in [legacy, *website]:
+    options = cd_seed.LEGACY_DEFAULTS if s == legacy else cd_seed.DEFAULTS
     out = os.path.join(sys.argv[2], s)
     os.makedirs(out, exist_ok=True)
-    patch, _, _ = cd_seed.generate(s, cd_seed.options_from([]))
+    patch, _, info = cd_seed.generate(s, options)
     with open(os.path.join(out, "cd_seed.asm"), "w", encoding="utf-8", newline="\n") as f:
         f.write(patch)
-    cd_basedata.port_romfree(os.path.join(out, "cd_seed.asm"), "CdTrace", os.path.join(out, "port"))
+    cd_basedata.port_romfree(os.path.join(out, "cd_seed.asm"), "CdTrace", os.path.join(out, "port"),
+                            profile=info["base"])
 print(json.dumps(sorted(seen)))
 """
     # no cached facts (prkit.gdcache): the trace must see every game file a player's first seed reads
     env = dict(os.environ, PRKIT_NO_CACHE="1")
-    p = subprocess.run([sys.executable, "-c", code, HERE, work, *TRACE_SEEDS], cwd=PR, capture_output=True, text=True,
+    p = subprocess.run([sys.executable, "-c", code, HERE, work, LEGACY_TRACE_SEED, *TRACE_SEEDS],
+                       cwd=PR, capture_output=True, text=True,
                        encoding="utf-8", env=env)
     if p.returncode:
         raise SystemExit(f"bundle: tracing the port failed: {p.stderr[-1500:]}")
@@ -117,9 +124,13 @@ def build(out=OUT):
     careerday(os.path.join(gen, "careerday"))
     os.makedirs(os.path.join(gen, "data"), exist_ok=True)
     import cd_basedata
-    if not os.path.exists(cd_basedata.PATH):
-        raise SystemExit("bundle: no data/cd_base.bin: python tools/cd_basedata.py build (and check)")
-    for f in DATA + [os.path.basename(cd_basedata.PATH), os.path.basename(cd_basedata.ASSETS)]:
+    tables = []
+    for profile, files in cd_basedata.DATA.items():
+        for f in files:
+            if not os.path.isfile(os.path.join(PR, "data", f)):
+                raise SystemExit(f"bundle: missing data/{f}: build the {profile} data with tools/cd_basedata.py")
+        tables.extend(files)
+    for f in DATA + tables:
         shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
     pr_files, dis, own = traced_inputs(os.path.join(out, "trace"))
     shutil.rmtree(os.path.join(out, "trace"), ignore_errors=True)
@@ -171,8 +182,10 @@ def check(out, seed="20261213"):
     ok = p.returncode == 0
     if ok:
         import cd_basedata
+        import cd_seed
         import snes_patch as SP
-        van, base = cd_basedata._roms()
+        profile = cd_seed.saved_base(os.path.join(dest, "cd_seed.asm"))
+        van, base = cd_basedata._roms(profile)
         mine = os.path.join(out, "check_project")
         cd_basedata._port(SP.load(os.path.join(dest, "cd_seed.asm"), van, base=base), "CdBundleCheck", van, mine)
         a, b = cd_basedata.manifest(mine), cd_basedata.manifest(os.path.join(dest, "port"))

@@ -33,7 +33,7 @@ PARTS = [
     ("pr/plugin/CareerDayPlugin", ["**"]),
     ("pr/tools", CD_TOOLS),
     ("pr/tests", ["test_cd.py"]),
-    ("pr/data", ["career_day.json", "cd_assets.json"]),
+    ("pr/data", ["career_day.json", "cd_assets.json", "cd_assets_website.json"]),
     ("pr/data/route_tests", ["careerday.json"]),              # gate G8: the route test's data
     ("pr/data/port_check/mod_hooks", ["careerday.json"]),     # gate G2: each hook ported or a known limit
     ("pr/docs", ["ff5-career-day-scope.md"]),
@@ -72,7 +72,16 @@ loads at start) and start a New Game: it begins where Career Day's own intro put
     git clone --recurse-submodules <this repo>
 
 then see `kit/pr/MODDING.md`. Building the player zip needs the maintainer's ROM-derived data file
-(`pr/data/cd_base.bin`), which is not in this repository.
+for the original progressive base (`pr/data/cd_base.bin`) and the website-default base
+(`pr/data/cd_base_website.bin`). Generate the website base locally with Asar 1.91 and a clean Japanese FF V 1.0 ROM.
+
+```sh
+python pr/tools/cd_basedata.py assemble-website JP_ROM ASAR
+python pr/tools/cd_seed.py --seed 12345 --out pr/build/website-seeds/12345
+python pr/tools/cd_seed.py --seed 777 --out pr/build/website-seeds/777
+python pr/tools/cd_seed.py --seed 4242 --out pr/build/website-seeds/4242
+python pr/tools/cd_basedata.py build pr/build/website-seeds/12345/cd_seed.asm pr/build/website-seeds/777/cd_seed.asm pr/build/website-seeds/4242/cd_seed.asm --profile website
+```
 
 ## Credits and license
 
@@ -90,7 +99,7 @@ and inside the player zip (generator/careerday), under its own license:
 {license}
 """
 
-GITIGNORE = R.GITIGNORE_COMMON + "pr/data/cd_base.bin\n"
+GITIGNORE = R.GITIGNORE_COMMON + "pr/data/cd_base.bin\npr/data/cd_base_website.bin\n"
 
 
 def main():

@@ -10,9 +10,8 @@ in-game generator does. In a generator bundle (tools/cd_bundle.py) Career Day's 
 and the PR files the port reads its vanilla/ (made on the player's machine: cd_gamedata.py setup).
 
 Writes DIR/cd_seed.asm (the patch, as the website's CareerDay-<seed>-patch.asm), DIR/cd_spoiler.txt and
-DIR/cd_seed.json ({seed, options, defines, attempts, sha256}). `defines` are the asar flags the website would
-assemble the base with (server.py patch_careerday); the shipped base is the prebuilt one (BASE_DEFINES), so an option
-whose define differs from it is refused until bases per option set exist.
+DIR/cd_seed.json ({seed, options, defines, base, attempts, sha256}). `defines` are the asar flags the website would
+assemble the base with (server.py patch_careerday). `base` identifies the shipped data used to port the patch.
 
 The generator's modules import pandas and numpy, but its website defaults never call them (checked 2026-12-13: the
 same patch with stub modules as with pandas 3.1, on Python 3.12 and 3.14). Stubs stand in when they're missing (the
@@ -37,27 +36,36 @@ GENERATOR = (os.path.join(PR, "careerday") if BUNDLED else
 STUBS = ("pandas", "numpy")
 ATTEMPTS = 25                                # server.py: up to 25 tries per seed
 
-# The website's form (careerday/index.html, its checked boxes and values), as server.py passes it to Conductor
+# The initial form at https://www.bigbridge.studio/careerday/. The site omits the trapped-chest setting,
+# so use Conductor's default for it. spoiler_log is the checkbox labeled "Do not generate spoiler log".
 DEFAULTS = {
     "fjf": False, "fjf_strict": False, "fjf_num_jobs": 4,
     "job_1": "Random", "job_2": "Random", "job_3": "Random", "job_4": "Random",
     "lenna_name": "Lenna", "galuf_name": "Galuf", "cara_name": "Cara", "faris_name": "Faris",
-    "starting_cara": True, "remove_ned": True, "key_items_in_mib": True, "trapped_chests": True,
-    "everysteprandomencounter": True, "free_shops": True, "music_randomization": True, "jobpalettes": False,
+    "starting_cara": False, "remove_ned": False, "key_items_in_mib": False, "trapped_chests": True,
+    "everysteprandomencounter": False, "explv50": True, "free_shops": False, "music_randomization": False,
+    "jobpalettes": False,
     "world_lock": 1, "tiering_config": True, "tiering_percentage": 5, "tiering_threshold": 1,
-    "enforce_all_jobs": False, "progressive_bosses": False, "progressive_rewards": True,
-    "item_randomization": False, "item_randomization_percent": 100, "abbreviated": True, "grantkeyitems": True,
-    "default_abilities": True, "learning_abilities": True, "boss_exp_percent": 100, "battle_speed": 3,
+    "enforce_all_jobs": False, "progressive_bosses": False, "progressive_rewards": False,
+    "item_randomization": False, "item_randomization_percent": 100, "abbreviated": True, "grantkeyitems": False,
+    "default_abilities": False, "learning_abilities": False, "boss_exp_percent": 100, "battle_speed": 3,
     "red_color": 0, "green_color": 0, "blue_color": 0, "exp_mult": 4, "free_tablets": 0,
     "place_all_rewards": True, "hints_flag": True, "remove_flashes": True, "extra_patches": True,
-    "kuzar_credits_warp": True, "end_on_exdeath1": True, "randomize_loot": "none", "loot_percent": 25,
-    "portal_boss": "Random", "spoiler_log": True, "setting_string": "",
+    "kuzar_credits_warp": False, "end_on_exdeath1": False, "randomize_loot": "none", "loot_percent": 25,
+    "portal_boss": "Random", "spoiler_log": False, "setting_string": "",
 }
+# The original randomizer preset used with the progressive IPS base. Also used to exercise old seeds in packaging.
+LEGACY_DEFAULTS = dict(DEFAULTS, starting_cara=True, remove_ned=True, key_items_in_mib=True,
+                       everysteprandomencounter=True, free_shops=True, music_randomization=True,
+                       progressive_rewards=True, grantkeyitems=True, default_abilities=True,
+                       learning_abilities=True, kuzar_credits_warp=True, end_on_exdeath1=True, spoiler_log=True)
+WEBSITE_BASE = "website"
+LEGACY_BASE = "legacy"
 NEEDS_PANDAS = {"item_randomization": True}
 
 # The options the in-game screen offers (the plugin's cd_flags.json: tools/cd_flags_export.py), as
-# (section, key, label, help, port, extra): options that change the base's asar defines are left out (one prebuilt
-# base), and so are cosmetic ones the port doesn't carry. port: yes = the PR port carries it, partly = some of it.
+# (section, key, label, help, port, extra): options that change the base's asar defines and cosmetic options the port
+# doesn't carry are left out. port: yes = the PR port carries it, partly = some of it.
 # A flag string names the offered switches that are on and each offered value: "free_shops exp_mult:4 ..."
 # (the kit's colon style); an offered switch it leaves out is off, an option it doesn't offer keeps the default.
 OFFERED = [
@@ -88,13 +96,8 @@ OFFERED = [
 EXTRA = {k: extra for _, k, _, _, _, extra in OFFERED}
 VERSION = "0.1.0"                             # the in-game generator's (cd_seed.json "version")
 
-# The asar defines server.py's patch_careerday derives from the options (its quirks kept: remove_ned and explv50 read
-# end_on_exdeath1 and everysteprandomencounter), and the prebuilt base's own (build/career-day/careerday_base.sfc is
-# ffv_careerday.ips, assembled with progressive = 1)
-BASE_DEFINES = {"progressive": 1}
-
-
 def defines(o):
+    # server.py reads remove_ned and explv50 from end_on_exdeath1 and everysteprandomencounter, respectively
     b = lambda k: int(bool(o[k]))  # noqa: E731
     fjf = b("fjf")
     return {"progressive": b("progressive_rewards"), "abbreviated": b("abbreviated"),
@@ -104,6 +107,14 @@ def defines(o):
             "remove_ned": b("end_on_exdeath1"), "everysteprandomencounter": b("everysteprandomencounter"),
             "explv50": b("everysteprandomencounter"), "remove_flashes": b("remove_flashes"),
             "kuzar_credits_warp": b("kuzar_credits_warp")}
+
+
+def base_for(o):
+    if o["progressive_rewards"]:
+        return LEGACY_BASE
+    if defines(o) != defines(DEFAULTS) or o["extra_patches"] != DEFAULTS["extra_patches"]:
+        raise SystemExit("cd_seed: these options require a different base. Use the website defaults for base options.")
+    return WEBSITE_BASE
 
 
 def _value(text, like):
@@ -187,9 +198,7 @@ def generate(seed, o, generator=GENERATOR):
         if o.get(k) == v and stubbed:
             raise SystemExit(f"cd_seed: {k}={v} needs {', '.join(stubbed)}, which this Python lacks")
     d = defines(o)
-    off = {k: v for k, v in BASE_DEFINES.items() if d.get(k) != v}
-    if off:
-        raise SystemExit(f"cd_seed: the shipped base is built with {off}; these options change it: {sorted(off)}")
+    base = base_for(o)
     cfg = dict(o, seed=seed)
     cfg["jobpalettes"] = o["jobpalettes"]
     old_cwd, old_path, old_mods = os.getcwd(), list(sys.path), set(sys.modules)
@@ -220,18 +229,30 @@ def generate(seed, o, generator=GENERATOR):
             if m not in STUBS:
                 sys.modules.pop(m, None)
         logging.disable(logging.NOTSET)
-    info = {"seed": seed, "options": o, "defines": d, "attempts": attempt, "seconds": round(time.time() - t, 2),
+    info = {"seed": seed, "options": o, "defines": d, "base": base, "attempts": attempt, "seconds": round(time.time() - t, 2),
             "stubbed": stubbed, "sha256": hashlib.sha256(patch.encode("utf-8")).hexdigest()}
     return patch, spoiler, info
 
 
-def port_patch(patch_path, name, out):
+def saved_base(patch_path):
+    metadata = os.path.join(os.path.dirname(patch_path), "cd_seed.json")
+    try:
+        with open(metadata, encoding="utf-8") as f:
+            base = json.load(f).get("base", LEGACY_BASE)
+    except FileNotFoundError:
+        return LEGACY_BASE
+    if base not in (WEBSITE_BASE, LEGACY_BASE):
+        raise SystemExit(f"cd_seed: unknown seed base {base!r}")
+    return base
+
+
+def port_patch(patch_path, name, out, base):
     sys.path.insert(0, os.path.join(PR, "tools"))
     if BUNDLED:
         from prkit import games
         games.set_vanilla("ff5", os.path.join(PR, "vanilla"))
     import cd_basedata
-    cd_basedata.port_romfree(patch_path, name, out)
+    cd_basedata.port_romfree(patch_path, name, out, profile=base)
 
 
 def main(argv=None):
@@ -254,7 +275,7 @@ def main(argv=None):
     if a.existing_patch:
         if not a.port:
             ap.error("--existing-patch needs --port")
-        port_patch(a.existing_patch, a.name, a.port)
+        port_patch(a.existing_patch, a.name, a.port, saved_base(a.existing_patch))
         return 0
     if not a.seed or not a.out:
         ap.error("--seed and --out are needed")
@@ -274,7 +295,7 @@ def main(argv=None):
           f"sha256 {info['sha256'][:12]}" + (f" (stubs: {', '.join(info['stubbed'])})" if info["stubbed"] else ""))
     if a.port:
         t = time.time()
-        port_patch(os.path.join(a.out, "cd_seed.asm"), a.name, a.port)
+        port_patch(os.path.join(a.out, "cd_seed.asm"), a.name, a.port, info["base"])
         print(f"[cd] ported (no ROM) in {time.time() - t:.1f} s -> {a.port}")
         info["port"] = os.path.relpath(a.port, a.out) if a.port_sub else a.port
     # the kit's seed library reads these (SeedLibrary.ReadCommon); written last: a seed folder with it is finished

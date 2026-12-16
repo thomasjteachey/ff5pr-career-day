@@ -1,4 +1,4 @@
-"""Career Day's ROM-free seed port: the data the in-game generator ships instead of a ROM (data/cd_base.bin).
+"""Career Day's ROM-free seed port: the table data shipped for the website and legacy bases.
 
 A seed is Career Day's base plus the seed's patch (tools/cd_seed.py). The FF V porter (tools/port_ff5.py) reads the
 vanilla image (JP 1.0 + RPGe) and the seed's; this keeps only the bytes it reads (kit tools/snes_basedata.py traces a
@@ -11,13 +11,14 @@ port of several seeds), less:
     of each vanilla string (as the port compares it: shown) tells a seed's string that reads as vanilla's, which is
     zeroed too at seed time (snes_basedata.zero_shared / rezero). Only the lines Career Day wrote are carried.
 
-    python tools/cd_basedata.py build [SEED.asm ...]   (dev, with the ROMs) -> data/cd_base.bin
+    python tools/cd_basedata.py build [SEED.asm ...]   (dev, with the ROMs) -> data/cd_base*.bin
     python tools/cd_basedata.py check [SEED.asm ...]   (dev) each seed's ROM-free port = its port from the ROMs
     python tools/cd_basedata.py romfree SEED.asm OUT  the ROM-free port alone (no ROM file may be opened)
     python tools/cd_basedata.py info
 
-`check` is the proof: every output file byte for byte, with no ROM file opened. Seeds default to two generated ones
-(tools/cd_seed.py, build/career-day-gen); check a seed build didn't trace too.
+Use --profile website for the website base and supply patches from cd_seed.py's default settings. The legacy
+profile defaults to the original fixtures (build/career-day-gen). Use --rom to select a local assembled base.
+`check` compares every output file byte for byte with no ROM opened during the ROM-free port.
 """
 import argparse
 import ast
@@ -29,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PR = os.path.dirname(HERE)
@@ -38,13 +40,16 @@ try:
 except ImportError:
     pass
 import snes_basedata as BD  # noqa: E402
+from cd_seed import LEGACY_BASE, WEBSITE_BASE  # noqa: E402
 
-PATH = os.path.join(PR, "data", "cd_base.bin")
 # where the port finds FF V's tables and text and how the text is encoded: an asset table (kit snes_rip RipList.table)
 # made here from the disassembly's asset list, so the shipped generator carries none of the disassembly's files
-ASSETS = os.path.join(PR, "data", "cd_assets.json")
+DATA = {
+    LEGACY_BASE: ("cd_base.bin", "cd_assets.json"),
+    WEBSITE_BASE: ("cd_base_website.bin", "cd_assets_website.json"),
+}
 ZEROED = "__zeroed_text__"      # facts entry: {record: digest} of the text records zeroed in both images
-BASE = os.path.join(os.path.dirname(PR), "build", "career-day", "careerday_base.sfc")
+ROM = {LEGACY_BASE: "careerday_base.sfc", WEBSITE_BASE: "careerday_website_base.sfc"}
 WORK = os.path.join(PR, "build", "career-day-gen", "basedata")
 # generated seeds (the fixture seed 6477790 isn't one: their repo's ROM was assembled with other options, so its patch
 # also rewrites code, $F0/$F8; a generated seed writes data only)
@@ -52,12 +57,51 @@ SEEDS = [os.path.join(PR, "build", "career-day-gen", "s12345", "cd_seed.asm"),
          os.path.join(PR, "build", "career-day-gen", "s777", "cd_seed.asm")]
 
 
-def _roms():
+def assemble_website(jp_rom, asar, out):
+    """Reproduce the pinned Career Day server's base locally with a clean FF V Japan 1.0 ROM and Asar 1.91."""
+    import tempfile
+    import zlib
+    import snes_patch as SP
+    from cd_seed import DEFAULTS, GENERATOR, defines
+
+    rom = SP.unheader(Path(jp_rom).read_bytes())
+    if zlib.crc32(rom) != 0xc1bc267d:
+        raise SystemExit("cd_basedata: assembly needs a clean FF V Japan 1.0 ROM")
+    source = Path(GENERATOR)
+    patches = source / "patches"
+    for patch in ("ff5_lr_menu-1.0.ips", "ff5_optimize.ips", "ff5_reequip.ips"):
+        rom = SP.apply_ips(rom, (patches / patch).read_bytes())
+    header = bytes.fromhex("0001008000000000aabb040000000000").ljust(512, b"\0")
+    rom = SP.apply_ips(header + rom, (patches / "rpge.ips").read_bytes())
+    flags = dict(dash=1, learning=1, pitfalls=1, passages=1, double_atb=0, boss_exp=1, vanillarewards=0)
+    flags.update(defines(DEFAULTS))
+    command = [str(Path(asar).resolve()), "--fix-checksum=off", "--no-title-check"]
+    for name, value in flags.items():
+        command.extend(("--define", f"{name}={value}"))
+    with tempfile.TemporaryDirectory(prefix="cd-website-") as directory:
+        work = Path(directory) / "base.smc"
+        work.write_bytes(rom)
+        subprocess.run([*command, "all_patches.asm", str(work)], cwd=source / "career_day" / "asm", check=True)
+        out = Path(out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(SP.unheader(work.read_bytes()))
+    print(f"website base -> {out}")
+
+
+def _rom_path(profile):
+    return os.path.join(os.path.dirname(PR), "build", "career-day", ROM[profile])
+
+
+def _data_paths(profile):
+    return tuple(os.path.join(PR, "data", f) for f in DATA[profile])
+
+
+def _roms(profile=LEGACY_BASE, rom=None):
     import ff5snes as F5
     import snes_patch as SP
     with open(F5.vanilla_rom_path(), "rb") as f:
         van = SP.unheader(f.read())
-    base = SP.load(BASE, van)
+    base = SP.load(rom or _rom_path(profile), van)
     return van, base
 
 
@@ -135,10 +179,11 @@ def text_records(van, mod):
     return out
 
 
-def build(seeds):
+def build(seeds, profile=LEGACY_BASE, rom=None):
     import snes_patch as SP
     import snes_rip as R
-    van, base = _roms()
+    van, base = _roms(profile, rom)
+    path, assets = _data_paths(profile)
     offsets = {"vanilla": set(), "mod": set()}
     facts = {}
     R.RipList.seen.clear()
@@ -162,14 +207,14 @@ def build(seeds):
     v, b, kept = BD.zero_shared(van, base, text_records(van, base), shown)
     n = len(kept)
     facts[ZEROED] = repr(kept)
-    with open(ASSETS, "w", encoding="utf-8", newline="\n") as f:
+    with open(assets, "w", encoding="utf-8", newline="\n") as f:
         json.dump(_rl().table(), f, indent=0, sort_keys=True)
         f.write("\n")
-    size = BD.write(PATH, {"vanilla": (len(van), regs["vanilla"], v), "mod": (len(base), regs["mod"], b)}, facts)
+    size = BD.write(path, {"vanilla": (len(van), regs["vanilla"], v), "mod": (len(base), regs["mod"], b)}, facts)
     total = {k: sum(e - s for s, e in r) for k, r in regs.items()}
     print(f"cd_base: vanilla {total['vanilla']} bytes in {len(regs['vanilla'])} regions, base {total['mod']} in "
-          f"{len(regs['mod'])}; {n} vanilla text records zeroed; {len(facts)} facts; {size} bytes -> {PATH}; "
-          f"asset table {os.path.getsize(ASSETS)} bytes -> {ASSETS}")
+          f"{len(regs['mod'])}; {n} vanilla text records zeroed; {len(facts)} facts; {size} bytes -> {path}; "
+          f"asset table {os.path.getsize(assets)} bytes -> {assets}")
 
 
 def manifest(folder):
@@ -202,13 +247,14 @@ class NoRom:
         builtins.open = self.real
 
 
-def port_romfree(seed, name, out, path=PATH):
+def port_romfree(seed, name, out, *, profile=LEGACY_BASE):
     """A seed's port with no ROM: the data file's images and facts, the seed's patch on its base image."""
     import snes_patch as SP
     import snes_rip as R
+    path, assets = _data_paths(profile)
     images, facts = BD.load(path)
     BD.replay(facts)
-    R.set_assets("ff5", ASSETS)
+    R.set_assets("ff5", assets)
     if hasattr(_rl, "rl"):
         del _rl.rl
     try:
@@ -223,9 +269,9 @@ def port_romfree(seed, name, out, path=PATH):
         R.set_assets("ff5", None)
 
 
-def check(seeds):
+def check(seeds, profile=LEGACY_BASE, rom=None):
     import snes_patch as SP
-    van, base = _roms()
+    van, base = _roms(profile, rom)
     bad = 0
     for seed in seeds:
         tag = os.path.basename(os.path.dirname(seed))
@@ -234,7 +280,8 @@ def check(seeds):
         t1 = time.time()
         # a fresh process: nothing the ROM port read or cached is left (lru caches of ROM readers)
         out = os.path.join(WORK, "romfree")
-        subprocess.run([sys.executable, os.path.abspath(__file__), "romfree", seed, out], check=True)
+        subprocess.run([sys.executable, os.path.abspath(__file__), "romfree", seed, out, "--profile", profile],
+                       check=True)
         b = manifest(out)
         t2 = time.time()
         diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
@@ -246,26 +293,37 @@ def check(seeds):
     return 1 if bad else 0
 
 
-def info():
-    imgs, facts = BD.load(PATH, sparse=True)
+def info(profile=LEGACY_BASE):
+    path, _ = _data_paths(profile)
+    imgs, facts = BD.load(path, sparse=True)
     for k, (size, regs) in imgs.items():
         print(f"{k}: size {size:#x}, {len(regs)} regions, {sum(len(d) for _, d in regs)} bytes")
-    print(f"{len(facts)} facts; file {os.path.getsize(PATH)} bytes")
+    print(f"{len(facts)} facts; file {os.path.getsize(path)} bytes")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=("build", "check", "info", "romfree"))
-    ap.add_argument("seeds", nargs="*", help="romfree: SEED.asm OUT")
+    ap.add_argument("cmd", choices=("assemble-website", "build", "check", "info", "romfree"))
+    ap.add_argument("seeds", nargs="*", help="romfree: SEED.asm OUT; assemble-website: JP_ROM ASAR")
+    ap.add_argument("--profile", choices=tuple(DATA), default=LEGACY_BASE)
+    ap.add_argument("--rom", help="override the assembled base ROM path")
     a = ap.parse_args(argv)
+    if a.cmd == "assemble-website":
+        if len(a.seeds) != 2:
+            ap.error("assemble-website needs JP_ROM ASAR")
+        return assemble_website(*a.seeds, a.rom or _rom_path(WEBSITE_BASE))
     if a.cmd == "romfree":
-        port_romfree(a.seeds[0], "CdBaseCheck", a.seeds[1])
+        if len(a.seeds) != 2:
+            ap.error("romfree needs SEED.asm OUT")
+        port_romfree(a.seeds[0], "CdBaseCheck", a.seeds[1], profile=a.profile)
         return 0
+    if a.profile == WEBSITE_BASE and a.cmd in ("build", "check") and not a.seeds:
+        ap.error(f"{a.cmd} --profile website needs one or more website seed patches")
     if a.cmd == "build":
-        return build(a.seeds or SEEDS)
+        return build(a.seeds or SEEDS, a.profile, a.rom)
     if a.cmd == "check":
-        return check(a.seeds or SEEDS)
-    return info()
+        return check(a.seeds or SEEDS, a.profile, a.rom)
+    return info(a.profile)
 
 
 if __name__ == "__main__":
