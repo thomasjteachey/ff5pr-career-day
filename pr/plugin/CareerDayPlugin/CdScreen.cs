@@ -3,7 +3,7 @@ using PrKit.Seeds;
 namespace CareerDay
 {
     // The Career Day screen: the kit's options screen with Career Day's options (cd_flags.json: tools/cd_flags_export.py,
-    // the website's options that the one shipped base allows). A seed is any text, as on the website.
+    // the website's options supported by the port). A seed is any text, as on the website.
     sealed class CdScreen : SeedScreen
     {
         public CdScreen()
@@ -22,6 +22,13 @@ namespace CareerDay
         public override string PortNote => "Options marked * work partly in the Pixel Remaster port so far. Every option still goes into Career Day's own seed.";
         public override string RandomSeed() => new System.Random().Next(1, 1_000_000_000).ToString();
         public override bool LooksLikeFlags(string text) => text.Contains(":") || text.Contains("_");
+
+        protected override void OnActiveSeed(SeedInfo seed)
+        {
+            // Open a named preset with its current options. The saved seed still plays with its original flags.
+            if (presetName == "Website defaults" && Defs.Presets.TryGetValue(presetName, out var flags))
+                values.Parse(flags);
+        }
 
         // ExtraArgs: the port goes into the seed's own folder (cd_seed.py --port-sub)
         public override (string Name, string Value)[] ExtraArgs() => new[] { ("port-sub", "port"), ("name", Plugin.ModFolder) };

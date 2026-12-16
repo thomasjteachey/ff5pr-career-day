@@ -228,6 +228,6 @@
   }
  ],
  "presets": {
-  "Website defaults": "place_all_rewards tiering_config tiering_percentage:5 tiering_threshold:1 key_items_in_mib trapped_chests hints_flag default_abilities learning_abilities free_shops music_randomization exp_mult:4 boss_exp_percent:100 remove_ned portal_boss:Random"
+  "Website defaults": "place_all_rewards tiering_config tiering_percentage:5 tiering_threshold:1 trapped_chests hints_flag exp_mult:4 boss_exp_percent:100 portal_boss:Random"
  }
 }

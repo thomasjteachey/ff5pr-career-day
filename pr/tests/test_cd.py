@@ -1,9 +1,14 @@
 """Career Day for FINAL FANTASY V Pixel Remaster: its parts are where pr/modkit.json says and its Magicite folder loads."""
 import os
 import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import kitpath  # noqa: E402,F401
+import cd_flags_export  # noqa: E402
+import cd_seed  # noqa: E402
 from prkit import data, magicite, mods  # noqa: E402
 
 
@@ -24,6 +29,23 @@ class CdMod(unittest.TestCase):
     def test_plugin_project(self):
         if self.mod.plugin_project:
             self.assertTrue(os.path.isdir(self.mod.path(self.mod.plugin_project)))
+
+
+class CdDefaults(unittest.TestCase):
+    def test_website_preset_matches_the_generator(self):
+        options = cd_seed.options_from_flags(cd_flags_export.export()["presets"]["Website defaults"])
+        self.assertEqual(options, cd_seed.DEFAULTS)
+        self.assertEqual(cd_seed.base_for(options), cd_seed.WEBSITE_BASE)
+        for option in ("free_shops", "default_abilities", "learning_abilities", "music_randomization",
+                       "progressive_rewards", "grantkeyitems", "spoiler_log"):
+            self.assertFalse(options[option], option)
+        self.assertTrue(cd_seed.options_from(["free_shops=true"])["free_shops"])
+
+    def test_saves_without_base_metadata_use_the_legacy_base(self):
+        with tempfile.TemporaryDirectory() as folder:
+            patch = Path(folder) / "cd_seed.asm"
+            (patch.parent / "cd_seed.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(cd_seed.saved_base(patch), cd_seed.LEGACY_BASE)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1313 @@
+{
+"char_tables": {
+"battle_escape": [
+[
+"00",
+"\\0"
+],
+[
+"01",
+"{n}"
+],
+[
+"02",
+"{char}"
+],
+[
+"05",
+"\\t["
+],
+[
+"10",
+"\\var["
+],
+[
+"11",
+"{lvlchar}"
+],
+[
+"12",
+"{item}"
+],
+[
+"13",
+"{spell}"
+],
+[
+"15",
+"{ability}"
+],
+[
+"16",
+"{char00}"
+]
+],
+"battle_symbols_en": [
+[
+"96",
+" "
+],
+[
+"cf",
+":"
+]
+],
+"dlg_escape": [
+[
+"00",
+"\\0"
+],
+[
+"01",
+"{n}"
+],
+[
+"02",
+"{char}"
+],
+[
+"0c",
+"{wait}"
+],
+[
+"0f",
+"{page}"
+],
+[
+"10",
+"{gp}"
+],
+[
+"11",
+"{item}"
+],
+[
+"12",
+"{spell}"
+],
+[
+"17",
+"\\wait["
+]
+],
+"dlg_symbols_en": [
+[
+"9b",
+":"
+],
+[
+"ff",
+" "
+]
+],
+"dte_en": [
+[
+"94",
+"il"
+],
+[
+"95",
+"it"
+],
+[
+"97",
+"li"
+],
+[
+"98",
+"ll"
+],
+[
+"a4",
+"ti"
+],
+[
+"a5",
+"fi"
+],
+[
+"a6a7",
+"Bla"
+],
+[
+"a8a9",
+"pel"
+],
+[
+"ac",
+"if"
+],
+[
+"ad",
+"It"
+],
+[
+"ae",
+"tl"
+],
+[
+"af",
+"ir"
+],
+[
+"b0",
+"tt"
+]
+],
+"fixed_length_en": [
+[
+"96",
+" "
+],
+[
+"ff",
+"\\pad"
+]
+],
+"menu_escape_en": [
+[
+"00",
+"\\0"
+]
+],
+"small_symbols_en": [
+[
+"bc",
+"{key}"
+],
+[
+"bd",
+"{shoes}"
+],
+[
+"be",
+"{special}"
+],
+[
+"bf",
+"{hammer}"
+],
+[
+"c0",
+"{tent}"
+],
+[
+"c1",
+"{bowtie}"
+],
+[
+"c2",
+"{potion}"
+],
+[
+"c3",
+"{robe}"
+],
+[
+"c4",
+"{music}"
+],
+[
+"c6",
+"{star}"
+],
+[
+"c8",
+"{scroll}"
+],
+[
+"ca",
+"{claw}"
+],
+[
+"cc",
+"{gauntlet}"
+],
+[
+"e3",
+"{sword}"
+],
+[
+"e4",
+"{white}"
+],
+[
+"e5",
+"{black}"
+],
+[
+"e6",
+"{time}"
+],
+[
+"e7",
+"{dagger}"
+],
+[
+"e8",
+"{spear}"
+],
+[
+"e9",
+"{axe}"
+],
+[
+"ea",
+"{katana}"
+],
+[
+"eb",
+"{rod}"
+],
+[
+"ec",
+"{staff}"
+],
+[
+"ed",
+"{bow}"
+],
+[
+"ee",
+"{harp}"
+],
+[
+"ef",
+"{whip}"
+],
+[
+"f0",
+"{bell}"
+],
+[
+"f1",
+"{shield}"
+],
+[
+"f2",
+"{cap}"
+],
+[
+"f3",
+"{armor}"
+],
+[
+"f4",
+"{ring}"
+]
+],
+"text_en": [
+[
+"53",
+"0"
+],
+[
+"54",
+"1"
+],
+[
+"55",
+"2"
+],
+[
+"56",
+"3"
+],
+[
+"57",
+"4"
+],
+[
+"58",
+"5"
+],
+[
+"59",
+"6"
+],
+[
+"5a",
+"7"
+],
+[
+"5b",
+"8"
+],
+[
+"5c",
+"9"
+],
+[
+"5d",
+"{m}"
+],
+[
+"5e",
+"{h}"
+],
+[
+"5f",
+"{p}"
+],
+[
+"60",
+"A"
+],
+[
+"61",
+"B"
+],
+[
+"62",
+"C"
+],
+[
+"63",
+"D"
+],
+[
+"64",
+"E"
+],
+[
+"65",
+"F"
+],
+[
+"66",
+"G"
+],
+[
+"67",
+"H"
+],
+[
+"68",
+"I"
+],
+[
+"69",
+"J"
+],
+[
+"6a",
+"K"
+],
+[
+"6b",
+"L"
+],
+[
+"6c",
+"M"
+],
+[
+"6d",
+"N"
+],
+[
+"6e",
+"O"
+],
+[
+"6f",
+"P"
+],
+[
+"70",
+"Q"
+],
+[
+"71",
+"R"
+],
+[
+"72",
+"S"
+],
+[
+"73",
+"T"
+],
+[
+"74",
+"U"
+],
+[
+"75",
+"V"
+],
+[
+"76",
+"W"
+],
+[
+"77",
+"X"
+],
+[
+"78",
+"Y"
+],
+[
+"79",
+"Z"
+],
+[
+"7a",
+"a"
+],
+[
+"7b",
+"b"
+],
+[
+"7c",
+"c"
+],
+[
+"7d",
+"d"
+],
+[
+"7e",
+"e"
+],
+[
+"7f",
+"f"
+],
+[
+"80",
+"g"
+],
+[
+"81",
+"h"
+],
+[
+"82",
+"i"
+],
+[
+"83",
+"j"
+],
+[
+"84",
+"k"
+],
+[
+"85",
+"l"
+],
+[
+"86",
+"m"
+],
+[
+"87",
+"n"
+],
+[
+"88",
+"o"
+],
+[
+"89",
+"p"
+],
+[
+"8a",
+"q"
+],
+[
+"8b",
+"r"
+],
+[
+"8c",
+"s"
+],
+[
+"8d",
+"t"
+],
+[
+"8e",
+"u"
+],
+[
+"8f",
+"v"
+],
+[
+"90",
+"w"
+],
+[
+"91",
+"x"
+],
+[
+"92",
+"y"
+],
+[
+"93",
+"z"
+],
+[
+"99",
+"'"
+],
+[
+"9a",
+"''"
+],
+[
+"9c",
+";"
+],
+[
+"9d",
+","
+],
+[
+"9e",
+"("
+],
+[
+"9f",
+")"
+],
+[
+"a0",
+"/"
+],
+[
+"a1",
+"!"
+],
+[
+"a2",
+"?"
+],
+[
+"a3",
+"."
+],
+[
+"aa",
+"`"
+],
+[
+"ab",
+"``"
+],
+[
+"c5",
+"-"
+],
+[
+"cd",
+"%"
+],
+[
+"e2",
+"+"
+]
+]
+},
+"data": {
+"%s": {
+"asset_range": "0xCFEA00-0xCFF0BF"
+},
+"animals": {
+"asset_range": "0xD1ABA0-0xD1BDFF"
+},
+"armor_element": {
+"asset_range": "0xD12580-0xD126BF"
+},
+"armor_prop": {
+"asset_range": "0xD10600-0xD10A7F"
+},
+"armor_status": {
+"asset_range": "0xD126C0-0xD1287F"
+},
+"attack1": {
+"asset_range": "0xD17FA0-0xD1879F"
+},
+"attack2": {
+"asset_range": "0xD187A0-0xD18F9F"
+},
+"attack3": {
+"asset_range": "0xD18FA0-0xD1979F"
+},
+"attack_anim_frames": {
+"asset_range": "0xD9BE48-0xD9FFF7"
+},
+"attack_anim_script": {
+"asset_range": "0xD97F4E-0xD99654"
+},
+"attack_prop": {
+"asset_range": "0xD10B80-0xD1137F"
+},
+"attack_target": {
+"asset_range": "0xD99655-0xD99854"
+},
+"battle_bg_prop": {
+"asset_range": "0xD4BA21-0xD4BB30"
+},
+"battle_prop": {
+"asset_range": "0xD03000-0xD04FFF"
+},
+"battle_sprites1_en": {
+"asset_range": "0xD497C0-0xD49E4F"
+},
+"battle_sprites1_jp": {
+"asset_range": "0xD497C0-0xD49E4F"
+},
+"battle_sprites2": {
+"asset_range": "0xD49E50-0xD4A3BF"
+},
+"big_font_en": {
+"asset_range": "0xC3EB00-0xC3FDFF"
+},
+"big_font_jp": {
+"asset_range": "0xC3EB00-0xC3FDFF"
+},
+"char_prop": {
+"asset_range": "0xD17000-0xD1713F"
+},
+"cutscene_code": {
+"asset_range": "0xC37E4D-0xC3A06E"
+},
+"entrance_trigger": {
+"asset_range": "0xCE3AC0-0xCE58D1"
+},
+"equip_type": {
+"asset_range": "0xD12480-0xD1257F"
+},
+"event_battle_grp": {
+"asset_range": "0xD07800-0xD079FF"
+},
+"event_cond": {
+"asset_range": "0xD8E600-0xD8FFA7"
+},
+"event_script": {
+"asset_range": "0xC849DC-0xC9FF9B"
+},
+"event_trigger": {
+"asset_range": "0xCE2800-0xCE365F"
+},
+"font_width_en": {
+"asset_range": "0xE03225-0xE03724"
+},
+"gfx": {
+"asset_range": "0xD20000-0xD493FF"
+},
+"init_npc_switch": {
+"asset_range": "0xD8E000-0xD8E07F"
+},
+"item_prop": {
+"asset_range": "0xD10A80-0xD10B7F"
+},
+"kanji": {
+"asset_range": "0xDBD000-0xDBF7FF"
+},
+"map_anim": {
+"asset_range": "0xDF9B00-0xDFFBFF"
+},
+"map_anim_prop": {
+"asset_range": "0xC09D9B-0xC0A18A"
+},
+"map_bg3_gfx": {
+"asset_range": "0xDC0024-0xDC2D83"
+},
+"map_gfx": {
+"asset_range": "0xDC2E24-0xDF99E3"
+},
+"map_overlay": {
+"asset_range": "0xC0DF00-0xC0E4FF"
+},
+"map_pal": {
+"asset_range": "0xC3BB00-0xC3E6FF"
+},
+"map_pal_anim": {
+"asset_range": "0xCDFA40-0xCDFBA7"
+},
+"map_prop": {
+"asset_range": "0xCE9C00-0xCECFFF"
+},
+"map_sprite": {
+"asset_range": "0xDA0000-0xDB39FF"
+},
+"map_tile_prop": {
+"asset_range": "0xCFC56E-0xCFD7CB"
+},
+"map_tileset": {
+"asset_range": "0xCF0038-0xCFC501"
+},
+"map_treasures": {
+"asset_range": "0xD13000-0xD1320F"
+},
+"minimap": {
+"asset_range": "0xCFD800-0xCFDFFF"
+},
+"misc_battle": {
+"asset_range": "0xD0E003-0xD0E162"
+},
+"monster": {
+"asset_range": "0xCED000-0xCEF26F"
+},
+"monster_control": {
+"asset_range": "0xD05600-0xD05BFF"
+},
+"monster_gfx": {
+"asset_range": "0xD50000-0xD82FFF"
+},
+"monster_item": {
+"asset_range": "0xD05000-0xD055FF"
+},
+"monster_pos": {
+"asset_range": "0xD08900-0xD098FF"
+},
+"monster_prop": {
+"asset_range": "0xD00000-0xD02FFF"
+},
+"monster_release": {
+"asset_range": "0xD08600-0xD086FF"
+},
+"monster_special_prop": {
+"asset_range": "0xD09900-0xD09BFF"
+},
+"monster_stencil_large": {
+"asset_range": "0xD0D334-0xD0DBD3"
+},
+"monster_stencil_small": {
+"asset_range": "0xD0D004-0xD0D333"
+},
+"npc_prop": {
+"asset_range": "0xCE5DC2-0xCE9BFD"
+},
+"npc_script": {
+"asset_range": "0xCE0740-0xCE2293"
+},
+"overlay_prop": {
+"asset_range": "0xC0D9B8-0xC0DEFB"
+},
+"pal": {
+"asset_range": "0xD1A3A0-0xD1AB9F"
+},
+"prophecy_text": {
+"asset_range": "0xE03725-0xE04C24"
+},
+"rand_battle_grp": {
+"asset_range": "0xD06800-0xD06FFF"
+},
+"rng_tbl": {
+"asset_range": "0xC0FEC0-0xC0FFBF"
+},
+"sample_brr": {
+"asset_range": "0xC446AA-0xC5E5E7"
+},
+"sample_brr_2f": {
+"asset_range": "0xDBF800-0xDBFFA2"
+},
+"sample_brr_33": {
+"asset_range": "0xD4F000-0xD4FE7D"
+},
+"sfx_brr": {
+"asset_range": "0xC41E3F-0xC41F4E"
+},
+"sfx_script": {
+"asset_range": "0xC41F95-0xC43B96"
+},
+"small_font_en": {
+"asset_range": "0xD1F000-0xD1FFFF"
+},
+"small_font_jp": {
+"asset_range": "0xD1F000-0xD1FFFF"
+},
+"song_script": {
+"asset_range": "0xC5E5E8-0xC6FE75"
+},
+"song_script_41": {
+"asset_range": "0xD0C800-0xD0CFD8"
+},
+"sub_battle_grp": {
+"asset_range": "0xD08000-0xD083FF"
+},
+"sub_battle_rate": {
+"asset_range": "0xD084C0-0xD0853F"
+},
+"sub_tilemap": {
+"asset_range": "0xCB0290-0xCDF9FE"
+},
+"the_end": {
+"asset_range": "0xD0E4CB-0xD0EBE4"
+},
+"timer_font": {
+"asset_range": "0xCDFE00-0xCDFFFF"
+},
+"treasure_prop": {
+"asset_range": "0xD13210-0xD135FF"
+},
+"unknown_c0cf00": {
+"asset_range": "0xC0CF00-0xC0D23F"
+},
+"unknown_c0d240": {
+"asset_range": "0xC0D240-0xC0D33F"
+},
+"unknown_c30200": {
+"asset_range": "0xC30200-0xC302B2"
+},
+"unknown_c302b3": {
+"asset_range": "0xC302B3-0xC30367"
+},
+"unknown_c30368": {
+"asset_range": "0xC30368-0xC305F8"
+},
+"unknown_c305f9": {
+"asset_range": "0xC305F9-0xC305FC"
+},
+"unknown_c305fd": {
+"asset_range": "0xC305FD-0xC30662"
+},
+"unknown_c30663": {
+"asset_range": "0xC30663-0xC3067B"
+},
+"unknown_c3067c": {
+"asset_range": "0xC3067C-0xC306F4"
+},
+"unknown_c306f5": {
+"asset_range": "0xC306F5-0xC309D1"
+},
+"unknown_c309d2": {
+"asset_range": "0xC309D2-0xC30D88"
+},
+"unknown_c30d89": {
+"asset_range": "0xC30D89-0xC30DA2"
+},
+"unknown_c30da3": {
+"asset_range": "0xC30DA3-0xC30E1A"
+},
+"unknown_c30e1b": {
+"asset_range": "0xC30E1B-0xC30E6F"
+},
+"unknown_c30e70": {
+"asset_range": "0xC30E70-0xC30F49"
+},
+"unknown_c30f4a": {
+"asset_range": "0xC30F4A-0xC30F6F"
+},
+"unknown_c30f70": {
+"asset_range": "0xC30F70-0xC31176"
+},
+"unknown_c31177": {
+"asset_range": "0xC31177-0xC31242"
+},
+"unknown_c31243": {
+"asset_range": "0xC31243-0xC31C64"
+},
+"unknown_c31c65": {
+"asset_range": "0xC31C65-0xC31C68"
+},
+"unknown_c31c69": {
+"asset_range": "0xC31C69-0xC31D24"
+},
+"unknown_c31d25": {
+"asset_range": "0xC31D25-0xC31D47"
+},
+"unknown_c31d48": {
+"asset_range": "0xC31D48-0xC31DFD"
+},
+"unknown_c31dfe": {
+"asset_range": "0xC31DFE-0xC31E82"
+},
+"unknown_c31e83": {
+"asset_range": "0xC31E83-0xC32D21"
+},
+"unknown_c32d22": {
+"asset_range": "0xC32D22-0xC3331E"
+},
+"unknown_c3331f": {
+"asset_range": "0xC3331F-0xC33341"
+},
+"unknown_c33342": {
+"asset_range": "0xC33342-0xC333F5"
+},
+"unknown_c333f6": {
+"asset_range": "0xC333F6-0xC3362A"
+},
+"unknown_c3362b": {
+"asset_range": "0xC3362B-0xC3383B"
+},
+"unknown_c3383c": {
+"asset_range": "0xC3383C-0xC33908"
+},
+"unknown_c33909": {
+"asset_range": "0xC33909-0xC34451"
+},
+"unknown_c34452": {
+"asset_range": "0xC34452-0xC34468"
+},
+"unknown_c34469": {
+"asset_range": "0xC34469-0xC34DF7"
+},
+"unknown_c34df8": {
+"asset_range": "0xC34DF8-0xC34E33"
+},
+"unknown_c34e34": {
+"asset_range": "0xC34E34-0xC350D3"
+},
+"unknown_c350d4": {
+"asset_range": "0xC350D4-0xC351EE"
+},
+"unknown_c351ef": {
+"asset_range": "0xC351EF-0xC35B1D"
+},
+"unknown_c35b1e": {
+"asset_range": "0xC35B1E-0xC366D7"
+},
+"unknown_c366d8": {
+"asset_range": "0xC366D8-0xC372E6"
+},
+"unknown_c372e7": {
+"asset_range": "0xC372E7-0xC37444"
+},
+"unknown_c37445": {
+"asset_range": "0xC37445-0xC3750C"
+},
+"unknown_c3750d": {
+"asset_range": "0xC3750D-0xC37599"
+},
+"unknown_c3759a": {
+"asset_range": "0xC3759A-0xC3765B"
+},
+"unknown_c3765c": {
+"asset_range": "0xC3765C-0xC377AD"
+},
+"unknown_c377ae": {
+"asset_range": "0xC377AE-0xC37890"
+},
+"unknown_c37891": {
+"asset_range": "0xC37891-0xC37A06"
+},
+"unknown_c37a07": {
+"asset_range": "0xC37A07-0xC37A68"
+},
+"unknown_c37a69": {
+"asset_range": "0xC37A69-0xC37B91"
+},
+"unknown_c37b92": {
+"asset_range": "0xC37B92-0xC37E4C"
+},
+"unknown_d0e220": {
+"asset_range": "0xD0E220-0xD0E31F"
+},
+"unknown_d99ef2": {
+"asset_range": "0xD99EF2-0xD9A485"
+},
+"unknown_d9a7b0": {
+"asset_range": "0xD9A7B0-0xD9B35D"
+},
+"vehicle": {
+"asset_range": "0xDB3A00-0xDB4D7F"
+},
+"weapon_hit": {
+"asset_range": "0xD19BA0-0xD1A39F"
+},
+"weapon_prop": {
+"asset_range": "0xD10000-0xD105FF"
+},
+"weapons": {
+"asset_range": "0xD197A0-0xD19B9F"
+},
+"window": {
+"asset_range": "0xC0D340-0xC0D37F"
+},
+"window_en": {
+"asset_range": "0xC0D380-0xC0D97F"
+},
+"window_jp": {
+"asset_range": "0xC0D380-0xC0D97F"
+},
+"world_battle_grp": {
+"asset_range": "0xD07A00-0xD07FFF"
+},
+"world_battle_rate": {
+"asset_range": "0xD08400-0xD084BF"
+},
+"world_sprite": {
+"asset_range": "0xDB4D80-0xDB7FFF"
+},
+"world_tilemap": {
+"asset_range": "0xC70000-0xC8220F"
+}
+},
+"format": "snes-asset-table-1",
+"langs": [
+"en"
+],
+"text": {
+"ability_desc_en": {
+"asset_range": "0xD17411-0xD17C55",
+"char_tables": [
+"battle_escape",
+"small_symbols_en",
+"battle_symbols_en",
+"text_en",
+"dte_en"
+],
+"ptr_offset": "0xD10000",
+"ptr_range": "0xD1716C-0xD17249"
+},
+"attack_name_en": {
+"asset_range": "0xD11E8A-0xD1247A",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 9
+},
+"attack_name_long_en": {
+"asset_range": "0xE71780-0xE7273F",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 24
+},
+"attack_name_short_en": {
+"asset_range": "0xE70F90-0xE7177B",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 12
+},
+"battle_cmd_name_en": {
+"asset_range": "0xE01150-0xE013EF",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 7
+},
+"battle_dlg_en": {
+"asset_range": "0xE73B00-0xE74FAC",
+"char_tables": [
+"text_en",
+"battle_symbols_en",
+"battle_escape"
+],
+"ptr_offset": "0xE70000",
+"ptr_range": "0xD0F000-0xD0F1D3"
+},
+"battle_msg_en": {
+"asset_range": "0xE72760-0xE72DDD",
+"char_tables": [
+"battle_escape",
+"battle_symbols_en",
+"text_en",
+"dte_en"
+],
+"ptr_offset": "0xE70000",
+"ptr_range": "0xD139A9-0xD13BA8"
+},
+"dlg_en": {
+"asset_range": "0xE10000-0xE36FBA",
+"char_tables": [
+"text_en",
+"dlg_escape",
+"dlg_symbols_en"
+],
+"ptr_range": "0xE013F0-0xE02D3F"
+},
+"item_desc_en": {
+"asset_range": "0xD14100-0xD14607",
+"char_tables": [
+"battle_escape",
+"battle_symbols_en",
+"text_en",
+"dte_en"
+],
+"ptr_offset": "0xD10000",
+"ptr_range": "0xD14000-0xD140FF"
+},
+"item_desc_old_en": {
+"asset_range": "0xE75200-0xE757BD",
+"char_tables": [
+"battle_escape",
+"battle_symbols_en",
+"text_en",
+"dte_en"
+],
+"ptr_offset": "0xE70000",
+"ptr_range": "0xE75100-0xE751FF"
+},
+"item_name_en": {
+"asset_range": "0xD11380-0xD11C7F",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 9
+},
+"item_name_long_en": {
+"asset_range": "0xE75860-0xE7705F",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 24
+},
+"job_desc_en": {
+"asset_range": "0xD1724A-0xD17411",
+"char_tables": [
+"battle_escape",
+"battle_symbols_en",
+"text_en",
+"dte_en"
+],
+"ptr_offset": "0xD10000",
+"ptr_range": "0xD17140-0xD1716B"
+},
+"job_name_en": {
+"asset_range": "0xD15600-0xD156AF",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 8
+},
+"key_item_name_en": {
+"asset_range": "0xE73500-0xE7369F",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 13
+},
+"magic_name_en": {
+"asset_range": "0xD11C80-0xD11E89",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 6
+},
+"map_title_en": {
+"asset_range": "0xE70000-0xE70672",
+"char_tables": [
+"text_en",
+"dlg_symbols_en"
+],
+"is_sequential": true,
+"ptr_offset": "0xE70000",
+"ptr_range": "0xD07000-0xD07147"
+},
+"menu_text_en": {
+"asset_range": "0xE72F00-0xE733EB",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"menu_escape_en",
+"battle_symbols_en",
+"dte_en"
+],
+"ptr_offset": "0xE70000",
+"ptr_range": "0xC0F987-0xC0FA9C"
+},
+"monster_name_en": {
+"asset_range": "0xE00050-0xE00F4F",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 10
+},
+"monster_special_name_en": {
+"asset_range": "0xE73700-0xE73AFF",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 16
+},
+"passive_ability_name_en": {
+"asset_range": "0xD16200-0xD16307",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 8
+},
+"passive_ability_name_long_en": {
+"asset_range": "0xE77060-0xE77377",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 24
+},
+"shop_name_en": {
+"asset_range": "0xD12D00-0xD12D3F",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 8
+},
+"special_ability_name_en": {
+"asset_range": "0xE70900-0xE70F8F",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 16
+},
+"status_name_en": {
+"asset_range": "0xD128B6-0xD12975",
+"char_tables": [
+"small_symbols_en",
+"text_en",
+"fixed_length_en",
+"dte_en"
+],
+"item_size": 8
+}
+}
+}
