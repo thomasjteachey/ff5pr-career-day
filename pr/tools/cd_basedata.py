@@ -105,23 +105,21 @@ def _roms(profile=LEGACY_BASE, rom=None):
     return van, base
 
 
+# the port's format: the plugin re-ports a seed whose port/cd_port_version.txt says another (CdSeeds.CurrentVersion);
+# 5: the package's native story flags (kit data/snes_native_flags.json) and BGM fades
+PORT_VERSION = "5"
+
+
 def _port(mod, name, van, out, cleared_dialogue=()):
     import port_ff5 as PF
-
-    class SeedPort(PF.Port):
-        def _texts(self):
-            mod_texts, vanilla_texts, sure, weak = super()._texts()
-            for line in cleared_dialogue:
-                vanilla_texts.pop(line, None)
-            return mod_texts, vanilla_texts, sure, weak
-
     if os.path.isdir(out):
         shutil.rmtree(out)
-    p = SeedPort(mod, name, van, out=out)
+    p = PF.Port(mod, name, van, out=out)
+    p.cleared_lines = tuple(cleared_dialogue)
     p.log = lambda *a, **k: None
     p.run()
     with open(os.path.join(out, "cd_port_version.txt"), "w", encoding="ascii") as f:
-        f.write("4\n")
+        f.write(PORT_VERSION + "\n")
     return out
 
 
@@ -255,13 +253,6 @@ class NoRom:
         builtins.open = self.real
 
 
-def blanked_dialogue(writes, records, kept):
-    """A seed's explicit terminator replaces the original line, even though the compact base also reads as blank."""
-    empty_digest = hashlib.sha1(b"").hexdigest()[:16]  # the normalized text digests from BD.zero_shared()
-    return [int(key.split(":")[1]) for key, (_, (start, _)) in records.items()
-            if key.startswith("dlg_en:") and writes.get(start) == 0 and kept.get(key) not in (None, empty_digest)]
-
-
 def port_romfree(seed, name, out, *, profile=LEGACY_BASE):
     """A seed's port with no ROM: the data file's images and facts, the seed's patch on its base image."""
     import snes_asm
@@ -280,7 +271,9 @@ def port_romfree(seed, name, out, *, profile=LEGACY_BASE):
             kept = ast.literal_eval(facts.get(ZEROED, "{}"))
             records = text_records(images["vanilla"], mod)
             mod = BD.rezero(mod, records, kept, shown)
-            cleared = blanked_dialogue(patch.written(), records, kept)
+            # a line the seed deleted (its terminator over the line) reads as unchanged on the base: it shows blank
+            cleared = [int(k.split(":")[1]) for k in BD.blanked(records, kept, patch.written(), shown)
+                       if k.startswith("dlg_en:")]
             return _port(mod, name, images["vanilla"], out, cleared)
     finally:
         BD.off()

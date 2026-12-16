@@ -44,16 +44,8 @@ namespace CareerDay
             CdSeeds.Setup.Data = Data;
             CdSeeds.Init();                // set up the game's data and update the selected seed before starting the hosts
             var harmony = new Harmony(Guid);
-            // Career Day begins after the Tycoon Meteor rescue and the party's first meeting with Galuf.
-            NativeStoryFlags.Add(harmony, 0, 2, 0x132);
-            NativeStoryFlags.Add(harmony, 0, 3, 0x010);
-            NativeStoryFlags.Add(harmony, 0, 4, 0x010);
-            // The approach, lookout scenes and Faris recruitment at the Pirates' Hideout are also complete.
-            NativeStoryFlags.Add(harmony, 0, 7, 0x015);
-            NativeStoryFlags.Add(harmony, 0, 8, 0x013);
-            NativeStoryFlags.Add(harmony, 0, 9, 0x014);
-            NativeStoryFlags.Add(harmony, 0, 10, 0x11C);
-            NativeStoryFlags.Add(harmony, 0, 12, 0x015);
+            // (the PR scenario flags for the opening scenes Career Day starts after come with the port's package:
+            // the kit's data/snes_native_flags.json, read by NativeStoryFlags)
             // Career Day's own saves, apart from the game's own and other mods' (PrKit/ModSaves.cs)
             ModSaves.Apply(harmony, ModFolder);
             // the installed seed's port on the kit's hosts; one controller, one input on the Steam Deck; test runs
@@ -80,6 +72,8 @@ namespace CareerDay
                 {
                     if (id == Last.Defaine.TitleCommandId.NewGame && CdSeeds.RestartNeeded)
                         Kit.Warn($"[cd] New Game with seed {CdSeeds.Started} still running; seed {CdSeeds.Installed} needs a restart");
+                    if (id == Last.Defaine.TitleCommandId.NewGame && CdSeeds.Updating)
+                        Kit.Warn($"[cd] New Game while seed {CdSeeds.Installed}'s port is still being updated: it plays the older port");
                 };
                 TitleMenuEntry.Patch(harmony);
                 // Track in the field menu: the seed's key items, locks, worlds and checks (the kit's PortTrack pages)
@@ -137,6 +131,7 @@ namespace CareerDay
             try
             {
                 Plugin.Features?.Update();
+                CdSeeds.Update();
                 if (Plugin.Screen != null && Plugin.Screen.Active) { Plugin.Screen.Poll(); Plugin.Screen.Update(); }
                 CdHarness.Update();
             }
