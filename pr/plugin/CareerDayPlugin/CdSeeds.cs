@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text.Json;
+using System.Threading.Tasks;
 using PrKit;
 using PrKit.Seeds;
 
@@ -15,7 +16,7 @@ namespace CareerDay
     {
         public const string Marker = "cd_installed.txt";   // in the Magicite folder: the seed id its port came from
         const string PortVersion = "cd_port_version.txt";
-        const string CurrentVersion = "5";   // tools/cd_basedata.py PORT_VERSION (tests/test_cd.py checks they match)
+        const string CurrentVersion = "6";   // tools/cd_basedata.py PORT_VERSION (tests/test_cd.py checks they match)
 
         public sealed class Seed : SeedInfo
         {
@@ -64,14 +65,21 @@ namespace CareerDay
             // Refreshing the extracted game data can replace the Magicite folder and its marker.
             string seedId = Started != "" ? Started : installed;
             if (seedId == "") seedId = Lib.Active?.Id ?? "";
+            // A port from an older Career Day: one already re-ported goes in now (a copy); otherwise the generator
+            // re-ports it in the background (up to two minutes: never in the game's start), and Update takes it in
+            // at the title screen. Until then the game plays the older port.
             if (seedId != "" && Setup.Done && !CurrentPort(MagiciteDir.FolderPath(Plugin.ModFolder)))
             {
                 try
                 {
                     if (Lib.Load(seedId) is Seed seed)
                     {
-                        Install(seed);
-                        Started = ReadMarker();
+                        if (ReadyPort(seed) != null)
+                        {
+                            Install(seed);
+                            Started = ReadMarker();
+                        }
+                        else StartUpdate(seed);
                     }
                 }
                 catch (Exception e) { Kit.Error($"[cd] the installed seed could not be updated: {e.Message}"); }
@@ -125,18 +133,56 @@ namespace CareerDay
                      (RestartNeeded ? "it takes hold at the next start" : live ? "the game plays it now" : "the game started with it"));
         }
 
+        static Task<string> updating;
+        static Seed updatingSeed;
+
+        // a seed's port being made again for this Career Day (StartUpdate)
+        public static bool Updating => updating != null;
+
+        static void StartUpdate(Seed seed)
+        {
+            updatingSeed = seed;
+            Kit.Info($"[cd] seed {seed.Id}'s port is from an older Career Day: porting it again in the background");
+            updating = Task.Run(() => PortFor(seed));
+        }
+
+        // every frame (CareerDayRunner): a finished re-port goes in at the title screen, where the game takes it in
+        public static void Update()
+        {
+            if (updating == null || !updating.IsCompleted || !LivePort.Possible) return;
+            var job = updating;
+            var seed = updatingSeed;
+            updating = null;
+            updatingSeed = null;
+            if (job.IsFaulted)
+            {
+                Kit.Error($"[cd] the installed seed could not be updated: {job.Exception?.GetBaseException().Message}");
+                return;
+            }
+            if (Installed != seed.Id) return;   // another seed was chosen meanwhile
+            try { Install(seed); }
+            catch (Exception e) { Kit.Error($"[cd] the installed seed could not be updated: {e.Message}"); }
+        }
+
         static bool CurrentPort(string path)
         {
             var version = Path.Combine(path, PortVersion);
             return File.Exists(version) && File.ReadAllText(version).Trim() == CurrentVersion;
         }
 
-        static string PortFor(Seed seed)
+        // the seed's port for this Career Day if one is made already, else null
+        static string ReadyPort(Seed seed)
         {
             var original = Path.Combine(seed.Dir, seed.Port);
             if (CurrentPort(original)) return original;
             var updated = Path.Combine(seed.Dir, "port-v" + CurrentVersion);
-            if (CurrentPort(updated)) return updated;
+            return CurrentPort(updated) ? updated : null;
+        }
+
+        static string PortFor(Seed seed)
+        {
+            if (ReadyPort(seed) is string ready) return ready;
+            var updated = Path.Combine(seed.Dir, "port-v" + CurrentVersion);
             var (_, script, error) = Gen.Resolve();
             if (error != null) throw new InvalidOperationException(error);
             var patch = Path.Combine(seed.Dir, "cd_seed.asm");
