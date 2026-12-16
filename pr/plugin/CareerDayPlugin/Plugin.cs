@@ -42,8 +42,7 @@ namespace CareerDay
                 "The ff6-mod project folder, for a development PC without the bundle.").Value.Trim();
             CdSeeds.Lib.Keep = Config.Bind("Seeds", "Keep", 10, "How many generated seeds to keep.").Value;
             CdSeeds.Setup.Data = Data;
-            CdSeeds.Setup.EnsureSetUp();   // a player's install: the game's files the port reads, made from this game (once)
-            CdSeeds.Init();                // update an installed seed before the event host reads its package
+            CdSeeds.Init();                // set up the game's data and update the selected seed before starting the hosts
             var harmony = new Harmony(Guid);
             // Career Day begins after the Tycoon Meteor rescue and the party's first meeting with Galuf.
             NativeStoryFlags.Add(harmony, 0, 2, 0x132);
