@@ -49,7 +49,16 @@ DATA = {
     WEBSITE_BASE: ("cd_base_website.bin", "cd_assets_website.json"),
 }
 ZEROED = "__zeroed_text__"      # facts entry: {record: digest} of the text records zeroed in both images
-ROM = {LEGACY_BASE: "careerday_base.sfc", WEBSITE_BASE: "careerday_website_base.sfc"}
+# The known code patches (kit patch_catalog, its data/snes_patches.json) the porter must find in each base: from them
+# it takes the chest reward codes, the reward chains, the WarpShard's rooms (Career Day's own maps: the opening and the
+# warp area) and the warp flags. Without the catalog the scan finds nothing and the base data would lose them all.
+PATCHES = {
+    LEGACY_BASE: ("careerday/chest-reward-types", "careerday/progressive-rewards", "careerday/warpshard",
+                  "careerday/warp-flags"),
+    WEBSITE_BASE: ("careerday/chest-reward-types", "careerday/warpshard", "careerday/warp-flags"),
+}
+KNOWN_PATCHES = "port_ff5.known_patches("   # the recorded fact's key
+ROM ={LEGACY_BASE: "careerday_base.sfc", WEBSITE_BASE: "careerday_website_base.sfc"}
 WORK = os.path.join(PR, "build", "career-day-gen", "basedata")
 # generated seeds (the fixture seed 6477790 isn't one: their repo's ROM was assembled with other options, so its patch
 # also rewrites code, $F0/$F8; a generated seed writes data only)
@@ -105,9 +114,12 @@ def _roms(profile=LEGACY_BASE, rom=None):
     return van, base
 
 
-# the port's format: the plugin re-ports a seed whose port/cd_port_version.txt says another (CdSeeds.CurrentVersion);
-# 5: the package's native story flags (kit data/snes_native_flags.json) and BGM fades
-PORT_VERSION = "5"
+# Raise when a change alters ported seeds: the plugin re-ports seeds whose version differs. CdSeeds.cs
+# CurrentVersion must match (tests/test_cd.py checks).
+# 5: blank lines a seed clears stay blank (an older port showed the shared line).
+# 6: the package carries the native story flags (kit data/snes_native_flags.json) and BGM fades;
+#    blanked lines come from the kit (snes_basedata.blanked).
+PORT_VERSION = "6"
 
 
 def _port(mod, name, van, out, cleared_dialogue=()):
@@ -209,6 +221,11 @@ def build(seeds, profile=LEGACY_BASE, rom=None):
         BD.off()
         print(f"traced {os.path.basename(os.path.dirname(seed)) or seed}: {len(offsets['mod'])} mod bytes, "
               f"{len(offsets['vanilla'])} vanilla bytes, {len(facts)} facts")
+    missing = missing_patches(facts, profile)
+    if missing:
+        raise SystemExit(f"cd_basedata: the {profile} base lacks {', '.join(missing)}: the kit's patch catalog "
+                         "(data/snes_patches.json) is missing or lacks them, so seeds would lose Career Day's own "
+                         "maps, warp flags and chest rewards. Build where the catalog is.")
     regs = {k: BD.regions(whole_assets(v, van)) for k, v in offsets.items()}
     v, b, kept = BD.zero_shared(van, base, text_records(van, base), shown)
     n = len(kept)
@@ -221,6 +238,25 @@ def build(seeds, profile=LEGACY_BASE, rom=None):
     print(f"cd_base: vanilla {total['vanilla']} bytes in {len(regs['vanilla'])} regions, base {total['mod']} in "
           f"{len(regs['mod'])}; {n} vanilla text records zeroed; {len(facts)} facts; {size} bytes -> {path}; "
           f"asset table {os.path.getsize(assets)} bytes -> {assets}")
+
+
+def missing_patches(facts, profile):
+    """The patches PATCHES names for the profile that the recorded known_patches fact lacks (all when it is absent)."""
+    found = set()
+    for k, v in facts.items():
+        if k.startswith(KNOWN_PATCHES):
+            found |= {p["id"] for p in ast.literal_eval(v)}
+    return [p for p in PATCHES[profile] if p not in found]
+
+
+def verify(profile):
+    """Refuse a shipped base data file whose recorded known patches lack the profile's (missing_patches)."""
+    path, _ = _data_paths(profile)
+    _, facts = BD.load(path, sparse=True)
+    missing = missing_patches(facts, profile)
+    if missing:
+        raise SystemExit(f"cd_basedata: data/{os.path.basename(path)} lacks {', '.join(missing)}: rebuild it with "
+                         f"tools/cd_basedata.py build --profile {profile} where the kit's patch catalog is")
 
 
 def manifest(folder):
@@ -318,7 +354,12 @@ def main(argv=None):
     ap.add_argument("seeds", nargs="*", help="romfree: SEED.asm OUT; assemble-website: JP_ROM ASAR")
     ap.add_argument("--profile", choices=tuple(DATA), default=LEGACY_BASE)
     ap.add_argument("--rom", help="override the assembled base ROM path")
+    ap.add_argument("--assets", help="build/check: read FF V's tables and texts from this asset table (data/cd_assets*.json) "
+                                     "instead of the disassembly (build/ff5-disasm)")
     a = ap.parse_args(argv)
+    if a.assets:
+        import snes_rip as R
+        R.set_assets("ff5", a.assets)
     if a.cmd == "assemble-website":
         if len(a.seeds) != 2:
             ap.error("assemble-website needs JP_ROM ASAR")

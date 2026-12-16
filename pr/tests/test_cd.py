@@ -12,6 +12,17 @@ import cd_seed  # noqa: E402
 from prkit import data, magicite, mods  # noqa: E402
 
 
+class CdPortVersion(unittest.TestCase):
+    def test_plugin_matches_porter(self):
+        import re
+        import cd_basedata
+        here = Path(__file__).resolve().parent.parent
+        cs = (here / "plugin" / "CareerDayPlugin" / "CdSeeds.cs").read_text(encoding="utf-8")
+        found = re.search(r'const string CurrentVersion = "([^"]+)"', cs)
+        self.assertIsNotNone(found)
+        self.assertEqual(found.group(1), cd_basedata.PORT_VERSION)
+
+
 class CdMod(unittest.TestCase):
     def setUp(self):
         self.mod = mods.get("cd")
@@ -46,6 +57,31 @@ class CdDefaults(unittest.TestCase):
             patch = Path(folder) / "cd_seed.asm"
             (patch.parent / "cd_seed.json").write_text("{}", encoding="utf-8")
             self.assertEqual(cd_seed.saved_base(patch), cd_seed.LEGACY_BASE)
+
+
+class CdBasePatches(unittest.TestCase):
+    """Base data built without the kit's patch catalog records no known patches: seeds lost Career Day's own maps
+    (0.1.13's website base started New Game on PR map 1 and had no warp area)."""
+
+    def test_missing_catalog_is_refused(self):
+        import cd_basedata
+        key = cd_basedata.KNOWN_PATCHES + "<mod>, <vanilla>)"
+        self.assertEqual(cd_basedata.missing_patches({key: "[]"}, cd_seed.WEBSITE_BASE),
+                         list(cd_basedata.PATCHES[cd_seed.WEBSITE_BASE]))
+        self.assertEqual(cd_basedata.missing_patches({}, cd_seed.LEGACY_BASE),
+                         list(cd_basedata.PATCHES[cd_seed.LEGACY_BASE]))
+        found = repr([{"id": p, "data": {}} for p in cd_basedata.PATCHES[cd_seed.WEBSITE_BASE]])
+        self.assertEqual(cd_basedata.missing_patches({key: found}, cd_seed.WEBSITE_BASE), [])
+        self.assertEqual(cd_basedata.missing_patches({key: found}, cd_seed.LEGACY_BASE),
+                         ["careerday/progressive-rewards"])
+
+    def test_shipped_base_data_has_the_patches(self):
+        import cd_basedata
+        for profile in cd_basedata.DATA:
+            path, _ = cd_basedata._data_paths(profile)
+            if not os.path.isfile(path):
+                continue            # ROM-derived, git-ignored: only on the maintainer's machine
+            cd_basedata.verify(profile)
 
 
 if __name__ == "__main__":
