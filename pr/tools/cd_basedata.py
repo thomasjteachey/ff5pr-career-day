@@ -105,6 +105,12 @@ def _roms(profile=LEGACY_BASE, rom=None):
     return van, base
 
 
+# Raise when a change alters ported seeds: the plugin re-ports seeds whose version differs. CdSeeds.cs
+# CurrentVersion must match (tests/test_cd.py checks).
+# 5: blank lines a seed clears stay blank (an older port showed the shared line).
+PORT_VERSION = "5"
+
+
 def _port(mod, name, van, out, cleared_dialogue=()):
     import port_ff5 as PF
 
@@ -121,7 +127,7 @@ def _port(mod, name, van, out, cleared_dialogue=()):
     p.log = lambda *a, **k: None
     p.run()
     with open(os.path.join(out, "cd_port_version.txt"), "w", encoding="ascii") as f:
-        f.write("4\n")
+        f.write(PORT_VERSION + "\n")
     return out
 
 
