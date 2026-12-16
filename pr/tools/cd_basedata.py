@@ -49,16 +49,19 @@ DATA = {
     WEBSITE_BASE: ("cd_base_website.bin", "cd_assets_website.json"),
 }
 ZEROED = "__zeroed_text__"      # facts entry: {record: digest} of the text records zeroed in both images
-# The known code patches (kit patch_catalog, its data/snes_patches.json) the porter must find in each base: from them
-# it takes the chest reward codes, the reward chains, the WarpShard's rooms (Career Day's own maps: the opening and the
-# warp area) and the warp flags. Without the catalog the scan finds nothing and the base data would lose them all.
+# Career Day's own entries for the kit's known-patch catalogue (kit tools/patch_catalog.py): registered with the kit's
+# catalogue whenever a port reads the ROMs (_roms), so the porter's scan knows Career Day's code
+CATALOG = os.path.join(PR, "data", "snes_patches_careerday.json")
+# The known code patches the porter must find in each base: from them it takes the chest reward codes, the reward
+# chains, the WarpShard's rooms (Career Day's own maps: the opening and the warp area) and the warp flags. A scan without
+# CATALOG finds none of them and the base data would lose them all.
 PATCHES = {
     LEGACY_BASE: ("careerday/chest-reward-types", "careerday/progressive-rewards", "careerday/warpshard",
                   "careerday/warp-flags"),
     WEBSITE_BASE: ("careerday/chest-reward-types", "careerday/warpshard", "careerday/warp-flags"),
 }
 KNOWN_PATCHES = "port_ff5.known_patches("   # the recorded fact's key
-ROM ={LEGACY_BASE: "careerday_base.sfc", WEBSITE_BASE: "careerday_website_base.sfc"}
+ROM = {LEGACY_BASE: "careerday_base.sfc", WEBSITE_BASE: "careerday_website_base.sfc"}
 WORK = os.path.join(PR, "build", "career-day-gen", "basedata")
 # generated seeds (the fixture seed 6477790 isn't one: their repo's ROM was assembled with other options, so its patch
 # also rewrites code, $F0/$F8; a generated seed writes data only)
@@ -107,7 +110,9 @@ def _data_paths(profile):
 
 def _roms(profile=LEGACY_BASE, rom=None):
     import ff5snes as F5
+    import patch_catalog as PCat
     import snes_patch as SP
+    PCat.add_catalog(CATALOG)       # a port from the ROMs scans for Career Day's patches
     with open(F5.vanilla_rom_path(), "rb") as f:
         van = SP.unheader(f.read())
     base = SP.load(rom or _rom_path(profile), van)
@@ -228,9 +233,10 @@ def build(seeds, profile=LEGACY_BASE, rom=None):
               f"{len(offsets['vanilla'])} vanilla bytes, {len(facts)} facts")
     missing = missing_patches(facts, profile)
     if missing:
-        raise SystemExit(f"cd_basedata: the {profile} base lacks {', '.join(missing)}: the kit's patch catalog "
-                         "(data/snes_patches.json) is missing or lacks them, so seeds would lose Career Day's own "
-                         "maps, warp flags and chest rewards. Build where the catalog is.")
+        import patch_catalog as PCat
+        raise SystemExit(f"cd_basedata: the {profile} base lacks {', '.join(missing)}: the port's patch scan didn't "
+                         f"find them (catalogues {', '.join(PCat.catalog_paths())}), so seeds would lose Career Day's own "
+                         "maps, warp flags and chest rewards")
     regs = {k: BD.regions(whole_assets(v, van)) for k, v in offsets.items()}
     v, b, kept = BD.zero_shared(van, base, text_records(van, base), shown)
     n = len(kept)
@@ -261,7 +267,7 @@ def verify(profile):
     missing = missing_patches(facts, profile)
     if missing:
         raise SystemExit(f"cd_basedata: data/{os.path.basename(path)} lacks {', '.join(missing)}: rebuild it with "
-                         f"tools/cd_basedata.py build --profile {profile} where the kit's patch catalog is")
+                         f"tools/cd_basedata.py build --profile {profile}")
 
 
 def manifest(folder):

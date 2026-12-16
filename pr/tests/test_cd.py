@@ -75,6 +75,18 @@ class CdBasePatches(unittest.TestCase):
         self.assertEqual(cd_basedata.missing_patches({key: found}, cd_seed.LEGACY_BASE),
                          ["careerday/progressive-rewards"])
 
+    def test_catalog_has_the_patches(self):
+        """Career Day's own catalogue (data/snes_patches_careerday.json) defines every patch a base must show, and
+        reads with the kit's."""
+        import cd_basedata
+        import patch_catalog as PCat
+        PCat.add_catalog(cd_basedata.CATALOG)
+        cat = PCat.read_catalog()
+        self.assertEqual([e for p in cat["patches"] for e in PCat.check_entry(p)], [])
+        ids = {p["id"] for p in cat["patches"] if p["catalog"] == os.path.abspath(cd_basedata.CATALOG)}
+        for profile, need in cd_basedata.PATCHES.items():
+            self.assertLessEqual(set(need), ids, profile)
+
     def test_shipped_base_data_has_the_patches(self):
         import cd_basedata
         for profile in cd_basedata.DATA:

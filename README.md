@@ -42,9 +42,10 @@ python pr/tools/cd_seed.py --seed 4242 --out pr/build/website-seeds/4242
 python pr/tools/cd_basedata.py build pr/build/website-seeds/12345/cd_seed.asm pr/build/website-seeds/777/cd_seed.asm pr/build/website-seeds/4242/cd_seed.asm --profile website
 ```
 
-`cd_basedata.py build` also needs the kit's known-patch catalog (`pr/data/snes_patches.json`, maintainer
-only for now): the porter takes Career Day's own maps, warp flags and chest rewards from the patches it lists.
-Without the catalog the build stops, and so does `cd_bundle.py` for a data file built without it.
+The porter takes Career Day's own maps, warp flags and chest rewards from the code patches it finds in the base.
+`cd_basedata.py build` scans with the kit's known-patch catalogue plus Career Day's own entries
+(`pr/data/snes_patches_careerday.json`). If the scan misses any of them, the build stops, and so does
+`cd_bundle.py` for a data file built without them.
 
 ## Credits and license
 
