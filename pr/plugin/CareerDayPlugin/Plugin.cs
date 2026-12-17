@@ -19,7 +19,7 @@ namespace CareerDay
     public class Plugin : BasePlugin
     {
         public const string Guid = "prmod.cd";
-        public const string Version = "0.1.13";
+        public const string Version = "0.1.14";
         public const string ModFolder = "CareerDay";   // its Magicite folder and its data folder (BepInEx/CareerDay)
         internal static FeatureHost Features;
         internal static ModDataDir Data;

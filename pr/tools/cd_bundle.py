@@ -104,10 +104,16 @@ print(json.dumps(sorted(seen)))
     disasm = os.path.abspath(os.path.join(PR, "build", "ff5-disasm"))
     pr_files = sorted(os.path.relpath(f, van) for f in seen if f.startswith(van + os.sep) and os.path.isfile(f))
     dis = sorted(os.path.relpath(f, disasm) for f in seen if f.startswith(disasm + os.sep) and os.path.isfile(f))
-    # the porter's own data files it read (a porter change that reads a new one ships it without a list to keep)
-    data = os.path.abspath(os.path.join(PR, "data"))
-    own = sorted(os.path.relpath(f, data) for f in seen if f.startswith(data + os.sep) and os.path.isfile(f)
-                 and not f.lower().endswith((".sfc", ".smc")))
+    # the porter's own data files it read (a porter change that reads a new one ships it without a list to keep): this
+    # repository's data and the kit's (kit/pr/data: its tools read their tables there in the project, and from the
+    # bundle's one data folder in the game)
+    import prkit
+    own = {}
+    for root in (os.path.join(PR, "data"), os.path.join(prkit.KIT_PR, "data")):
+        root = os.path.abspath(root)
+        for f in seen:
+            if f.startswith(root + os.sep) and os.path.isfile(f) and not f.lower().endswith((".sfc", ".smc")):
+                own.setdefault(os.path.relpath(f, root), f)
     return pr_files, dis, own
 
 
@@ -135,10 +141,10 @@ def build(out=OUT):
         shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
     pr_files, dis, own = traced_inputs(os.path.join(out, "trace"))
     shutil.rmtree(os.path.join(out, "trace"), ignore_errors=True)
-    extra = [f for f in own if not os.path.exists(os.path.join(gen, "data", f))]
+    extra = sorted(f for f in own if not os.path.exists(os.path.join(gen, "data", f)))
     for f in extra:
         os.makedirs(os.path.dirname(os.path.join(gen, "data", f)), exist_ok=True)
-        shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
+        shutil.copy2(own[f], os.path.join(gen, "data", f))
     if extra:
         notes.append(f"data files the port read: {', '.join(extra)}")
     van = games.get("ff5").vanilla
