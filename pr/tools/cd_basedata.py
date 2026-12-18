@@ -124,7 +124,9 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 5: blank lines a seed clears stay blank (an older port showed the shared line).
 # 6: the package carries the native story flags (kit data/snes_native_flags.json) and BGM fades;
 #    blanked lines come from the kit (snes_basedata.blanked).
-PORT_VERSION = "6"
+# 7: a native story flag whose scene Career Day cut reads as set (kit: snes_native_flags.json's scene events), so the
+#    remaster's own Tycoon return (sc_e_0037) no longer plays on entering Tycoon.
+PORT_VERSION = "7"
 
 
 def _port(mod, name, van, out, cleared_dialogue=()):
