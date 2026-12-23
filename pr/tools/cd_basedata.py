@@ -126,7 +126,8 @@ def _roms(profile=LEGACY_BASE, rom=None):
 #    blanked lines come from the kit (snes_basedata.blanked).
 # 7: a native story flag whose scene Career Day cut reads as set (kit: snes_native_flags.json's scene events), so the
 #    remaster's own Tycoon return (sc_e_0037) no longer plays on entering Tycoon.
-PORT_VERSION = "7"
+# 8: restore missing NPC dialogue using the kit's mappings for scripted NPCs.
+PORT_VERSION = "8"
 
 
 def _port(mod, name, van, out, cleared_dialogue=()):
