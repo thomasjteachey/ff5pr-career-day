@@ -302,19 +302,16 @@ def missing_patches(facts, profile):
 
 
 def base_wording(profile):
-    """[(line id, share)] of a base data file's own lines that are RPGe's wording (kit tools/snes_wording.py)"""
+    """[(line id, share)] of a base data file's own lines that are RPGe's wording (the kit's ff5_line_map.copied)"""
     import ff5_line_map as LM
     import snes_rip as R
-    import snes_wording as W
-    from audit import lint
     path, assets = _data_paths(profile)
     before = R._ASSETS.get("ff5")
     R.set_assets("ff5", assets)
     try:
-        lines = LM.texts(BD.load(path)[0]["mod"])
+        return LM.copied(BD.load(path)[0]["mod"])
     finally:
         R.set_assets("ff5", before)
-    return lint.copied({i: t for i, t in lines.items() if t}, W.load(W.path("ff5")))
 
 
 def verify(profile):
