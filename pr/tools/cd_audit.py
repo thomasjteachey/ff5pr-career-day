@@ -188,7 +188,7 @@ PROFILE.after = walker.after(EVIDENCE)
 
 def walk(argv):
     """python -B tools/cd_audit.py walk [--only NAME ...] [--machine laptop+cd] [--workshop PR] [--limit N] [--dry]
-                                        [--event N ...]
+                                        [--event N ...] [--trigger M:X,Y ...]
 
     Plays every candidate that has no evidence yet, port by port, on a test machine (the maintainer's workshop: its
     tools/remote_batch.py runs the batch, its Extra Options FF V build hosts the port), and writes what the game did
@@ -204,9 +204,20 @@ def walk(argv):
     ap.add_argument("--dry", action="store_true", help="write the batches, run nothing")
     ap.add_argument("--event", nargs="+", type=int, default=[], metavar="N",
                     help="SNES events to play as well, finding or not, set against the SNES's record")
+    ap.add_argument("--trigger", nargs="+", default=[], metavar="M:X,Y",
+                    help="triggers to play as well, by SNES map and cell (any the router answers, through an object "
+                         "or by cell); @FILE reads a JSON list of [map, x, y]")
     a = ap.parse_args(argv)
+    triggers = []
+    for t in a.trigger:
+        if t.startswith("@"):
+            with open(t[1:], encoding="utf-8") as f:
+                triggers += [tuple(r) for r in json.load(f)]
+        else:
+            m, _, xy = t.partition(":")
+            triggers.append((int(m), *(int(v) for v in xy.split(","))))
     stats = walker.walk(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only, limit=a.limit,
-                        per_launch=a.per_launch, dry=a.dry, events=a.event)
+                        per_launch=a.per_launch, dry=a.dry, events=a.event, triggers=triggers)
     for s in stats:
         print(s)
     return 0
