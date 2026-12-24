@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PR = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import kitpath  # noqa: E402  (the kit's tools: the repository's kit/ submodule)
+import cd_basedata  # noqa: E402
 from audit import compare, gate, lint, native, rewards, walker  # noqa: E402
 from audit.model import Port, finding  # noqa: E402
 
@@ -43,6 +44,12 @@ SEEDS = [
                                                    "boss_exp_percent=250"]},
     {"name": "web-plain", "seed": "1003", "set": ["trapped_chests=false", "tiering_config=false", "hints_flag=false",
                                                   "place_all_rewards=false", "exp_mult=1"]},
+    # the options that make the porter read or do something else (cd_basedata.OPTION_SEEDS), but progressive rewards:
+    # the ROM played here is the website's default base, whose code gives a chain's number as it stands. The legacy
+    # base has the chains in its code, so its seeds compare them.
+    *({"name": f"web-options-{seed}", "seed": seed,
+       "set": [o for o in options if not o.startswith("progressive_rewards=")]}
+      for seed, options in cd_basedata.OPTION_SEEDS),
     {"name": "legacy-20261213", "seed": "20261213", "legacy": True},
     {"name": "legacy-31337", "seed": "31337", "legacy": True},
 ]
@@ -51,17 +58,13 @@ SEEDS = [
 def make(spec, dest):
     """One seed: the generator's patch and spoiler, the ROM-free port, and what the porter knew about its rewards
     (port_report.json: the report, each reward slot's address, events and reward, each key item's flags)."""
-    import cd_basedata
     import cd_seed
     import ff5_events as EV
     import port_ff5 as PF
     o = dict(cd_seed.LEGACY_DEFAULTS) if spec.get("legacy") else cd_seed.options_from(spec.get("set"))
-    patch, spoiler, info = cd_seed.generate(spec["seed"], o)
-    asm = os.path.join(dest, "cd_seed.asm")
-    with open(asm, "w", encoding="utf-8", newline="\n") as f:
-        f.write(patch)
-    with open(os.path.join(dest, "cd_spoiler.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(spoiler)
+    patch, spoiler, info = cd_seed.generate(spec["seed"], o, base=cd_seed.LEGACY_BASE if spec.get("legacy") else
+                                            cd_seed.WEBSITE_BASE)
+    asm = cd_seed.write_seed(dest, patch, spoiler, info)
     kept = {}
     real = PF.Port.run
 
@@ -81,7 +84,7 @@ def make(spec, dest):
         kept.update(report=rep, slots=slots, key_items=keys)
         return rep
     PF.Port.run = run
-    cd_basedata.port_romfree(asm, "CdAudit", os.path.join(dest, "port"), profile=info["base"])
+    cd_basedata.port_romfree(asm, "CdAudit", os.path.join(dest, "port"), profile=info["base"], options=o)
     with open(os.path.join(dest, "port_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(kept, f, indent=0, default=str)
     with open(os.path.join(dest, "cd_seed.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -95,7 +98,6 @@ def open_port(folder):
 
 def rom_image(port):
     """The seed's SNES ROM (its base with the patch's writes) as a file beside the port, or None without the base."""
-    import cd_basedata
     import snes_asm
     base = cd_basedata._rom_path(port.info["base"])
     path = os.path.join(port.dir, "seed.sfc")

@@ -47,7 +47,6 @@ class CdDefaults(unittest.TestCase):
     def test_website_preset_matches_the_generator(self):
         options = cd_seed.options_from_flags(cd_flags_export.export()["presets"]["Website defaults"])
         self.assertEqual(options, cd_seed.DEFAULTS)
-        self.assertEqual(cd_seed.base_for(options), cd_seed.WEBSITE_BASE)
         for option in ("free_shops", "default_abilities", "learning_abilities", "music_randomization",
                        "progressive_rewards", "grantkeyitems", "spoiler_log"):
             self.assertFalse(options[option], option)
