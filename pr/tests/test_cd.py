@@ -1,4 +1,5 @@
 """Career Day for FINAL FANTASY V Pixel Remaster: its parts are where pr/modkit.json says and its Magicite folder loads."""
+import json
 import os
 import sys
 import tempfile
@@ -94,6 +95,30 @@ class CdBasePatches(unittest.TestCase):
             if not os.path.isfile(path):
                 continue            # ROM-derived, git-ignored: only on the maintainer's machine
             cd_basedata.verify(profile)         # and that it holds none of RPGe's wording
+
+
+class CdRiftTablets(unittest.TestCase):
+    """Event command EF (RiftTabletConditional): as many tablets as the map asks for set flags 360 and 361, fewer 361
+    alone. The mod loads a need for four maps only; on any other the map's own low byte is the need."""
+
+    TABLETS = (461, 460, 458, 459)          # $0A4D bits 5, 4, 2, 3
+
+    def test_the_need_by_map(self):
+        import cd_basedata
+        with open(cd_basedata.CATALOG, encoding="utf-8") as f:
+            rows = next(p["pr"]["data"]["bit_commands"]["EF"] for p in json.load(f)["patches"]
+                        if "bit_commands" in p["pr"].get("data", {}))
+
+        def run(snes_map, tablets):
+            held = set(self.TABLETS[:tablets])
+            for row in rows:
+                if all(snes_map in c[2] if c[0] == "snes_map" else (c[0] in held) == bool(c[1]) for c in row["if"]):
+                    return dict(map(tuple, row["set"]))
+        need = {0xDC: 1, 0xDF: 2, 0xEC: 3, 0xF0: 4, 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 0x64: 0x64}
+        for m, n in need.items():
+            for snes_map in (m, m + 256):
+                for tablets in range(5):
+                    self.assertEqual(run(snes_map, tablets), {360: int(tablets >= n), 361: 1}, (snes_map, tablets))
 
 
 class CdDialogue(unittest.TestCase):
