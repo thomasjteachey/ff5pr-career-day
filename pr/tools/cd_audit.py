@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PR = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import kitpath  # noqa: E402  (the kit's tools: the repository's kit/ submodule)
-from audit import compare, gate, lint, native, rewards  # noqa: E402
+from audit import compare, gate, lint, native, rewards, walker  # noqa: E402
 from audit.model import Port, finding  # noqa: E402
 
 # The seed set: the website's defaults three times over (most players' seeds), each option the in-game screen offers
@@ -125,6 +125,47 @@ def snes(port):
     return compare.run(port, image, work=PROFILE.work, cache=SNES_CACHE)
 
 
+def vanilla_rom():
+    """The original game's ROM (RPGe's translation, which the mod is a patch of), or None: the kit's own place for it
+    (FF5_VANILLA_ROM, kit/build/ff5), else beside the base ROMs or in this checkout's build/ff5."""
+    import ff5snes as F5
+    for p in (F5.vanilla_rom_path(), os.path.join(PR, "..", "build", "career-day", F5.ROM_NAME),
+              os.path.join(PR, "..", "build", "ff5", F5.ROM_NAME)):
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def vanilla_triggers(port):
+    """The triggers and NPCs the seed left exactly as the original game has them (kit ff5_events.vanilla_triggers),
+    kept beside the port; None without the two ROMs."""
+    import ff5_events as EV
+    path = os.path.join(port.dir, "vanilla_triggers.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    image, van = rom_image(port), vanilla_rom()
+    if image is None or van is None:
+        return None
+    with open(image, "rb") as f, open(van, "rb") as g:
+        mod, vdata = f.read(), g.read()
+    got = EV.vanilla_triggers(EV.Rom(mod, vdata), EV.Rom(vdata))
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(got, f, separators=(",", ":"))
+    return {str(k): v for k, v in got.items()}
+
+
+def native_audit(port):
+    port.vanilla_triggers = vanilla_triggers(port)
+    out = native.run(port)
+    if port.vanilla_triggers is None:
+        # (high: without it every trigger of the original game counts as the mod's, and the list is mostly noise)
+        out.append(finding("native", "no-rom", port.info.get("base", "base"), "high",
+                           f"the {port.info.get('base')} base ROM or the original game's ROM isn't on this machine: "
+                           "the original game's own triggers weren't told from the mod's"))
+    return out
+
+
 def _generator():
     import cd_seed
     return cd_seed.GENERATOR
@@ -132,12 +173,44 @@ def _generator():
 
 PROFILE = gate.Profile(
     "career-day", __file__, PR, SEEDS, make, open_port,
-    audits={"lint": lint.run, "native": native.run, "rewards": rewards.run, "snes": snes},
+    audits={"lint": lint.run, "native": native_audit, "rewards": rewards.run, "snes": snes},
     depends=[(kitpath.TOOLS, lambda f: f.endswith(".py")),
              (os.path.join(os.path.dirname(kitpath.TOOLS), "data"), lambda f: f.endswith(".json")),
              (HERE, lambda f: f.endswith(".py") and not f.startswith("cd_audit")),
              (os.path.join(PR, "data"), lambda f: f.endswith((".json", ".bin")) and "baseline" not in f),
              (_generator(), lambda f: f.endswith((".py", ".csv", ".txt", ".ini", ".json")))])
 
+# What the walker saw in the game, per finding (kit tools/audit/walker.py): a finding the game showed harmless leaves
+# the report, one it confirmed is high with what was seen.
+EVIDENCE = os.path.join(PR, "data", "audit", "walker.json")
+PROFILE.after = walker.after(EVIDENCE)
+
+
+def walk(argv):
+    """python -B tools/cd_audit.py walk [--only NAME ...] [--machine laptop+cd] [--workshop PR] [--limit N] [--dry]
+                                        [--event N ...]
+
+    Plays every candidate that has no evidence yet, port by port, on a test machine (the maintainer's workshop: its
+    tools/remote_batch.py runs the batch, its Extra Options FF V build hosts the port), and writes what the game did
+    to data/audit/walker.json. The next `run` reads it."""
+    import argparse
+    ap = argparse.ArgumentParser(prog="cd_audit.py walk", description=walk.__doc__)
+    ap.add_argument("--only", nargs="+", metavar="NAME")
+    ap.add_argument("--machine", default="laptop+cd")
+    ap.add_argument("--workshop", default=os.environ.get("PRKIT_WORKSHOP") or r"C:\Projects\Gamedev\ffpr\workshop\pr",
+                    help="the workshop's pr folder (PRKIT_WORKSHOP)")
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--per-launch", type=int, default=150)
+    ap.add_argument("--dry", action="store_true", help="write the batches, run nothing")
+    ap.add_argument("--event", nargs="+", type=int, default=[], metavar="N",
+                    help="SNES events to play as well, finding or not, set against the SNES's record")
+    a = ap.parse_args(argv)
+    stats = walker.walk(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only, limit=a.limit,
+                        per_launch=a.per_launch, dry=a.dry, events=a.event)
+    for s in stats:
+        print(s)
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(gate.main(PROFILE))
+    sys.exit(walk(sys.argv[2:]) if sys.argv[1:2] == ["walk"] else gate.main(PROFILE))
