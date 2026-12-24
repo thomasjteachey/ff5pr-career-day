@@ -554,7 +554,7 @@
   "rewards/unobtainable/slot:68": "untriaged: listed by the first audit run, 2026-12-23",
   "rewards/unobtainable/slot:70": "untriaged: listed by the first audit run, 2026-12-23",
   "rewards/unobtainable/slot:96": "untriaged: listed by the first audit run, 2026-12-23",
-  "snes/map/event:190b32fed585a5186f30": "untriaged: listed by the first audit run, 2026-12-23",
-  "snes/map/event:4cf9665761b349ae5907": "untriaged: listed by the first audit run, 2026-12-23"
+  "snes/map/event:190b32fed585a5186f30": "OPEN, found by this audit 2026-12-23: event 1465 (Pyramid of Moore, SNES map 386 tile 12,27) leaves the SNES party on map 384 at (14,53) and the port on 385 at (14,53); every other warp of all 8 seeds agrees. Unexplained (map 385 may hand over to 384 on entry, which the package has no entry event for); not checked in game",
+  "snes/map/event:4cf9665761b349ae5907": "OPEN, found by this audit 2026-12-23: event 1465 (Pyramid of Moore, SNES map 386 tile 12,27) leaves the SNES party on map 384 at (14,53) and the port on 385 at (14,53); every other warp of all 8 seeds agrees. Unexplained (map 385 may hand over to 384 on entry, which the package has no entry event for); not checked in game"
  }
 }
