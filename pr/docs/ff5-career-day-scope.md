@@ -578,19 +578,26 @@ The base's English is RPGe's and isn't shipped: a line the mod left as it was sh
 the lines the mod wrote carry text.
 
 - **Line map** (`tools/ff5_line_map.py` -> `data/ff5_line_map.json`, on the shared core `tools/snes_line_map.py`, which
-  FF IV's `ff4_line_map.py` now uses too): each SNES event's lines (C8, F0, and the lines of the events it calls with CD,
-  in place) are aligned in order with the PR story keys of a script that shows the same words; NPCs' own lines (the A0
-  list) are matched alone: first against the talk keys (`message_key` in `ev_*.json`) of the PR NPCs standing where
-  the SNES NPC stands in any story layout (`npc_place_keys`), then against the room's scripts and objects and the rooms
-  that share their rarer words (many SNES maps have no aligned PR room yet). 962 of RPGe's 2,160
-  lines tie to PR keys surely enough to place text on. A line id's bit 15 is the window's place (`GetDlgPtr`): the
-  dialect's `dialog_mask` is 0x7FFF.
-- **Porter** (`port_ff5.port_dialogue`, `dialog_rows`): the package's dialogue rows give a vanilla line the PR's keys
-  (sure pairs, then weaker ones) and a line the mod changed its own text (`ff5_line_map.pr_text`: pages `<P>`, line
-  breaks, `(BARTZ)` for the hero, RPGe's quote marks, 0x96 as a space); the mod's changed lines outside the VM-owned
-  maps go on the PR's story keys of their vanilla lines. Seed 6477790: of the 547 lines the 222 owned maps show, 339 show
-  the PR's keys, 26 Career Day's own text, and 182 have no text yet (no PR line found: the host shows a placeholder);
-  14 PR story keys carry Career Day's lines (its title card, Tablets, the Rift); 11 changed lines have no place yet.
+  FF IV's `ff4_line_map.py` uses too), through the Japanese since 2026-12-24 (`tools/snes_line_map_ja.py`): a line keeps
+  its number in the Japanese ROM, RPGe's and every mod's, and the PR's Japanese follows the Super Famicom's nearly
+  character for character. The ROM's characters are learned from the PR's `story_mes_ja` (starting from the lines the
+  English pairs), and each line gets the run of one scene's PR keys that says the same; the English only settles a tie
+  or a short line. All 2,160 lines are told: 2,109 by PR keys, 51 in our own words (lines the PR dropped or merged).
+  Matching by English alone had tied 1,184, about 70 of those Career Day shows to the wrong line. The maintainer's
+  build needs the Japanese ROM (`FF5_JP_ROM`, or beside RPGe's); lines settled by hand are in
+  `data/ff5_line_choices.json`. A line id's bit 15 is the window's place: the dialect's `dialog_mask` is 0x7FFF.
+- **Porter** (`port_ff5.port_dialogue`, `dialog_rows`): the package's dialogue rows give a vanilla line the PR's keys (or
+  our words) and a line the mod wrote its own text (`ff5_line_map.pr_text`: pages `<P>`, `(BARTZ)` for the hero, RPGe's
+  quote marks, 0x96 as a space). A line that is RPGe's with a name changed ("the Walse Tower") counts as vanilla's
+  (`snes_line_map.reworded`), one that says another vanilla line gets that line's keys (`moved`), and one whose text
+  another line ran over isn't the mod's. The mod's changed lines outside the VM-owned maps go on the PR's story keys of
+  their vanilla lines.
+- **RPGe's wording isn't shipped**: lines Career Day gave a new meaning but left mostly in RPGe's words are told in ours
+  (`data/cd_dialogue.json`); the base data files are zeroed of them and of the ends of longer lines under shorter ones
+  (`cd_basedata.not_ours`, `snes_basedata.zero_shared`). The kit's `data/ff5_wording.bin` holds hashes of RPGe's word
+  runs: the audit's `lint/wording` checks each seed port with it, `cd_basedata.verify` the base data a bundle ships.
+- **Counts** (the audit's 8 seeds, 773 lines shown by the owned maps and the events they reach): before, 458 by PR keys,
+  68 with text and 247 with none; now 695, 78 and 0.
 - **Songs and sounds** (`tools/ff5_song_map.py` -> `data/ff5_song_map.json`, shared core `tools/snes_song_map.py`):
   the disassembly's song names against the PR music player's (`etc_text` `BGM_FF5_<nn>_NAME`, `bgm_asset.csv`) decide
   where they are the same; map songs (byte 25 of MapProp) vote with the aligned PR maps' `bgm_id`; events vote with
@@ -601,12 +608,13 @@ the lines the mod wrote carry text.
 - **In game: PASS (2026-12-11)**, requests `ff5-vm-event` and `ff5-vm-line` in `build/batches/ff5-learn.json`: a Tule
   NPC (SNES map 32, PR room 30) routed to the VM says its own line 212 as the PR's `N102_C00_030_01_01` ("The beast in
   the canal..."); the host's trace now names the text each line shows (`msg <key>=<text>`).
-- Tests: `tests/test_ff5.py` LineMapTest, SongMapTest, RewardsTest.test_dialogue.
+- Tests: the kit's `tests/test_ff5.py` LineMapTest, SongMapTest, RewardsTest.test_dialogue, `tests/test_snes_line_map.py`;
+  `tests/test_cd.py` CdDialogue.
 
 ### Twin maps (2026-12-11)
 
 127 of the 222 maps Career Day owns had no aligned PR room (`data/snes_tile_alignment_ff5.json` ties each PR room to
-one SNES map), so their triggers and NPCs couldn't reach the VM, and 109 of the 182 lines without text were theirs.
+one SNES map), so their triggers and NPCs couldn't reach the VM, and 109 of the 182 lines then without text were theirs.
 Most are twins: FF V keeps one place under several map numbers (before and after a story event), and the PR keeps it
 as one room with story layouts. `tools/snes_map_twins.py` (shared) gives such a map the rooms of the aligned maps with
 the same layout key, at the same offset, as copy rooms; FF V's keys come from the map properties
