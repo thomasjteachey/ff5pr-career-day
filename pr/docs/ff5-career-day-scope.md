@@ -599,12 +599,15 @@ the lines the mod wrote carry text.
 - **Counts** (the audit's 8 seeds, 773 lines shown by the owned maps and the events they reach): before, 458 by PR keys,
   68 with text and 247 with none; now 695, 78 and 0.
 - **Songs and sounds** (`tools/ff5_song_map.py` -> `data/ff5_song_map.json`, shared core `tools/snes_song_map.py`):
-  the disassembly's song names against the PR music player's (`etc_text` `BGM_FF5_<nn>_NAME`, `bgm_asset.csv`) decide
-  where they are the same; map songs (byte 25 of MapProp) vote with the aligned PR maps' `bgm_id`; events vote with
-  the PR script of the scene that shows their lines and with the script of the PR object at their trigger's place.
-  42 songs and 21 sounds. Left out on purpose: songs only one or two scenes play (ambience, a guess either way), and
-  Fanfare 1 (the PR's reward commands play their own jingle). Seed 6477790: the owned maps' events play 23 songs, 11
-  with a PR track (unmapped: the eight piano lessons, Fanfare 1, Silence), and 19 sounds, 7 with a PR SE.
+  the kit's checked tables decide (`SONGS`, `SOUNDS`; what the remaster's script of the same scene plays at the same
+  place, else the recorded sound itself); map songs (byte 25 of MapProp), events and scenes still vote, for the ids
+  nobody checked. 69 songs and 54 sounds (43 and 19 before 2026-12-24). Song 11 is silence; 45 is birds and insects at
+  night, which the PR plays on its ambient channel. The audit's 8 seeds: every song, sound and sound-driver command the
+  mod's reachable events and owned maps play has its PR piece (before: 18 songs, 25 sounds and 2 kinds of D0 had
+  none), and `lint/audio` keeps it so. Songs 3E and 46 have none; no Career Day event or owned map plays them.
+- **Room songs (2026-12-24):** an owned room plays its SNES map's song (the package's `maps[].song`), unless the event
+  that brought the party there set flag 1FE, as the SNES map load does. The PR's rooms go by their own row or by a load
+  script that reads the PR's story flags: 45 owned maps differ from their row (`PrKit/Events/SnesRoomSong.cs`).
 - **In game: PASS (2026-12-11)**, requests `ff5-vm-event` and `ff5-vm-line` in `build/batches/ff5-learn.json`: a Tule
   NPC (SNES map 32, PR room 30) routed to the VM says its own line 212 as the PR's `N102_C00_030_01_01` ("The beast in
   the canal..."); the host's trace now names the text each line shows (`msg <key>=<text>`).
@@ -723,9 +726,10 @@ the compares: next section.
   `MSG_KEY_NAME_PRKIT_nn`), then `Msg T0003_01_01` ("Found (ITEM_N)!"), every language the PR has; gil would show
   "Found <n> gil." (a story key per amount, `port_reward_lines`, English only; this seed has no gil slot behind a
   DF). `port_ff5.reward_line`; the reward is the one the event's last DE gave. 99 of 99.
-- **Sound driver (D0, 69).** `D0 <interrupt> <value>` (`ff5-spc.asm` IntPtrs): 80/81 `ddddmmmm` set the song volume
-  m/15 over d x 16 frames -> `SetVolume [0, 1] (seconds, volume)` as the PR's scripts use it; F0/F1/F2 stop song and
-  sounds -> `StopBGM` / `StopSE` (`ff5_events.spc_ops`). 62 of the owned maps' 69 (25 of the package's are 82, sounds alone: no PR command yet; 7 in owned maps).
+- **Sound driver (D0, 69).** `D0 <interrupt> <value>` (`ff5-spc.asm` IntPtrs): 80/81/82 `ddddmmmm` fade both, the song
+  or the sounds to volume m/15 over d x 16 frames (the event host fades what plays); F0/F1/F2 stop them; below 80 the
+  driver plays a sound of its own (1A, the string of explosions) (`ff5_events.spc_ops`). All 69 of the owned maps' since
+  2026-12-24 (62 before). 83-8B (tempo, pitch, balance) and F3-F5 (mono, mute) have no PR command; nothing plays them.
 - **RAM compares (FA/F9, the 41).** FA/F9 compare a byte/word at `$0500 + (w & $3FFF)`, top two bits `==`, `>=`,
   `<`. The kit's event VM now takes **state compares** in case lists beside the bits (`SnesEventPackage.Compare`:
   `[quantity, op, [values]]`; game-free), which a host reads through `ISnesEventQuantities`; a compare it can't read
