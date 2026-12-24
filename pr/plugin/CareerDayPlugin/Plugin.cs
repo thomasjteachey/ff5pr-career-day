@@ -82,13 +82,15 @@ namespace CareerDay
                 FieldMenuEntry.Tag = "[cd]";
                 FieldMenuEntry.Add(harmony, "Track", OpenTrack, () => PrKit.Events.SnesEventHost.Hosting);
             }
-            PrKit.Events.RoomBackdrops.Add(13, Path.Combine(Data.Root, "backdrops", "snes_013.png"));
-            // The WarpShard's dedicated room uses the SNES starfield and star sprites.
-            PrKit.Events.RoomBackdrops.Add(510, Path.Combine(Data.Root, "backdrops", "snes_510.png"));
-            // its warp stars (SNES NPC slots 2-10: the three over the arrival, the cross of five, one shown later) twinkle in
+            // the rooms the remaster doesn't have, as the SNES draws them: the opening's (13), the ending's desert (118) and
+            // starfield (511), the WarpShard's (510: the same starfield)
+            string backdrops = Path.Combine(Data.Root, "backdrops");
+            PrKit.Events.RoomBackdrops.AddFolder(backdrops);
+            PrKit.Events.RoomBackdrops.Add(511, Path.Combine(backdrops, "snes_510.png"));
+            // the WarpShard's warp stars (SNES NPC slots 2-10: the three over the arrival, the cross of five, one shown later) twinkle in
             // the SNES's two pictures
             for (int star = 2; star <= 10; star++)
-                PrKit.Events.RoomBackdrops.AddActor(harmony, 510, star, Path.Combine(Data.Root, "backdrops", "snes_510_star.png"), 0.2f);
+                PrKit.Events.RoomBackdrops.AddActor(harmony, 510, star, Path.Combine(backdrops, "snes_510_star.png"), 0.2f);
             CdHarness.Register();
             var (py, script, err) = CdSeeds.Gen.Resolve();
             Kit.Info($"[cd] Career Day {Version}: {FlagDefs?.Flags.Count ?? 0} options; generator: {err ?? $"{py} {script}"}");
