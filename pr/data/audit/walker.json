@@ -61,42 +61,6 @@
    "tools": "6793cb7f036f0c6b",
    "date": "2026-12-24"
   },
-  "native/live-reward/Map_20151_3:ev_e_0230:e9": {
-   "verdict": "confirmed",
-   "why": "in the game (own action started; sc_e_0230): gil +100",
-   "kind": "live",
-   "content": "a4b820aa1cf9",
-   "seen": [
-    "own action started",
-    "gil 100",
-    "script sc_e_0230",
-    "near e9/2@15,13",
-    "here 251 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_20171_6:ev_e_0215_2:e500": {
-   "verdict": "confirmed",
-   "why": "in the game (own action started; sc_e_0215): items 56x+1",
-   "kind": "live",
-   "content": "ce66639af004",
-   "seen": [
-    "own action started",
-    "prflag +2:120",
-    "chest +504",
-    "chest +505",
-    "chest +506",
-    "item 56 1",
-    "script sc_e_0215",
-    "near e33/5@28,10 e500/5@27,11 hidden",
-    "here 306 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
   "native/live-reward/Map_30011_1:ev_e_0427:e17": {
    "verdict": "harmless",
    "why": "in the game (absent) nothing is given, fought or left",
@@ -137,58 +101,6 @@
     "script sc_30021_1_to_30020",
     "near",
     "here 18 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30061_13:ev_e_0215_1:e500": {
-   "verdict": "confirmed",
-   "why": "in the game (own action started; sc_e_0215): items 56x+1",
-   "kind": "live",
-   "content": "2741ca456c72",
-   "seen": [
-    "own action started",
-    "prflag +2:120",
-    "chest +504",
-    "chest +505",
-    "chest +506",
-    "item 56 1",
-    "script sc_e_0215",
-    "near e500/5@5,5 hidden",
-    "here 45 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30170:ev_e_0060:e61": {
-   "verdict": "confirmed",
-   "why": "in the game (own action started; sc_e_0060_7): stuck the field's state is Event, no core runs",
-   "kind": "live",
-   "content": "14bd313a9426",
-   "seen": [
-    "own action started",
-    "stuck the field's state is Event, no core runs",
-    "script sc_e_0060_7",
-    "near",
-    "here 199 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30170:ev_e_0060:e62": {
-   "verdict": "confirmed",
-   "why": "in the game (own action started; sc_e_0060_7): stuck the field's state is Event, no core runs",
-   "kind": "live",
-   "content": "e8f7de056bfe",
-   "seen": [
-    "own action started",
-    "stuck the field's state is Event, no core runs",
-    "script sc_e_0060_7",
-    "near",
-    "here 199 owned"
    ],
    "port": "web-12345",
    "tools": "063853e514fc032d",
@@ -248,167 +160,6 @@
    "tools": "6793cb7f036f0c6b",
    "date": "2026-12-24"
   },
-  "native/live-reward/Map_30441_13:entity_default:e26": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): 1 fight(s)",
-   "kind": "live",
-   "content": "85092c28d0e3",
-   "seen": [
-    "hidden",
-    "own action started",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e14/5@4,8 e15/5@5,8 e16/5@6,8 e24/2@6,10 e34/6@6,9 hidden e35/5@5,7 e26/2@5,9 hidden e27/2@6,9 hidden e28/2@7,9 hidden e32/2@5,11 hidden e33/2@5,10 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30441_13:entity_default:e27": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): 1 fight(s)",
-   "kind": "live",
-   "content": "4d80c99042d0",
-   "seen": [
-    "hidden",
-    "own action started",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e15/5@5,8 e16/5@6,8 e17/5@7,8 e24/2@6,10 e34/6@7,9 hidden e36/5@6,7 e26/2@5,9 hidden e27/2@6,9 hidden e28/2@7,9 hidden e29/2@7,10 hidden e31/2@6,11 hidden e33/2@5,10 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30441_13:entity_default:e28": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): ability 893; 1 fight(s)",
-   "kind": "live",
-   "content": "fcb6c7b9fdee",
-   "seen": [
-    "hidden",
-    "own action started",
-    "ability +893",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e16/5@6,8 e17/5@7,8 e18/5@8,8 e24/2@6,10 e34/6@8,9 hidden e37/5@7,7 e26/2@5,9 hidden e27/2@6,9 hidden e28/2@7,9 hidden e29/2@7,10 hidden e30/2@7,11 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30441_13:entity_default:e29": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): 1 fight(s)",
-   "kind": "live",
-   "content": "1f213a241676",
-   "seen": [
-    "hidden",
-    "own action started",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e17/5@7,8 e24/2@6,10 e34/6@8,10 hidden e27/2@6,9 hidden e28/2@7,9 hidden e29/2@7,10 hidden e30/2@7,11 hidden e31/2@6,11 hidden e33/2@5,10 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30441_13:entity_default:e30": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): 1 fight(s)",
-   "kind": "live",
-   "content": "5e8b051562ba",
-   "seen": [
-    "hidden",
-    "own action started",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e24/2@6,10 e34/6@8,11 hidden e28/2@7,9 hidden e29/2@7,10 hidden e30/2@7,11 hidden e31/2@6,11 hidden e32/2@5,11 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30441_13:entity_default:e31": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): 1 fight(s)",
-   "kind": "live",
-   "content": "d5271cd7a135",
-   "seen": [
-    "hidden",
-    "own action started",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e24/2@6,10 e34/6@7,11 hidden e27/2@6,9 hidden e29/2@7,10 hidden e30/2@7,11 hidden e31/2@6,11 hidden e32/2@5,11 hidden e33/2@5,10 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30441_13:entity_default:e32": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): 1 fight(s)",
-   "kind": "live",
-   "content": "b519b99bfe38",
-   "seen": [
-    "hidden",
-    "own action started",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e24/2@6,10 e34/6@6,11 hidden e26/2@5,9 hidden e30/2@7,11 hidden e31/2@6,11 hidden e32/2@5,11 hidden e33/2@5,10 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30441_13:entity_default:e33": {
-   "verdict": "confirmed",
-   "why": "in the game (hidden, own action started; sc_e_0266_10, sc_e_0266_1, sc_b_none, sc_e_0266_12): 1 fight(s)",
-   "kind": "live",
-   "content": "80e39ff0025f",
-   "seen": [
-    "hidden",
-    "own action started",
-    "battle",
-    "script sc_e_0266_10",
-    "script sc_e_0266_1",
-    "script sc_b_none",
-    "script sc_e_0266_12",
-    "near e901/5@6,10 hidden e902/5@6,10 hidden e903/11@6,10 hidden e905/6@6,10 hidden e906/6@6,10 hidden e15/5@5,8 e24/2@6,10 e34/6@6,10 hidden e26/2@5,9 hidden e27/2@6,9 hidden e29/2@7,10 hidden e31/2@6,11 hidden e32/2@5,11 hidden e33/2@5,10 hidden",
-    "here 258 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
-   "date": "2026-12-24"
-  },
   "native/live-reward/Map_30460:ev_e_0136:e17": {
    "verdict": "harmless",
    "why": "in the game (absent) nothing is given, fought or left",
@@ -435,25 +186,6 @@
    ],
    "port": "web-12345",
    "tools": "6793cb7f036f0c6b",
-   "date": "2026-12-24"
-  },
-  "native/live-reward/Map_30471_1:ev_e_0141:e1": {
-   "verdict": "confirmed",
-   "why": "in the game (own action started; sc_e_0141, sc_b_none, sc_e_0141_1): 1 fight(s)",
-   "kind": "live",
-   "content": "03c420efa880",
-   "seen": [
-    "own action started",
-    "prflag +1:141",
-    "battle",
-    "script sc_e_0141",
-    "script sc_b_none",
-    "script sc_e_0141_1",
-    "near e901/5@8,10 hidden e902/5@8,10 hidden e903/11@8,10 hidden e905/6@8,10 hidden e906/6@8,10 hidden e4/0@8,13 e6/3@8,14 e19/2@8,11 hidden e1/2@8,12 hidden e8/5@7,12 hidden e9/5@9,12 hidden e10/2@8,11",
-    "here 85 owned"
-   ],
-   "port": "web-12345",
-   "tools": "063853e514fc032d",
    "date": "2026-12-24"
   },
   "native/live-reward/Map_30541_29:ev_e_0340:e7": {
@@ -3025,6 +2757,31 @@
    "tools": "6793cb7f036f0c6b",
    "date": "2026-12-24"
   },
+  "snes/asked/event:1090": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 384: tile (17,22) object 0 entity 8 -> SNES map 360 event 1000D1) against SNES event 1090: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [27], the game [27, 176, 177, 213]; the SNES gives 2 ability(s), the game 1",
+   "kind": "routed",
+   "content": "d4afab4408da",
+   "seen": [
+    "routed map 384: tile (17,22) object 0 entity 8 -> SNES map 360 event 1000D1",
+    "held battle",
+    "bit +75",
+    "bit +C6",
+    "bit +145",
+    "item 27 1",
+    "item 59 2",
+    "item 176 1",
+    "item 177 1",
+    "item 213 1",
+    "spell +676",
+    "ability +410",
+    "ability +892",
+    "map 12 46 135"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
   "snes/asked/event:1111": {
    "verdict": "confirmed",
    "why": "in the game (routed map 271: tile (11,24) object 0 entity 1 -> SNES map 162 event 1001A8) against SNES event 1111: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 1",
@@ -3052,25 +2809,23 @@
   },
   "snes/asked/event:1121": {
    "verdict": "confirmed",
-   "why": "in the game (routed map 279: npc (58,12) object 0 entity 4 -> SNES map 167 event 200197) against SNES event 1121: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content nothing, the game [14]; the SNES gives 1 ability(s), the game 0",
+   "why": "in the game (routed map 279: npc (58,12) object 0 entity 4 -> SNES map 167 event 200197) against SNES event 1121: the SNES gives 1 ability(s), the game 0",
    "kind": "routed",
    "content": "b7e0cb130b5d",
    "seen": [
     "routed map 279: npc (58,12) object 0 entity 4 -> SNES map 167 event 200197",
-    "held battle",
     "bit +1C2",
     "bit +1FA",
     "bit -397",
     "bit +4D8",
-    "item 14 1",
     "item 47 1",
     "battle",
     "script sc_b_none",
-    "script snes_event_vm_52",
+    "script snes_event_vm_19",
     "here 167 owned"
    ],
    "port": "web-12345",
-   "tools": "88d44f80c50eaec5",
+   "tools": "dff963ad15777d58",
    "date": "2026-12-24"
   },
   "snes/asked/event:119": {
@@ -3131,6 +2886,76 @@
    ],
    "port": "web-12345",
    "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1303": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 401: npc (14,32) object 0 entity 60 -> SNES map 255 event 200187) against SNES event 1303: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0",
+   "kind": "routed",
+   "content": "949e3fd10975",
+   "seen": [
+    "routed map 401: npc (14,32) object 0 entity 60 -> SNES map 255 event 200187",
+    "held battle",
+    "bit -387",
+    "item 24 1",
+    "item 187 1",
+    "job +6",
+    "battle",
+    "script sc_b_none",
+    "script snes_event_vm_21",
+    "here 255 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1310": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 406: tile (52,12) object 0 entity 1 -> SNES map 258 event 1001E3) it leaves what the SNES event 1310 leaves (1 fight(s); ends on PR map 12)",
+   "kind": "routed",
+   "content": "55b44bfdf0e0",
+   "seen": [
+    "routed map 406: tile (52,12) object 0 entity 1 -> SNES map 258 event 1001E3",
+    "bit +52",
+    "bit +19B",
+    "bit -230",
+    "bit -244",
+    "bit -245",
+    "bit -246",
+    "bit -247",
+    "bit -248",
+    "bit -249",
+    "bit +251",
+    "bit +252",
+    "bit +253",
+    "bit +254"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:136": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 286: tile (53,13) object 0 entity 65 -> SNES map 199 event 100046) against SNES event 136: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0",
+   "kind": "routed",
+   "content": "5721ce9872e7",
+   "seen": [
+    "routed map 286: tile (53,13) object 0 entity 65 -> SNES map 199 event 100046",
+    "held battle",
+    "bit +3C",
+    "bit +3E",
+    "bit +2CB",
+    "bit +2CC",
+    "spell +649",
+    "ability +383",
+    "battle",
+    "script snes_event_vm_4",
+    "script sc_b_none",
+    "script snes_event_vm_5",
+    "here 199 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
    "date": "2026-12-24"
   },
   "snes/asked/event:1366": {
@@ -3195,25 +3020,40 @@
   },
   "snes/asked/event:1387": {
    "verdict": "confirmed",
-   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: the SNES gives content [24], the game nothing; the SNES gives 1 spell(s), the game 0; the SNES gives 1 ability(s), the game 0",
+   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0",
    "kind": "routed",
    "content": "86397a3ecf3f",
    "seen": [
     "routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D",
+    "held battle",
     "bit +1B7",
     "bit -29D",
     "bit +2A0",
-    "item 1707 1",
-    "gil 600",
+    "item 24 1",
+    "item 1694 1",
+    "spell +673",
+    "ability +407",
     "map 452 10 15",
     "battle",
-    "script snes_event_vm_49",
+    "script snes_event_vm_25",
     "script sc_b_none",
-    "script snes_event_vm_50",
+    "script snes_event_vm_26"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1388": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 452: tile (45,34) object 0 entity 1 -> SNES map 403 event 1001F8) against SNES event 1388: the SNES fights 1 time(s), the game 0; the SNES gives 1 spell(s), the game 0; the SNES gives 2 ability(s), the game 0; the SNES ends on map 2, the game stays in its room; flag(s) the port's triggers go by, changed on the SNES and not in the game: +1B1, +1F2",
+   "kind": "routed",
+   "content": "76efb10c4b74",
+   "seen": [
+    "routed map 452: tile (45,34) object 0 entity 1 -> SNES map 403 event 1001F8",
     "here 403 owned"
    ],
    "port": "web-12345",
-   "tools": "88d44f80c50eaec5",
+   "tools": "dff963ad15777d58",
    "date": "2026-12-24"
   },
   "snes/asked/event:1401": {
@@ -3227,6 +3067,28 @@
    ],
    "port": "web-12345",
    "tools": "7ec4ca7c6673bab4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1456": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 410: tile (25,47) object 0 entity 28 -> SNES map 378 event 100177) against SNES event 1456: the SNES gives content nothing, the game [27]; the SNES gives 2 ability(s), the game 1",
+   "kind": "routed",
+   "content": "3db1dd36a34f",
+   "seen": [
+    "routed map 410: tile (25,47) object 0 entity 28 -> SNES map 378 event 100177",
+    "bit +82",
+    "bit +100",
+    "bit -22C",
+    "item 27 1",
+    "ability +339",
+    "battle",
+    "script snes_event_vm_27",
+    "script sc_b_none",
+    "script snes_event_vm_28",
+    "here 378 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
    "date": "2026-12-24"
   },
   "snes/asked/event:1465": {
@@ -3243,6 +3105,51 @@
    ],
    "port": "web-12345",
    "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1474": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 462: tile (19,46) object 0 entity 7 -> SNES map 414 event 1002C3) against SNES event 1474: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "a00c99055d17",
+   "seen": [
+    "routed map 462: tile (19,46) object 0 entity 7 -> SNES map 414 event 1002C3",
+    "held battle",
+    "bit +A1",
+    "bit -221",
+    "battle",
+    "script snes_event_vm_29",
+    "script sc_b_none",
+    "script snes_event_vm_30",
+    "here 414 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1490": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 426: placed on (43,33) -> SNES map 386 event 10007F) against SNES event 1490: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 spell(s), the game 2; the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "010fee5ff538",
+   "seen": [
+    "placed the walk stopped at 11,14",
+    "routed map 426: placed on (43,33) -> SNES map 386 event 10007F",
+    "held battle",
+    "bit +78",
+    "bit -208",
+    "prflag +4:200",
+    "item 119 1",
+    "spell +372",
+    "spell +407",
+    "ability +106",
+    "ability +141",
+    "map 410 18 21",
+    "battle",
+    "script snes_event_vm_31"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
    "date": "2026-12-24"
   },
   "snes/asked/event:1549": {
@@ -3300,6 +3207,31 @@
    "tools": "7ec4ca7c6673bab4",
    "date": "2026-12-24"
   },
+  "snes/asked/event:1626": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 484: placed on (15,12) -> SNES map 427 event 100250) it leaves what the SNES event 1626 leaves (items 28x+1, 199x+1, 1696x+1; 1 fight(s))",
+   "kind": "routed",
+   "content": "64f30f39224c",
+   "seen": [
+    "placed the walk stopped at 12,21",
+    "routed map 484: placed on (15,12) -> SNES map 427 event 100250",
+    "bit +92",
+    "bit +128",
+    "bit +129",
+    "bit +1B5",
+    "bit -390",
+    "bit -391",
+    "bit -392",
+    "bit -393",
+    "bit -394",
+    "bit -395",
+    "bit -396",
+    "item 28 1"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
   "snes/asked/event:166": {
    "verdict": "harmless",
    "why": "in the game (routed map 173: npc (8,6) object 0 entity 5 -> SNES map 280 event 20002F) it leaves what the SNES event 166 leaves (nothing given)",
@@ -3318,7 +3250,7 @@
   },
   "snes/asked/event:1677": {
    "verdict": "confirmed",
-   "why": "in the game (routed map 551: npc (57,34) object 0 entity 27 -> SNES map 493 event 200385) against SNES event 1677: held battle; the SNES gives content [197], the game nothing; the SNES gives 2 ability(s), the game 1",
+   "why": "in the game (routed map 551: npc (57,34) object 0 entity 27 -> SNES map 493 event 200385) against SNES event 1677: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [197], the game nothing; the SNES gives 2 ability(s), the game 0",
    "kind": "routed",
    "content": "fa60853e6d9c",
    "seen": [
@@ -3326,15 +3258,77 @@
     "held battle",
     "bit +171",
     "bit +174",
-    "ability +892",
     "battle",
-    "script snes_event_vm_2",
-    "script sc_b_addcondition",
-    "script snes_event_vm_3",
+    "script snes_event_vm_8",
+    "script sc_b_none",
+    "script snes_event_vm_9",
     "here 493 owned"
    ],
    "port": "web-12345",
-   "tools": "7ec4ca7c6673bab4",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1680": {
+   "verdict": "confirmed",
+   "why": "in the game (hidden, routed map 563: tile (46,13) object 0 entity 13 -> SNES map 502 event 10026B) against SNES event 1680: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content nothing, the game [85]",
+   "kind": "routed",
+   "content": "9c3989378f3d",
+   "seen": [
+    "hidden",
+    "routed map 563: tile (46,13) object 0 entity 13 -> SNES map 502 event 10026B",
+    "held battle",
+    "bit +175",
+    "bit -590",
+    "item 85 1",
+    "battle",
+    "script snes_event_vm_10",
+    "script sc_b_0124",
+    "here 502 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1683": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 427: tile (21,58) object 0 entity 1 -> SNES map 387 event 1002C2) against SNES event 1683: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [15], the game [15, 19]; the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "5230885ff75f",
+   "seen": [
+    "routed map 427: tile (21,58) object 0 entity 1 -> SNES map 387 event 1002C2",
+    "held battle",
+    "bit +166",
+    "bit -47E",
+    "item 15 1",
+    "item 19 1",
+    "battle",
+    "script snes_event_vm_6",
+    "script sc_b_0074",
+    "here 387 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1684": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 476: tile (21,39) object 0 entity 1 -> SNES map 422 event 1002C4) against SNES event 1684: held battle (ended by force, not won: what the event gives after the fight wasn't seen)",
+   "kind": "routed",
+   "content": "0f3f2e88292d",
+   "seen": [
+    "routed map 476: tile (21,39) object 0 entity 1 -> SNES map 422 event 1002C4",
+    "held battle",
+    "bit +176",
+    "bit -591",
+    "item 18 1",
+    "ability +893",
+    "battle",
+    "script snes_event_vm_11",
+    "script sc_b_none",
+    "here 422 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
    "date": "2026-12-24"
   },
   "snes/asked/event:1700": {
@@ -3358,6 +3352,119 @@
    ],
    "port": "web-12345",
    "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1716": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 474: npc (30,15) object 0 entity 1 -> SNES map 421 event 200020) against SNES event 1716: the SNES gives 3 ability(s), the game 0",
+   "kind": "routed",
+   "content": "532db9fcd0b6",
+   "seen": [
+    "routed map 474: npc (30,15) object 0 entity 1 -> SNES map 421 event 200020",
+    "bit +E",
+    "bit -220",
+    "bit -45C",
+    "item 2 1",
+    "battle",
+    "script snes_event_vm_13",
+    "script sc_b_none",
+    "script snes_event_vm_14",
+    "here 421 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1870": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 545: npc (37,17) object 0 entity 48 -> SNES map 491 event 20006D) against SNES event 1870: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 3 ability(s), the game 1",
+   "kind": "routed",
+   "content": "6bb37f700354",
+   "seen": [
+    "routed map 545: npc (37,17) object 0 entity 48 -> SNES map 491 event 20006D",
+    "held battle",
+    "bit -26D",
+    "item 37 1",
+    "gil 50000",
+    "ability +339",
+    "battle",
+    "script snes_event_vm_15",
+    "script sc_b_none",
+    "script snes_event_vm_16",
+    "here 491 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:241": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 167: placed on (20,36) -> SNES map 265 event 100085) against SNES event 241: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: -100",
+   "kind": "routed",
+   "content": "7f31123fafad",
+   "seen": [
+    "placed the walk stopped at 20,37",
+    "routed map 167: placed on (20,36) -> SNES map 265 event 100085",
+    "held battle",
+    "bit +61",
+    "bit +1BA",
+    "item 4 1",
+    "item 1704 1",
+    "battle",
+    "script snes_event_vm_11",
+    "script snes_event_vm_12",
+    "script sc_b_none",
+    "script snes_event_vm_13",
+    "here 265 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:247": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 337: placed on (19,21) -> SNES map 294 event 100105) against SNES event 247: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 3 ability(s), the game 0",
+   "kind": "routed",
+   "content": "1ee80a9c84d5",
+   "seen": [
+    "placed the walk stopped at 19,22",
+    "routed map 337: placed on (19,21) -> SNES map 294 event 100105",
+    "held battle",
+    "bit +66",
+    "bit -4D3",
+    "battle",
+    "script snes_event_vm_14",
+    "script sc_b_none",
+    "script snes_event_vm_15",
+    "here 294 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:264": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 364: placed on (16,11) -> SNES map 342 event 100168) against SNES event 264: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "73b3e618fd09",
+   "seen": [
+    "placed the walk stopped at 16,12",
+    "routed map 364: placed on (16,11) -> SNES map 342 event 100168",
+    "held battle",
+    "bit +77",
+    "bit +20E",
+    "bit +4DC",
+    "bit +4DD",
+    "bit -4E3",
+    "bit -4E4",
+    "bit -4E5",
+    "item 22 1",
+    "spell +408",
+    "ability +142",
+    "map 18 169 165"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
    "date": "2026-12-24"
   },
   "snes/asked/event:42": {
