@@ -261,7 +261,7 @@ ROM, then plays. Ordered by what blocks that. Done items name their proof.
 | B8 | World travel: the WarpShard (0.1.0 shipped without it: the party could never leave world 1) | done 12-13: the porter reads Career Day's item hooks from its bytes (`ff5_mod_code.item_events`: item $EE runs trigger list 29 after the menu, refused on 57 maps, kept) and makes it a PR item copied from the tent (content 1691, its name and description from the mod's text: "Warp between worlds. Useable in most locations"), owned from the start by the seed's own start event. Kit `Events/ItemEvents` (ffpr-kit PR #35, merged 6a1662c): the field item menu's request for the item's script (`FieldMap` `IMenuAccessor.RequestItemScript`) runs the item's VM entry; refused maps beep; the item goes back. The warp area (SNES map 510, no PR room) is hosted in Map_30061_6 (PR map 217, patch data `room_hosts`), its four stars added as NPC objects (entities 9000-9003). Golden: only ff5-careerday-seed changed, re-recorded 12-13 for the new item, script, function group, host room and package rows (`build/golden/record_cd_warpshard.out`) |
 | B9 | G2 `mod-hooks`: every code hook Career Day installs is ported or a known limit | done 12-13: `tools/snes_hooks.py` finds 33 (25 JML/JSL + 8 event-command table entries); `data/port_check/mod_hooks/careerday.json` lists 8 ported (with the port output that shows each) and 25 not or partly ported, with reasons. The v0.1.0 port FAILS it (3 errors: the WarpShard hooks C0011F, C2BB02, C2BCB1 have no `item_events`); 0.1.1's passes. `tests/test_mod_hooks.py` 8 OK (a broken and a clean fixture). The release notes' Known limits come from it (`snes_hooks.py --limits`) |
 | B10 | G8 route test: New Game -> WarpShard -> warp area -> worlds 1, 2, 3 | done 12-13: `data/route_tests/careerday.json` -> `tools/route_batch.py` -> run `cd-route` in `build/batches/cd-0.1.1-gate.json`. FAILS on the v0.1.0 zip (`cd-route-on-0.1.0@laptop` 0/5, 09:01: no item events) and PASSES on 0.1.1 (`cd-0.1.1-gate@laptop` 13/13, build cded58c8acc0, `build/test_logs/20261213-093141_cd-0.1.1-gate@spread.json`). Not in it: a key-item lock (Career Day's `KeyItemLockingHook` C0046C isn't ported: a known limit). Harness gap 8 narrowed, not fixed (docs/harness-gaps.md): route legs use the VM's warps |
-| B11 | Key item locks (`KeyItemLockingHook` C0/046C): the spots whose trigger conditions the seed swaps | done 12-13 (kit PR #36): `ff5_mod_code.cond_overrides` reads the hook's map/cell compares and list ranges from its bytes (14 spots); `ff5_events.Rom` appends those lists and re-points the trigger (9 spots have an event trigger; package `cond_overrides`); F7 (facing) is now a state compare (`facing`, kit host). Route test legs `trench`, `lock-closed` (no key item bit 1BA: blocking event 244), `lock-open` (bit set: the lock lets the party through) PASS in `cd-0.1.2-gate@laptop` 18/18. Limit: Big Bridge (316), Solitary Shrine (387) and Phoenix Tower (434) lock cells have no PR trigger object, so they don't block; the Torna Canal list (map 40) reads empty in the base (its bytes sit 2 off the hook's range) |
+| B11 | Key item locks (`KeyItemLockingHook` C0/046C): the spots whose trigger conditions the seed swaps | done 12-13 (kit PR #36): `ff5_mod_code.cond_overrides` reads the hook's map/cell compares and list ranges from its bytes (14 spots); `ff5_events.Rom` appends those lists and re-points the trigger (9 spots have an event trigger; package `cond_overrides`); F7 (facing) is now a state compare (`facing`, kit host). Route test legs `trench`, `lock-closed` (no key item bit 1BA: blocking event 244), `lock-open` (bit set: the lock lets the party through) PASS in `cd-0.1.2-gate@laptop` 18/18. 12-24: a lock cell with no PR trigger object is answered by the port itself (the kit's step cells: a room's `steps` rows, a `pass` trigger on a door of the remaster's there), so Big Bridge's door (316: 47,18) and the Phoenix Tower's (434: 15,22) block (played in the game, `data/audit/walker.json`). Limit: Big Bridge's other half (316: 13,11) and the Solitary Shrine's entrance (387: 21,58) are in a part of the map no PR room is paired with, so those two don't block yet; the Torna Canal list (map 40) reads empty in the base (its bytes sit 2 off the hook's range) |
 | B12 | Ability and crystal shops sell abilities and jobs (ShopHook, shop award, ReindexShop prices, owned skip) | done 12-13 (kit PR #36): `ff5_mod_code.ability_shops` (shop kind byte $C0 = type 7, prices $F80200, jobs from $89); `port_shops` sells a stand-in PR item per reward (copy of item 1, no use, unsellable, the seed's price) and writes `KIT:redeem` after the shop's `KIT:shop`; kit `ShopRewards.cs` trades a bought stand-in for its ability (LearnAbility, whole party) or job (ReleasedJobs + each character). Gate run `cd-shop` (SNES shop 24's event, the shop window skipped: harness gap 10): job 14 released, ability 328 taught to 4, PASS |
 | B13 | Event commands EE (warp flags) and EF (Rift tablets); CC | done 12-13: kit VM `bit_cases` (a command whose effect is a case list of bit writes; the VM's own `snes_map` quantity); Career Day's rules as catalogue data (`data/snes_patches.json` `careerday/warp-flags`: EE 3 cases, EF 20). Seen in the route test (`bitcase 300000 case 2` on each world warp). CC: nothing in this build reads its stored destination (menu_hook.asm's reader is commented out), so the VM's skip is the whole effect. Check A: 33 hooks, 15 ported (was 8), 18 limits (was 25) |
 
@@ -578,35 +578,46 @@ The base's English is RPGe's and isn't shipped: a line the mod left as it was sh
 the lines the mod wrote carry text.
 
 - **Line map** (`tools/ff5_line_map.py` -> `data/ff5_line_map.json`, on the shared core `tools/snes_line_map.py`, which
-  FF IV's `ff4_line_map.py` now uses too): each SNES event's lines (C8, F0, and the lines of the events it calls with CD,
-  in place) are aligned in order with the PR story keys of a script that shows the same words; NPCs' own lines (the A0
-  list) are matched alone: first against the talk keys (`message_key` in `ev_*.json`) of the PR NPCs standing where
-  the SNES NPC stands in any story layout (`npc_place_keys`), then against the room's scripts and objects and the rooms
-  that share their rarer words (many SNES maps have no aligned PR room yet). 962 of RPGe's 2,160
-  lines tie to PR keys surely enough to place text on. A line id's bit 15 is the window's place (`GetDlgPtr`): the
-  dialect's `dialog_mask` is 0x7FFF.
-- **Porter** (`port_ff5.port_dialogue`, `dialog_rows`): the package's dialogue rows give a vanilla line the PR's keys
-  (sure pairs, then weaker ones) and a line the mod changed its own text (`ff5_line_map.pr_text`: pages `<P>`, line
-  breaks, `(BARTZ)` for the hero, RPGe's quote marks, 0x96 as a space); the mod's changed lines outside the VM-owned
-  maps go on the PR's story keys of their vanilla lines. Seed 6477790: of the 547 lines the 222 owned maps show, 339 show
-  the PR's keys, 26 Career Day's own text, and 182 have no text yet (no PR line found: the host shows a placeholder);
-  14 PR story keys carry Career Day's lines (its title card, Tablets, the Rift); 11 changed lines have no place yet.
+  FF IV's `ff4_line_map.py` uses too), through the Japanese since 2026-12-24 (`tools/snes_line_map_ja.py`): a line keeps
+  its number in the Japanese ROM, RPGe's and every mod's, and the PR's Japanese follows the Super Famicom's nearly
+  character for character. The ROM's characters are learned from the PR's `story_mes_ja` (starting from the lines the
+  English pairs), and each line gets the run of one scene's PR keys that says the same; the English only settles a tie
+  or a short line. All 2,160 lines are told: 2,109 by PR keys, 51 in our own words (lines the PR dropped or merged).
+  Matching by English alone had tied 1,184, about 70 of those Career Day shows to the wrong line. The maintainer's
+  build needs the Japanese ROM (`FF5_JP_ROM`, or beside RPGe's); lines settled by hand are in
+  `data/ff5_line_choices.json`. A line id's bit 15 is the window's place: the dialect's `dialog_mask` is 0x7FFF.
+- **Porter** (`port_ff5.port_dialogue`, `dialog_rows`): the package's dialogue rows give a vanilla line the PR's keys (or
+  our words) and a line the mod wrote its own text (`ff5_line_map.pr_text`: pages `<P>`, `(BARTZ)` for the hero, RPGe's
+  quote marks, 0x96 as a space). A line that is RPGe's with a name changed ("the Walse Tower") counts as vanilla's
+  (`snes_line_map.reworded`), one that says another vanilla line gets that line's keys (`moved`), and one whose text
+  another line ran over isn't the mod's. The mod's changed lines outside the VM-owned maps go on the PR's story keys of
+  their vanilla lines.
+- **RPGe's wording isn't shipped**: lines Career Day gave a new meaning but left mostly in RPGe's words are told in ours
+  (`data/cd_dialogue.json`); the base data files are zeroed of them and of the ends of longer lines under shorter ones
+  (`cd_basedata.not_ours`, `snes_basedata.zero_shared`). The kit's `data/ff5_wording.bin` holds hashes of RPGe's word
+  runs: the audit's `lint/wording` checks each seed port with it, `cd_basedata.verify` the base data a bundle ships.
+- **Counts** (the audit's 8 seeds, 773 lines shown by the owned maps and the events they reach): before, 458 by PR keys,
+  68 with text and 247 with none; now 695, 78 and 0.
 - **Songs and sounds** (`tools/ff5_song_map.py` -> `data/ff5_song_map.json`, shared core `tools/snes_song_map.py`):
-  the disassembly's song names against the PR music player's (`etc_text` `BGM_FF5_<nn>_NAME`, `bgm_asset.csv`) decide
-  where they are the same; map songs (byte 25 of MapProp) vote with the aligned PR maps' `bgm_id`; events vote with
-  the PR script of the scene that shows their lines and with the script of the PR object at their trigger's place.
-  42 songs and 21 sounds. Left out on purpose: songs only one or two scenes play (ambience, a guess either way), and
-  Fanfare 1 (the PR's reward commands play their own jingle). Seed 6477790: the owned maps' events play 23 songs, 11
-  with a PR track (unmapped: the eight piano lessons, Fanfare 1, Silence), and 19 sounds, 7 with a PR SE.
+  the kit's checked tables decide (`SONGS`, `SOUNDS`; what the remaster's script of the same scene plays at the same
+  place, else the recorded sound itself); map songs (byte 25 of MapProp), events and scenes still vote, for the ids
+  nobody checked. 69 songs and 54 sounds (43 and 19 before 2026-12-24). Song 11 is silence; 45 is birds and insects at
+  night, which the PR plays on its ambient channel. The audit's 8 seeds: every song, sound and sound-driver command the
+  mod's reachable events and owned maps play has its PR piece (before: 18 songs, 25 sounds and 2 kinds of D0 had
+  none), and `lint/audio` keeps it so. Songs 3E and 46 have none; no Career Day event or owned map plays them.
+- **Room songs (2026-12-24):** an owned room plays its SNES map's song (the package's `maps[].song`), unless the event
+  that brought the party there set flag 1FE, as the SNES map load does. The PR's rooms go by their own row or by a load
+  script that reads the PR's story flags: 45 owned maps differ from their row (`PrKit/Events/SnesRoomSong.cs`).
 - **In game: PASS (2026-12-11)**, requests `ff5-vm-event` and `ff5-vm-line` in `build/batches/ff5-learn.json`: a Tule
   NPC (SNES map 32, PR room 30) routed to the VM says its own line 212 as the PR's `N102_C00_030_01_01` ("The beast in
   the canal..."); the host's trace now names the text each line shows (`msg <key>=<text>`).
-- Tests: `tests/test_ff5.py` LineMapTest, SongMapTest, RewardsTest.test_dialogue.
+- Tests: the kit's `tests/test_ff5.py` LineMapTest, SongMapTest, RewardsTest.test_dialogue, `tests/test_snes_line_map.py`;
+  `tests/test_cd.py` CdDialogue.
 
 ### Twin maps (2026-12-11)
 
 127 of the 222 maps Career Day owns had no aligned PR room (`data/snes_tile_alignment_ff5.json` ties each PR room to
-one SNES map), so their triggers and NPCs couldn't reach the VM, and 109 of the 182 lines without text were theirs.
+one SNES map), so their triggers and NPCs couldn't reach the VM, and 109 of the 182 lines then without text were theirs.
 Most are twins: FF V keeps one place under several map numbers (before and after a story event), and the PR keeps it
 as one room with story layouts. `tools/snes_map_twins.py` (shared) gives such a map the rooms of the aligned maps with
 the same layout key, at the same offset, as copy rooms; FF V's keys come from the map properties
@@ -715,9 +726,10 @@ the compares: next section.
   `MSG_KEY_NAME_PRKIT_nn`), then `Msg T0003_01_01` ("Found (ITEM_N)!"), every language the PR has; gil would show
   "Found <n> gil." (a story key per amount, `port_reward_lines`, English only; this seed has no gil slot behind a
   DF). `port_ff5.reward_line`; the reward is the one the event's last DE gave. 99 of 99.
-- **Sound driver (D0, 69).** `D0 <interrupt> <value>` (`ff5-spc.asm` IntPtrs): 80/81 `ddddmmmm` set the song volume
-  m/15 over d x 16 frames -> `SetVolume [0, 1] (seconds, volume)` as the PR's scripts use it; F0/F1/F2 stop song and
-  sounds -> `StopBGM` / `StopSE` (`ff5_events.spc_ops`). 62 of the owned maps' 69 (25 of the package's are 82, sounds alone: no PR command yet; 7 in owned maps).
+- **Sound driver (D0, 69).** `D0 <interrupt> <value>` (`ff5-spc.asm` IntPtrs): 80/81/82 `ddddmmmm` fade both, the song
+  or the sounds to volume m/15 over d x 16 frames (the event host fades what plays); F0/F1/F2 stop them; below 80 the
+  driver plays a sound of its own (1A, the string of explosions) (`ff5_events.spc_ops`). All 69 of the owned maps' since
+  2026-12-24 (62 before). 83-8B (tempo, pitch, balance) and F3-F5 (mono, mute) have no PR command; nothing plays them.
 - **RAM compares (FA/F9, the 41).** FA/F9 compare a byte/word at `$0500 + (w & $3FFF)`, top two bits `==`, `>=`,
   `<`. The kit's event VM now takes **state compares** in case lists beside the bits (`SnesEventPackage.Compare`:
   `[quantity, op, [values]]`; game-free), which a host reads through `ISnesEventQuantities`; a compare it can't read

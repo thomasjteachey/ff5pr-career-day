@@ -144,9 +144,10 @@ def build(out=OUT):
         cd_basedata.verify(profile)
         tables.extend(files)
     import prkit
-    for f in DATA + tables:                   # this repository's data, else the kit's
-        mine = os.path.join(PR, "data", f)
-        shutil.copy2(mine if os.path.isfile(mine) else os.path.join(prkit.KIT_PR, "data", f), os.path.join(gen, "data", f))
+    for f in DATA + tables:             # the porter's tables are the kit's (a copy in pr/data may be an older kit's)
+        kits = os.path.join(prkit.KIT_PR, "data", f)
+        shutil.copy2(kits if f in DATA and os.path.isfile(kits) else os.path.join(PR, "data", f),
+                     os.path.join(gen, "data", f))
     pr_files, dis, own = traced_inputs(os.path.join(out, "trace"))
     shutil.rmtree(os.path.join(out, "trace"), ignore_errors=True)
     extra = sorted(f for f in own if not os.path.exists(os.path.join(gen, "data", f)))
@@ -205,7 +206,7 @@ def check(out, seed="20261213", options=("exp_mult=2", "world_lock=2", "progress
         van, base = cd_basedata._roms(profile)
         mine = os.path.join(out, "check_project")
         cd_basedata._port(SP.load(asm, van, base=base), "CdBundleCheck", van, mine,
-                          options=cd_seed.saved(asm).get("options"))
+                          profile=profile, options=cd_seed.saved(asm).get("options"))
         a, b = cd_basedata.manifest(mine), cd_basedata.manifest(os.path.join(dest, "port"))
         diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
         print(f"bundle parity: {len(a)} files, " + ("the project's ROM port, every one" if not diff else

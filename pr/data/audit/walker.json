@@ -1,0 +1,3768 @@
+{
+ "about": "What the port audit's walker saw in the game, per finding (kit tools/audit/walker.py; docs/port-audit.md). `content` is the finding's digest when it was walked: an entry counts while the audit still words the finding the same.",
+ "walked": {
+  "native/entry-scene/Map_30450": {
+   "verdict": "confirmed",
+   "why": "in the game (entered): ends on PR map 407",
+   "kind": "enter",
+   "content": "78b8bb6db334",
+   "seen": [
+    "entered",
+    "chest +908",
+    "prflag +4:197",
+    "map 407 17 9",
+    "here 370 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_20010:ev_e_0167:e100": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "a0e73bf71991",
+   "seen": [
+    "absent",
+    "near e31/0@32,50 e135/2@32,51 e79/2@32,49",
+    "here 32 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_20071_6:entity_default:e54": {
+   "verdict": "harmless",
+   "why": "in the game (own no action) nothing is given, fought or left",
+   "kind": "live",
+   "content": "23f80ecb505a",
+   "seen": [
+    "own no action",
+    "near e7/0@7,28 e63/2@7,29 e54/11@7,27 e92/5@7,27",
+    "here 146 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_20131_2:ev_e_0231:e6": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +2:58",
+   "kind": "live",
+   "content": "232234528aca",
+   "seen": [
+    "own action started",
+    "prflag +2:58",
+    "script sc_e_0231",
+    "near e901/5@7,7 hidden e902/5@7,7 hidden e903/11@7,7 hidden e905/6@7,7 hidden e906/6@7,7 hidden e6/10@7,6 hidden",
+    "here 261 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30011_1:ev_e_0427:e17": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "b040278c8c98",
+   "seen": [
+    "absent",
+    "near e901/5@11,10 hidden e902/5@11,10 hidden e903/11@11,10 hidden e905/6@11,10 hidden e906/6@11,10 hidden e8/0@11,10 e29/1@11,11",
+    "here 130 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30020:ev_e_0203:e17": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "804bd7f9035e",
+   "seen": [
+    "absent",
+    "near e3/3@32,34 e4/0@32,35 e7/2@32,35",
+    "here 18 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30021_1:entity_default:e22": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started; sc_30021_1_to_30020): ends on PR map 191",
+   "kind": "live",
+   "content": "f845c548bf6b",
+   "seen": [
+    "own action started",
+    "prflag +4:127",
+    "map 191 32 35",
+    "script sc_30021_1_to_30020",
+    "near",
+    "here 18 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30190:ev_e_0073:e10": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "3efd4a258285",
+   "seen": [
+    "absent",
+    "near e2/0@16,13 e80/2@16,12 e15/5@16,12"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30190:ev_e_0073:e11": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "85724773031e",
+   "seen": [
+    "absent",
+    "near e2/0@16,13 e80/2@16,12 e15/5@16,12"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30190:ev_e_0073:e79": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "2c9b9033d428",
+   "seen": [
+    "absent",
+    "near e901/5@16,16 hidden e902/5@16,16 hidden e903/11@16,16 hidden e905/6@16,16 hidden e906/6@16,16 hidden e2/0@16,13 e80/2@16,12 e15/5@16,12"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30311_4:ev_e_0152:e22": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left",
+   "kind": "live",
+   "content": "9e3646016529",
+   "seen": [
+    "own action started",
+    "script sc_e_0152",
+    "near e901/5@21,16 hidden e902/5@21,16 hidden e903/11@21,16 hidden e905/6@21,16 hidden e906/6@21,16 hidden e2/0@21,16 e203/11@21,19 e222/11@21,18 hidden e22/5@21,18",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30460:ev_e_0136:e17": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "ecd9779b41f8",
+   "seen": [
+    "absent",
+    "near e24/0@25,47 e25/3@25,46 e27/1@25,45 e28/8@25,46",
+    "here 199 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30471_16:ev_e_0142:e1": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "2b551289ff89",
+   "seen": [
+    "absent",
+    "near",
+    "here 392 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/live-reward/Map_30541_29:ev_e_0340:e7": {
+   "verdict": "harmless",
+   "why": "in the game (absent) nothing is given, fought or left",
+   "kind": "live",
+   "content": "ecfe66cc052e",
+   "seen": [
+    "absent",
+    "near",
+    "here 122 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20041_9:ev_e_0428:e7": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:169",
+   "kind": "live",
+   "content": "b5d0fe980d62",
+   "seen": [
+    "own action started",
+    "prflag +1:169",
+    "script sc_e_0428",
+    "near e8/1@8,8 e7/5@8,10 hidden e27/2@8,10 hidden e31/8@8,10 hidden",
+    "here 92 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20071_6:ev_e_0043:e2": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:42",
+   "kind": "live",
+   "content": "07750c497085",
+   "seen": [
+    "own action started",
+    "prflag +1:42",
+    "script sc_e_0043_1",
+    "near",
+    "here 146 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20151_5:ev_e_0090:e6": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:89",
+   "kind": "live",
+   "content": "10ae00223eaa",
+   "seen": [
+    "own action started",
+    "prflag +1:89",
+    "script sc_e_0090",
+    "script sc_e_0090_1",
+    "script sc_e_0090_2",
+    "script sc_e_0090_3",
+    "near e7/16@4,6 e14/6@3,6",
+    "here 252 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20231_4:ev_e_0224:e31": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, own action started) nothing is given, fought or left; the remaster's flags prflag +2:54",
+   "kind": "live",
+   "content": "512f47b8c58d",
+   "seen": [
+    "hidden",
+    "own action started",
+    "prflag +2:54",
+    "script sc_e_0224_2",
+    "near e56/1@28,15 e31/5@29,16 hidden",
+    "here 213 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20231_7:ev_e_0369:e15": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +2:113",
+   "kind": "live",
+   "content": "f1db4d2a8f44",
+   "seen": [
+    "own action started",
+    "prflag +2:113",
+    "script sc_e_0369",
+    "near e8/3@35,17 e15/2@33,17 hidden e16/6@35,17 hidden e17/6@35,17 hidden e56/10@33,17 hidden",
+    "here 210 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e16": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "511bbc17c9f0",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e16/2@19,17 hidden e17/2@19,18 hidden e42/2@19,19 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e17": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "eaf28100e11b",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e901/5@20,19 hidden e902/5@20,19 hidden e903/11@20,19 hidden e905/6@20,19 hidden e906/6@20,19 hidden e16/2@19,17 hidden e17/2@19,18 hidden e42/2@19,19 hidden e43/2@19,20 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e42": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "6f673fff2d3f",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e901/5@20,19 hidden e902/5@20,19 hidden e903/11@20,19 hidden e905/6@20,19 hidden e906/6@20,19 hidden e16/2@19,17 hidden e17/2@19,18 hidden e42/2@19,19 hidden e43/2@19,20 hidden e44/2@19,21 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e43": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "7e153aafdb4f",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e901/5@20,19 hidden e902/5@20,19 hidden e903/11@20,19 hidden e905/6@20,19 hidden e906/6@20,19 hidden e17/2@19,18 hidden e42/2@19,19 hidden e43/2@19,20 hidden e44/2@19,21 hidden e45/2@19,22 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e44": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "4810d4bce0ca",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e42/2@19,19 hidden e43/2@19,20 hidden e44/2@19,21 hidden e45/2@19,22 hidden e46/2@19,23 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e45": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "5f6a449fda89",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e43/2@19,20 hidden e44/2@19,21 hidden e45/2@19,22 hidden e46/2@19,23 hidden e47/2@19,24 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e46": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "66663310e122",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e44/2@19,21 hidden e45/2@19,22 hidden e46/2@19,23 hidden e47/2@19,24 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_20240:ev_e_0134:e47": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:134",
+   "kind": "live",
+   "content": "e788f3c3ce24",
+   "seen": [
+    "own action started",
+    "prflag +1:134",
+    "script sc_e_0134",
+    "near e45/2@19,22 hidden e46/2@19,23 hidden e47/2@19,24 hidden",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/live-scene/Map_30381_3:entity_default:e28": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) nothing is given, fought or left; the remaster's flags prflag +1:176, prflag +1:179",
+   "kind": "live",
+   "content": "97f7c1ea540a",
+   "seen": [
+    "own action started",
+    "prflag +1:176",
+    "prflag +1:179",
+    "script sc_e_0252_3",
+    "near e901/5@10,10 hidden e902/5@10,10 hidden e903/11@10,10 hidden e905/6@10,10 hidden e906/6@10,10 hidden e18/1@9,10 e28/5@9,11",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m0:tile:146,115": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "9d9e64433f00",
+   "seen": [
+    "entered",
+    "near",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m0:tile:156,139": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e10513/0@156,139 e17/2@156,139)",
+   "kind": "look",
+   "content": "13f3538dc469",
+   "seen": [
+    "entered",
+    "map 1 175 143",
+    "near e10513/0@156,139 e17/2@156,139",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m0:tile:204,84": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e600/1@204,82 e47/0@204,85)",
+   "kind": "look",
+   "content": "8fd9eb22f165",
+   "seen": [
+    "entered",
+    "near e600/1@204,82 e47/0@204,85",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m0:tile:205,202": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e120/0@205,202)",
+   "kind": "look",
+   "content": "51fb18b49e12",
+   "seen": [
+    "entered",
+    "near e120/0@205,202",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24",
+   "others": [
+    {
+     "verdict": "confirmed",
+     "why": "in the game nothing answers on the cell (near e120/0@205,202)",
+     "kind": "look",
+     "content": "6fde2b4b95c2",
+     "seen": [
+      "entered",
+      "near e120/0@205,202",
+      "here 0 owned"
+     ],
+     "port": "legacy-20261213",
+     "tools": "79253bed8a06f646",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "native/unfired/m0:tile:62,157": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "921c9c778d3e",
+   "seen": [
+    "entered",
+    "near",
+    "here 0 owned"
+   ],
+   "port": "legacy-20261213",
+   "tools": "79253bed8a06f646",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m115:npc:11,0": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "ce4a2960382b",
+   "seen": [
+    "entered",
+    "near",
+    "here 115 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m115:npc:12,0": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "06fa6e180e20",
+   "seen": [
+    "entered",
+    "near",
+    "here 115 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m115:npc:3,0": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "317e08cf1060",
+   "seen": [
+    "entered",
+    "map 243 12 20",
+    "near",
+    "here 115 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m115:npc:5,0": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "bb0a6fc7a5ac",
+   "seen": [
+    "entered",
+    "near",
+    "here 115 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m115:npc:6,0": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "7f8c4c37bd60",
+   "seen": [
+    "entered",
+    "near",
+    "here 115 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m119:tile:16,26": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e1/0@12,18 e2/3@12,19)",
+   "kind": "look",
+   "content": "3110f7c53766",
+   "seen": [
+    "entered",
+    "prflag +4:154",
+    "map 244 12 18",
+    "near e1/0@12,18 e2/3@12,19",
+    "here 119 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m122:npc:16,21": {
+   "verdict": "harmless",
+   "why": "in the game (absent) it leaves what the SNES event 1098 leaves (nothing given)",
+   "kind": "unfired",
+   "content": "71de9f48c772",
+   "seen": [
+    "absent",
+    "near",
+    "here 122 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m122:tile:46,13": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "6b31818af18b",
+   "seen": [
+    "entered",
+    "prflag +4:147",
+    "map 189 39 16",
+    "near",
+    "here 122 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m122:tile:47,12": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "c03e99ae6fd4",
+   "seen": [
+    "entered",
+    "prflag +4:147",
+    "near",
+    "here 122 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m125:tile:16,26": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e1/0@12,18 e2/3@12,19)",
+   "kind": "look",
+   "content": "e4244e83e4ee",
+   "seen": [
+    "entered",
+    "prflag +4:154",
+    "map 244 12 18",
+    "near e1/0@12,18 e2/3@12,19",
+    "here 125 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m128:tile:16,26": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "77ea5bc63a30",
+   "seen": [
+    "entered",
+    "prflag +4:199",
+    "map 409 33 18",
+    "near",
+    "here 128 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m148:npc:15,4": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 1822: flag(s) the port's triggers go by, changed on the SNES and not in the game: +10A",
+   "kind": "unfired",
+   "content": "ddaf8fced299",
+   "seen": [
+    "absent",
+    "near e14/5@19,4",
+    "here 148 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m148:npc:15,5": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 1798: the SNES ends on map 187, the game stays in its room; flag(s) the port's triggers go by, changed on the SNES and not in the game: +10A, +186, +190",
+   "kind": "unfired",
+   "content": "bda05c3a399e",
+   "seen": [
+    "absent",
+    "near e14/5@19,4",
+    "here 148 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m148:tile:15,7": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "074f73985f1d",
+   "seen": [
+    "entered",
+    "near",
+    "here 148 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m148:tile:18,7": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "ed0f7cb58a4e",
+   "seen": [
+    "entered",
+    "near",
+    "here 148 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m148:tile:8,17": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "62509a5e55a3",
+   "seen": [
+    "entered",
+    "map 88 11 10",
+    "near",
+    "here 148 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m156:npc:15,24": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e0/11@19,9)",
+   "kind": "look",
+   "content": "7858962d2140",
+   "seen": [
+    "entered",
+    "prflag +4:171",
+    "near e0/11@19,9",
+    "here 156 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m156:tile:10,23": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e29/3@15,9 e35/8@15,9 e0/11@11,9 e0/11@13,8)",
+   "kind": "look",
+   "content": "e2dc2375e0f5",
+   "seen": [
+    "entered",
+    "prflag +4:171",
+    "map 320 15 108",
+    "near e29/3@15,9 e35/8@15,9 e0/11@11,9 e0/11@13,8",
+    "here 156 owned"
+   ],
+   "port": "legacy-20261213",
+   "tools": "79253bed8a06f646",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m156:tile:12,17": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "c27beac6fd94",
+   "seen": [
+    "entered",
+    "prflag +4:171",
+    "near",
+    "here 156 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m156:tile:14,25": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "5c6d29f65351",
+   "seen": [
+    "entered",
+    "prflag +4:171",
+    "near",
+    "here 156 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m156:tile:15,26": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "9958f0df073b",
+   "seen": [
+    "entered",
+    "prflag +4:171",
+    "near",
+    "here 156 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m156:tile:30,10": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "760c4855bb1f",
+   "seen": [
+    "entered",
+    "prflag +4:171",
+    "near",
+    "here 156 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m156:tile:7,23": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e0/11@11,9)",
+   "kind": "look",
+   "content": "ccd4141ee0c2",
+   "seen": [
+    "entered",
+    "prflag +4:171",
+    "map 320 15 108",
+    "near e0/11@11,9",
+    "here 156 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m162:tile:11,33": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 35: flag(s) the port's triggers go by, changed on the SNES and not in the game: +10D",
+   "kind": "unfired",
+   "content": "4424a04735bd",
+   "seen": [
+    "own action started",
+    "map 270 18 8",
+    "near",
+    "here 161 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m167:npc:58,12": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "98730ae83d5f",
+   "seen": [
+    "entered",
+    "near",
+    "here 167 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m167:tile:13,43": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "42ef745906ec",
+   "seen": [
+    "entered",
+    "map 276 6 3",
+    "near",
+    "here 167 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m167:tile:16,43": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "cb63a86284c1",
+   "seen": [
+    "entered",
+    "near",
+    "here 167 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m168:npc:58,51": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "0159f6a3e5a2",
+   "seen": [
+    "entered",
+    "near",
+    "here 168 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m168:tile:10,56": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "189360807ad3",
+   "seen": [
+    "entered",
+    "near",
+    "here 168 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m168:tile:10,59": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "bae3c84ef122",
+   "seen": [
+    "entered",
+    "near",
+    "here 168 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m168:tile:15,55": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "ea13dcd4ead0",
+   "seen": [
+    "entered",
+    "near",
+    "here 168 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m168:tile:19,58": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "d62cda82efd1",
+   "seen": [
+    "entered",
+    "near",
+    "here 168 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m168:tile:19,60": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "1ab695857aa2",
+   "seen": [
+    "entered",
+    "near",
+    "here 168 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m168:tile:58,56": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "3bf054806780",
+   "seen": [
+    "entered",
+    "near",
+    "here 168 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m180:npc:42,28": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1822: flag(s) the port's triggers go by, changed on the SNES and not in the game: +10A",
+   "kind": "unfired",
+   "content": "0a3a88254cbc",
+   "seen": [
+    "own action started",
+    "prflag +1:212",
+    "prflag +1:223",
+    "script sc_e_0191",
+    "near e7/5@21,5 hidden e8/5@21,5",
+    "here 180 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m180:npc:42,29": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1798: the SNES ends on map 187, the game stays in its room; flag(s) the port's triggers go by, changed on the SNES and not in the game: +10A, +186, +190",
+   "kind": "unfired",
+   "content": "9e4e50baf6ce",
+   "seen": [
+    "own action started",
+    "prflag +1:212",
+    "prflag +1:223",
+    "script sc_e_0191",
+    "near e7/5@21,5 hidden e8/5@21,5",
+    "here 180 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m180:tile:32,30": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "870ee7b34891",
+   "seen": [
+    "entered",
+    "near",
+    "here 180 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m180:tile:35,34": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "e6bc602c8f9b",
+   "seen": [
+    "entered",
+    "near",
+    "here 180 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m180:tile:42,31": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "65abaf6c202d",
+   "seen": [
+    "entered",
+    "map 113 10 18",
+    "near",
+    "here 180 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m183:npc:26,29": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 957: flag(s) the port's triggers go by, changed on the SNES and not in the game: +00B, +100",
+   "kind": "unfired",
+   "content": "bc73e7c0c666",
+   "seen": [
+    "own action started",
+    "prflag +2:179",
+    "item 130 1",
+    "script sc_e_0362",
+    "near e7/1@26,28 e11/5@26,29 hidden e12/5@26,29",
+    "here 183 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m187:npc:58,10": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1822: flag(s) the port's triggers go by, changed on the SNES and not in the game: +10A",
+   "kind": "unfired",
+   "content": "808d17db86c2",
+   "seen": [
+    "own action started",
+    "prflag +1:212",
+    "prflag +1:224",
+    "prflag +2:72",
+    "script sc_e_0197",
+    "near e4/5@15,5 hidden e20/5@15,5",
+    "here 187 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m187:npc:58,11": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1798: flag(s) the port's triggers go by, changed on the SNES and not in the game: +10A, +186, +190",
+   "kind": "unfired",
+   "content": "b9a66c9ec13a",
+   "seen": [
+    "own action started",
+    "prflag +1:212",
+    "prflag +1:224",
+    "prflag +2:72",
+    "script sc_e_0197",
+    "near e4/5@15,5 hidden e20/5@15,5",
+    "here 187 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m187:tile:58,13": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "ef50b3873935",
+   "seen": [
+    "entered",
+    "map 124 15 21",
+    "near",
+    "here 187 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m190:npc:28,16": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "1e8520c1089e",
+   "seen": [
+    "entered",
+    "prflag +4:156",
+    "map 250 13 17",
+    "near",
+    "here 190 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m191:npc:47,15": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "f529a3d7a5fb",
+   "seen": [
+    "entered",
+    "near",
+    "here 191 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m191:npc:49,27": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "6fbb91879e20",
+   "seen": [
+    "entered",
+    "map 310 11 10",
+    "near",
+    "here 191 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24",
+   "others": [
+    {
+     "verdict": "confirmed",
+     "why": "in the game nothing answers on the cell (near)",
+     "kind": "look",
+     "content": "7af649196eac",
+     "seen": [
+      "entered",
+      "map 310 11 10",
+      "near",
+      "here 191 owned"
+     ],
+     "port": "legacy-20261213",
+     "tools": "79253bed8a06f646",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "native/unfired/m191:tile:49,27": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "722c577cdf8d",
+   "seen": [
+    "entered",
+    "map 310 11 10",
+    "near",
+    "here 191 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m1:tile:112,101": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e67/0@112,102 e231/11@112,101 hidden e10503/0@112,101)",
+   "kind": "look",
+   "content": "2b1865ce0cd0",
+   "seen": [
+    "entered",
+    "near e67/0@112,102 e231/11@112,101 hidden e10503/0@112,101",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m1:tile:178,163": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e12/0@178,163)",
+   "kind": "look",
+   "content": "55aac569c5fa",
+   "seen": [
+    "entered",
+    "map 12 145 155",
+    "near e12/0@178,163",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m1:tile:217,42": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e34/0@217,43)",
+   "kind": "look",
+   "content": "bce7bb40ffc5",
+   "seen": [
+    "entered",
+    "near e34/0@217,43",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m204:npc:47,40": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "88359785b73a",
+   "seen": [
+    "entered",
+    "map 131 18 18",
+    "near",
+    "here 204 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m207:tile:37,8": {
+   "verdict": "confirmed",
+   "why": "in the game (own no action) against SNES event 1320: flag(s) the port's triggers go by, changed on the SNES and not in the game: +10D",
+   "kind": "unfired",
+   "content": "108b09868598",
+   "seen": [
+    "own no action",
+    "near e0/0@3,5 e0/3@3,5",
+    "here 207 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m207:tile:45,8": {
+   "verdict": "confirmed",
+   "why": "in the game (own no action) against SNES event 1320: flag(s) the port's triggers go by, changed on the SNES and not in the game: +10D",
+   "kind": "unfired",
+   "content": "147eb47f496d",
+   "seen": [
+    "own no action",
+    "near e0/0@11,5 e0/3@11,5",
+    "here 207 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m20:npc:30,11": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 57: flag(s) the port's triggers go by, changed on the SNES and not in the game: +100",
+   "kind": "unfired",
+   "content": "a17debfcde43",
+   "seen": [
+    "own action started",
+    "script sc_e_0206",
+    "near e11/5@22,6 hidden",
+    "here 20 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m220:tile:47,50": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e17/0@16,17 e18/3@16,18)",
+   "kind": "look",
+   "content": "95821b14bebf",
+   "seen": [
+    "entered",
+    "map 306 16 17",
+    "near e17/0@16,17 e18/3@16,18",
+    "here 220 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24",
+   "others": [
+    {
+     "verdict": "confirmed",
+     "why": "in the game nothing answers on the cell (near e17/0@16,17 e18/3@16,18)",
+     "kind": "look",
+     "content": "d847280040ae",
+     "seen": [
+      "entered",
+      "map 306 16 17",
+      "near e17/0@16,17 e18/3@16,18",
+      "here 220 owned"
+     ],
+     "port": "legacy-20261213",
+     "tools": "79253bed8a06f646",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "native/unfired/m22:tile:20,27": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) it leaves what the SNES event 418 leaves (ends on PR map 194)",
+   "kind": "unfired",
+   "content": "dabad0c173b9",
+   "seen": [
+    "own action started",
+    "map 194 7 7",
+    "near",
+    "here 21 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m22:tile:28,18": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) it leaves what the SNES event 58 leaves (ends on PR map 198)",
+   "kind": "unfired",
+   "content": "8fd509400aec",
+   "seen": [
+    "own action started",
+    "prflag +4:128",
+    "map 198 15 23",
+    "near e46/0@20,13 e23/5@20,11",
+    "here 24 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m24:tile:14,23": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) it leaves what the SNES event 1095 leaves (ends on PR map 195)",
+   "kind": "unfired",
+   "content": "32559f3b3c31",
+   "seen": [
+    "own action started",
+    "prflag +4:148",
+    "map 195 19 13",
+    "near",
+    "here 22 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m255:npc:14,32": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1303: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [24, 187], the game [187]; the SNES gives 1 job(s), the game 0; the SNES gives 1 ability(s), the game 0",
+   "kind": "unfired",
+   "content": "1b1107c88920",
+   "seen": [
+    "own action started",
+    "held battle",
+    "prflag +2:185",
+    "item 187 1",
+    "battle",
+    "script sc_e_0269",
+    "script sc_b_none",
+    "script sc_e_0269_1",
+    "near e6/0@11,7 e60/5@11,6 hidden e45/10@11,6 hidden",
+    "here 255 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m259:tile:26,36": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "327ebabc6b36",
+   "seen": [
+    "entered",
+    "map 326 3 7",
+    "near",
+    "here 259 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m260:tile:26,36": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "27a6041b024e",
+   "seen": [
+    "entered",
+    "near",
+    "here 260 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m261:tile:35,15": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "afb21a97ba18",
+   "seen": [
+    "entered",
+    "near",
+    "here 261 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m261:tile:36,16": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "c32cc454b204",
+   "seen": [
+    "entered",
+    "map 139 7 11",
+    "near",
+    "here 261 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m261:tile:37,15": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "382f483784da",
+   "seen": [
+    "entered",
+    "near",
+    "here 261 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m265:tile:20,36": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "f52eb1d9bb05",
+   "seen": [
+    "entered",
+    "prflag +4:164",
+    "near",
+    "here 265 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m265:tile:41,19": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e117/7@40,19)",
+   "kind": "look",
+   "content": "c2c6c0dbf6c0",
+   "seen": [
+    "entered",
+    "prflag +4:164",
+    "map 167 36 17",
+    "near e117/7@40,19",
+    "here 265 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m280:npc:8,6": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 173: tile (8,7) object 0 entity 5 -> SNES map 280 event 100225) against SNES event 166: flag(s) the port's triggers go by, changed on the SNES and not in the game: +100",
+   "kind": "unfired",
+   "content": "c0d76984dc38",
+   "seen": [
+    "routed map 173: tile (8,7) object 0 entity 5 -> SNES map 280 event 100225",
+    "near e5/5@6,4 e10/10@6,4",
+    "here 280 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m287:npc:0,0": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "fe2be9f9513c",
+   "seen": [
+    "entered",
+    "near",
+    "here 287 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m287:tile:0,61": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "6d886e7c19b1",
+   "seen": [
+    "entered",
+    "near",
+    "here 287 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m287:tile:1,61": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "71cd82ee91cb",
+   "seen": [
+    "entered",
+    "near",
+    "here 287 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m287:tile:63,61": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "66500653aa57",
+   "seen": [
+    "entered",
+    "map 484 12 5",
+    "near",
+    "here 287 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m294:tile:19,21": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "24afd524056d",
+   "seen": [
+    "entered",
+    "map 337 50 11",
+    "near",
+    "here 294 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m2:tile:104,192": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "286165bd9611",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "near",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m2:tile:121,87": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e51/0@121,87 e9552/0@121,89 e9553/0@122,87 e50/2@121,88)",
+   "kind": "look",
+   "content": "4ca5e5d8c437",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "map 19 57 44",
+    "near e51/0@121,87 e9552/0@121,89 e9553/0@122,87 e50/2@121,88",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m2:tile:121,90": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e9552/0@121,89 e50/2@121,88)",
+   "kind": "look",
+   "content": "8f3f3d302df4",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "near e9552/0@121,89 e50/2@121,88",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m2:tile:186,127": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "9ef438a28056",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "near",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m2:tile:190,228": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "f5fa7bb2b6a2",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "near",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m2:tile:206,200": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e105/0@206,201 e121/0@206,200 e127/0@206,202 e106/3@206,200 e605/5@206,200)",
+   "kind": "look",
+   "content": "72affe5a0cd9",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "map 19 57 44",
+    "near e105/0@206,201 e121/0@206,200 e127/0@206,202 e106/3@206,200 e605/5@206,200",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24",
+   "others": [
+    {
+     "verdict": "confirmed",
+     "why": "in the game nothing answers on the cell (near e105/0@206,201 e121/0@206,200 e127/0@206,202 e106/3@206,200 e605/5@206,200)",
+     "kind": "look",
+     "content": "19463827316e",
+     "seen": [
+      "entered",
+      "prflag +2:183",
+      "map 19 57 44",
+      "near e105/0@206,201 e121/0@206,200 e127/0@206,202 e106/3@206,200 e605/5@206,200",
+      "here 2 owned"
+     ],
+     "port": "legacy-20261213",
+     "tools": "79253bed8a06f646",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "native/unfired/m2:tile:217,42": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "73b14fbc10ad",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "near",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m2:tile:87,106": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "e3ee35495e4f",
+   "seen": [
+    "entered",
+    "prflag +2:183",
+    "near",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:38,49": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1576: the SNES gives content [167], the game nothing",
+   "kind": "unfired",
+   "content": "a4ef46d9b48e",
+   "seen": [
+    "own action started",
+    "script sc_e_0411",
+    "near e213/11@11,18 e219/11@11,18 hidden e111/5@11,17 e16/5@11,17",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:39,43": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1579: the SNES gives content [256], the game nothing",
+   "kind": "unfired",
+   "content": "0e6ae2dfacf1",
+   "seen": [
+    "own action started",
+    "script sc_e_0412",
+    "near e214/11@12,12 e220/11@12,12 hidden e112/5@12,11 e17/5@12,11",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:39,55": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1573: the SNES gives content [114], the game nothing",
+   "kind": "unfired",
+   "content": "7e76adbc940b",
+   "seen": [
+    "own action started",
+    "script sc_e_0410",
+    "near e212/11@12,24 e218/11@12,24 hidden e110/5@12,23 e15/5@12,23",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:43,40": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1582: the SNES gives content [69], the game nothing",
+   "kind": "unfired",
+   "content": "67290dc63c2e",
+   "seen": [
+    "own action started",
+    "script sc_e_0413",
+    "near e215/11@16,9 e221/11@16,9 hidden e113/5@16,8 e18/5@16,8",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:43,58": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1570: the SNES gives 1 spell(s), the game 0",
+   "kind": "unfired",
+   "content": "0e4612909fb5",
+   "seen": [
+    "own action started",
+    "script sc_e_0409",
+    "near e211/11@16,27 e217/11@16,27 hidden e109/5@16,26 e14/5@16,26",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:48,39": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1549: the SNES gives content [23], the game nothing",
+   "kind": "unfired",
+   "content": "5eb992b8e909",
+   "seen": [
+    "own action started",
+    "script sc_e_0402",
+    "near e204/11@21,8 e25/11@21,8 hidden e102/5@21,7 e7/5@21,7",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:48,50": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1505: flag(s) the port's triggers go by, changed on the SNES and not in the game: +097, +100, +101, +102, +10F",
+   "kind": "unfired",
+   "content": "7b61c03d7a6b",
+   "seen": [
+    "own action started",
+    "script sc_e_0152",
+    "near e901/5@21,16 hidden e902/5@21,16 hidden e903/11@21,16 hidden e905/6@21,16 hidden e906/6@21,16 hidden e2/0@21,16 e203/11@21,19 e222/11@21,18 hidden e22/5@21,18",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:48,59": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1567: the SNES gives content [22], the game nothing",
+   "kind": "unfired",
+   "content": "729616b90ff5",
+   "seen": [
+    "own action started",
+    "script sc_e_0408",
+    "near e210/11@21,28 e216/11@21,28 hidden e108/5@21,27 e13/5@21,27",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:53,40": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1552: the SNES gives content [224], the game nothing",
+   "kind": "unfired",
+   "content": "7c3459194a1d",
+   "seen": [
+    "own action started",
+    "script sc_e_0403",
+    "near e205/11@26,9 e26/11@26,9 hidden e103/5@26,8 e8/5@26,8",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:53,58": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1564: the SNES gives content [114], the game nothing",
+   "kind": "unfired",
+   "content": "36763e00f7ba",
+   "seen": [
+    "own action started",
+    "script sc_e_0407",
+    "near e209/11@26,27 e30/11@26,27 hidden e107/5@26,26 e12/5@26,26",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:57,43": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1555: the SNES gives 1 spell(s), the game 0",
+   "kind": "unfired",
+   "content": "5402edccfe4e",
+   "seen": [
+    "own action started",
+    "script sc_e_0404",
+    "near e206/11@30,12 e27/11@30,12 hidden e104/5@30,11 e9/5@30,11",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:57,55": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1561: the SNES gives content [224], the game nothing",
+   "kind": "unfired",
+   "content": "57e31b9ac054",
+   "seen": [
+    "own action started",
+    "script sc_e_0406",
+    "near e208/11@30,24 e29/11@30,24 hidden e106/5@30,23 e11/5@30,23",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m310:npc:58,49": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1558: the SNES gives content [75], the game nothing",
+   "kind": "unfired",
+   "content": "660cc4173aae",
+   "seen": [
+    "own action started",
+    "script sc_e_0405",
+    "near e207/11@31,18 e28/11@31,18 hidden e105/5@31,17 e10/5@31,17",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m326:npc:13,38": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "e03afd0d6e50",
+   "seen": [
+    "entered",
+    "map 215 15 11",
+    "near",
+    "here 326 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m32:tile:30,49": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e79/2@32,49)",
+   "kind": "look",
+   "content": "a653b25ab6f4",
+   "seen": [
+    "entered",
+    "prflag +4:133",
+    "map 30 32 50",
+    "near e79/2@32,49",
+    "here 32 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m330:tile:14,29": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e901/5@10,11 hidden e902/5@10,11 hidden e903/11@10,11 hidden e905/6@10,11 hidden e906/6@10,11 hidden e4/3@10,10 e6/0@10,11)",
+   "kind": "look",
+   "content": "2d69aa11cc4b",
+   "seen": [
+    "entered",
+    "map 353 10 11",
+    "near e901/5@10,11 hidden e902/5@10,11 hidden e903/11@10,11 hidden e905/6@10,11 hidden e906/6@10,11 hidden e4/3@10,10 e6/0@10,11",
+    "here 330 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m342:tile:16,11": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "e6d7d17bcae6",
+   "seen": [
+    "entered",
+    "map 358 16 36",
+    "near",
+    "here 342 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m343:tile:14,51": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) it leaves what the SNES event 1270 leaves (ends on PR map 599)",
+   "kind": "unfired",
+   "content": "f8a66a3d44d3",
+   "seen": [
+    "own action started",
+    "map 599 9 12",
+    "near e1/3@9,12 e4/0@9,12",
+    "here 343 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:npc:32,48": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 801: flag(s) the port's triggers go by, changed on the SNES and not in the game: +102",
+   "kind": "unfired",
+   "content": "7d50ad7c2a09",
+   "seen": [
+    "own action started",
+    "script sc_e_0252_1",
+    "near e16/1@7,8 e30/5@7,9",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:npc:32,52": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 807: flag(s) the port's triggers go by, changed on the SNES and not in the game: +105",
+   "kind": "unfired",
+   "content": "4d9a276fdd98",
+   "seen": [
+    "own action started",
+    "script sc_e_0252_4",
+    "near e19/1@7,12 e31/5@7,13",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:npc:34,50": {
+   "verdict": "harmless",
+   "why": "in the game (own action started) it leaves what the SNES event 799 leaves (nothing given)",
+   "kind": "unfired",
+   "content": "4bd18a8f429c",
+   "seen": [
+    "own action started",
+    "prflag +1:176",
+    "prflag +1:179",
+    "script sc_e_0252_3",
+    "near e901/5@10,10 hidden e902/5@10,10 hidden e903/11@10,10 hidden e905/6@10,10 hidden e906/6@10,10 hidden e18/1@9,10 e28/5@9,11",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:npc:36,48": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 803: flag(s) the port's triggers go by, changed on the SNES and not in the game: +103",
+   "kind": "unfired",
+   "content": "eb81251bc60c",
+   "seen": [
+    "own action started",
+    "script sc_e_0252_2",
+    "near e901/5@10,10 hidden e902/5@10,10 hidden e903/11@10,10 hidden e905/6@10,10 hidden e906/6@10,10 hidden e17/1@11,8 e29/5@11,9",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:npc:36,52": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 805: flag(s) the port's triggers go by, changed on the SNES and not in the game: +1B2",
+   "kind": "unfired",
+   "content": "b9b95c8fddb8",
+   "seen": [
+    "own action started",
+    "script sc_e_0252_5",
+    "near e20/1@11,12 e32/5@11,13",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:tile:24,28": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e5/3@10,22 e6/0@10,21)",
+   "kind": "look",
+   "content": "180eb02bb80f",
+   "seen": [
+    "entered",
+    "map 370 18 6",
+    "near e5/3@10,22 e6/0@10,21",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:tile:45,33": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 811: flag(s) the port's triggers go by, changed on the SNES and not in the game: +101, +102",
+   "kind": "unfired",
+   "content": "4495b6fbc58b",
+   "seen": [
+    "own action started",
+    "map 371 14 7",
+    "near",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m345:tile:49,33": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 812: flag(s) the port's triggers go by, changed on the SNES and not in the game: +101, +104",
+   "kind": "unfired",
+   "content": "aeb52c4929ff",
+   "seen": [
+    "own action started",
+    "map 371 16 7",
+    "near",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m359:npc:54,44": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e0/1@54,43 e0/7@54,44)",
+   "kind": "look",
+   "content": "30a3615fb50f",
+   "seen": [
+    "entered",
+    "map 383 47 48",
+    "near e0/1@54,43 e0/7@54,44",
+    "here 359 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m374:tile:14,25": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "c424a99f7dd1",
+   "seen": [
+    "entered",
+    "map 415 5 8",
+    "near",
+    "here 374 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m376:tile:37,30": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "fb2bfec3bb43",
+   "seen": [
+    "entered",
+    "map 411 13 24",
+    "near",
+    "here 376 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m386:tile:14,32": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "c126af70936b",
+   "seen": [
+    "entered",
+    "map 418 6 10",
+    "near",
+    "here 386 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m386:tile:21,24": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "3e6c9310c990",
+   "seen": [
+    "entered",
+    "near",
+    "here 386 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m386:tile:43,33": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "348b7201c8e0",
+   "seen": [
+    "entered",
+    "map 418 6 10",
+    "near",
+    "here 386 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24",
+   "others": [
+    {
+     "verdict": "confirmed",
+     "why": "in the game nothing answers on the cell (near)",
+     "kind": "look",
+     "content": "eb6b5adb5630",
+     "seen": [
+      "entered",
+      "map 418 6 10",
+      "near",
+      "here 386 owned"
+     ],
+     "port": "legacy-20261213",
+     "tools": "79253bed8a06f646",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "native/unfired/m386:tile:7,24": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "fa396e381d43",
+   "seen": [
+    "entered",
+    "near",
+    "here 386 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m387:tile:21,55": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "d4427d4ab0a6",
+   "seen": [
+    "entered",
+    "near",
+    "here 387 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m387:tile:21,57": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "d1e34389bbad",
+   "seen": [
+    "entered",
+    "near",
+    "here 387 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m387:tile:21,58": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "9497cd2f52a0",
+   "seen": [
+    "entered",
+    "map 428 22 33",
+    "near",
+    "here 387 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m392:npc:15,6": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 1401: the SNES fights 1 time(s), the game 0; the SNES gives 2 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: +083, +153, +1CD",
+   "kind": "unfired",
+   "content": "5ee20fe82939",
+   "seen": [
+    "absent",
+    "near",
+    "here 392 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m403:npc:45,34": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "f7b6140ce1c2",
+   "seen": [
+    "entered",
+    "map 460 7 13",
+    "near",
+    "here 403 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m413:npc:45,34": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "f2504d76850b",
+   "seen": [
+    "entered",
+    "map 458 12 12",
+    "near",
+    "here 413 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m421:npc:30,15": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "6569a3e9ae62",
+   "seen": [
+    "entered",
+    "map 472 7 4",
+    "near",
+    "here 421 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24",
+   "others": [
+    {
+     "verdict": "confirmed",
+     "why": "in the game nothing answers on the cell (near)",
+     "kind": "look",
+     "content": "0214b6291d5b",
+     "seen": [
+      "entered",
+      "map 472 7 4",
+      "near",
+      "here 421 owned"
+     ],
+     "port": "legacy-20261213",
+     "tools": "79253bed8a06f646",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "native/unfired/m421:tile:30,22": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "e18da893f070",
+   "seen": [
+    "entered",
+    "map 472 7 4",
+    "near",
+    "here 421 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m427:npc:15,24": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1625: flag(s) the port's triggers go by, changed on the SNES and not in the game: +154",
+   "kind": "unfired",
+   "content": "5a25f01f71af",
+   "seen": [
+    "own action started",
+    "prflag +1:150",
+    "prflag +2:9",
+    "item 55 1",
+    "script sc_e_0150",
+    "near e4/5@12,33 hidden",
+    "here 427 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m427:tile:15,12": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "95cc6502991c",
+   "seen": [
+    "entered",
+    "map 484 12 5",
+    "near",
+    "here 427 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m433:tile:8,5": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e16/3@7,3 e17/0@7,4 e18/1@7,5)",
+   "kind": "look",
+   "content": "db309e87f758",
+   "seen": [
+    "entered",
+    "prflag +4:153",
+    "map 234 7 11",
+    "near e16/3@7,3 e17/0@7,4 e18/1@7,5",
+    "here 433 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m434:tile:15,22": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 39: the SNES stays on map 434, the game ends on PR map 19; flag(s) the port's triggers go by, changed on the SNES and not in the game: +05A",
+   "kind": "unfired",
+   "content": "6b2ae6627c54",
+   "seen": [
+    "own action started",
+    "prflag +2:183",
+    "map 19 186 89",
+    "near",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24",
+   "others": [
+    {
+     "verdict": "confirmed",
+     "why": "in the game (own action started) against SNES event 39: the SNES stays on map 434, the game ends on PR map 19; flag(s) the port's triggers go by, changed on the SNES and not in the game: +05A",
+     "kind": "unfired",
+     "content": "3357377b73ac",
+     "seen": [
+      "own action started",
+      "prflag +2:183",
+      "map 19 186 89",
+      "near",
+      "here 2 owned"
+     ],
+     "port": "legacy-20261213",
+     "tools": "79253bed8a06f646",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "native/unfired/m43:tile:47,10": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1189: flag(s) the port's triggers go by, changed on the SNES and not in the game: +1FC",
+   "kind": "unfired",
+   "content": "46beb9bcd441",
+   "seen": [
+    "own action started",
+    "map 1 211 46",
+    "near",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m463:tile:8,61": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "0dff338162d3",
+   "seen": [
+    "entered",
+    "map 524 9 12",
+    "near",
+    "here 463 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m493:npc:57,34": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1677: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [197], the game [27]; the SNES gives 2 ability(s), the game 1; flag(s) the port's triggers go by, changed on the SNES and not in the game: +171, +174",
+   "kind": "unfired",
+   "content": "a3c66fe3cf6a",
+   "seen": [
+    "own action started",
+    "held battle",
+    "stuck , no core runs",
+    "prflag +1:156",
+    "prflag +1:206",
+    "item 27 1",
+    "ability +893",
+    "battle",
+    "script sc_e_0343_1",
+    "script sc_e_0156",
+    "script sc_b_none",
+    "script sc_e_0156_1",
+    "near e901/5@5,7 hidden e902/5@5,7 hidden e903/11@5,7 hidden e905/6@5,7 hidden e906/6@5,7 hidden e27/5@6,6 hidden e28/5@6,6 e30/6@6,6 hidden",
+    "here 493 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m49:tile:13,45": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e901/5@7,10 hidden e902/5@7,10 hidden e903/11@7,10 hidden e905/6@7,10 hidden e906/6@7,10 hidden)",
+   "kind": "look",
+   "content": "0ed8a8b8f41e",
+   "seen": [
+    "entered",
+    "map 220 5 4",
+    "near e901/5@7,10 hidden e902/5@7,10 hidden e903/11@7,10 hidden e905/6@7,10 hidden e906/6@7,10 hidden",
+    "here 49 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m500:tile:41,38": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1674: flag(s) the port's triggers go by, changed on the SNES and not in the game: +103",
+   "kind": "unfired",
+   "content": "e7970b039264",
+   "seen": [
+    "own action started",
+    "map 556 5 8",
+    "near",
+    "here 498 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m500:tile:50,39": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "b3d1e985bec6",
+   "seen": [
+    "entered",
+    "map 554 12 18",
+    "near",
+    "here 500 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m500:tile:59,38": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 1674: flag(s) the port's triggers go by, changed on the SNES and not in the game: +103",
+   "kind": "unfired",
+   "content": "115b000be9dc",
+   "seen": [
+    "own action started",
+    "map 557 8 8",
+    "near",
+    "here 498 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m508:npc:39,42": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 568: tile (39,42) object 0 entity 5 -> SNES map 508 event 10027B) against SNES event 1700: the SNES fights 1 time(s), the game 0; the SNES gives 1 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: +178",
+   "kind": "unfired",
+   "content": "cfebef6a22ce",
+   "seen": [
+    "routed map 568: tile (39,42) object 0 entity 5 -> SNES map 508 event 10027B",
+    "near e5/10@7,14",
+    "here 508 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m508:npc:45,34": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "43cea1490707",
+   "seen": [
+    "entered",
+    "map 566 28 3",
+    "near",
+    "here 508 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m50:tile:50,16": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near)",
+   "kind": "look",
+   "content": "3b8ec9b9c701",
+   "seen": [
+    "entered",
+    "map 199 6 12",
+    "near",
+    "here 50 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m51:npc:38,21": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 644: the SNES gives content nothing, the game [13]; the SNES gives 1 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: +085",
+   "kind": "unfired",
+   "content": "4a7b835a6822",
+   "seen": [
+    "own action started",
+    "prflag +2:186",
+    "item 13 1",
+    "script sc_e_0362_1",
+    "near e151/5@38,20 hidden e152/5@38,20",
+    "here 51 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m73:tile:33,56": {
+   "verdict": "confirmed",
+   "why": "in the game nothing answers on the cell (near e3/3@12,15 e7/0@12,14)",
+   "kind": "look",
+   "content": "9522bee587d0",
+   "seen": [
+    "entered",
+    "map 72 12 14",
+    "near e3/3@12,15 e7/0@12,14",
+    "here 73 owned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m73:tile:33,57": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 687: the SNES ends on map 72, the game on PR map 70 (Map_20050: SNES map(s) [465]); flag(s) the port's triggers go by, changed on the SNES and not in the game: +100",
+   "kind": "unfired",
+   "content": "86e2ddc3432d",
+   "seen": [
+    "own action started",
+    "prflag +4:137",
+    "map 70 32 25",
+    "near",
+    "here 465 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m96:npc:37,10": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 94: the SNES gives content [14, 170], the game [129, 170]; flag(s) the port's triggers go by, changed on the SNES and not in the game: -05E",
+   "kind": "unfired",
+   "content": "339a667350cf",
+   "seen": [
+    "own action started",
+    "prflag +2:10",
+    "item 129 1",
+    "item 170 1",
+    "battle",
+    "script sc_e_0183",
+    "script sc_b_none",
+    "script sc_e_0183_1",
+    "near e901/5@14,13 hidden e902/5@14,13 hidden e903/11@14,13 hidden e905/6@14,13 hidden e906/6@14,13 hidden e4/10@14,12 hidden",
+    "here 96 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "native/unfired/m97:tile:45,51": {
+   "verdict": "confirmed",
+   "why": "in the game (own action started) against SNES event 696: flag(s) the port's triggers go by, changed on the SNES and not in the game: +100",
+   "kind": "unfired",
+   "content": "09c07c1d5d06",
+   "seen": [
+    "own action started",
+    "prflag +4:135",
+    "map 54 28 33",
+    "near",
+    "here 89 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "063853e514fc032d",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1056": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 118: npc (43,27) object 0 entity 23 -> SNES map 170 event 2001D9) it leaves what the SNES event 1056 leaves (nothing given)",
+   "kind": "routed",
+   "content": "c4813fa593b4",
+   "seen": [
+    "routed map 118: npc (43,27) object 0 entity 23 -> SNES map 170 event 2001D9",
+    "bit +10E",
+    "script snes_event_vm_5",
+    "here 170 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1090": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 384: tile (17,22) object 0 entity 8 -> SNES map 360 event 1000D1) against SNES event 1090: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [27], the game [27, 176, 177, 213]; the SNES gives 2 ability(s), the game 1",
+   "kind": "routed",
+   "content": "d4afab4408da",
+   "seen": [
+    "routed map 384: tile (17,22) object 0 entity 8 -> SNES map 360 event 1000D1",
+    "held battle",
+    "bit +75",
+    "bit +C6",
+    "bit +145",
+    "item 27 1",
+    "item 59 2",
+    "item 176 1",
+    "item 177 1",
+    "item 213 1",
+    "spell +676",
+    "ability +410",
+    "ability +892",
+    "map 12 46 135"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1111": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 271: tile (11,24) object 0 entity 1 -> SNES map 162 event 1001A8) against SNES event 1111: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 1",
+   "kind": "routed",
+   "content": "a7b967c5e36e",
+   "seen": [
+    "routed map 271: tile (11,24) object 0 entity 1 -> SNES map 162 event 1001A8",
+    "held battle",
+    "bit +2F",
+    "bit +71",
+    "bit +1CF",
+    "bit -380",
+    "bit +381",
+    "item 50 1",
+    "ability +893",
+    "battle",
+    "script snes_event_vm_10",
+    "script sc_b_none",
+    "script snes_event_vm_11",
+    "here 162 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1121": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 279: npc (58,12) object 0 entity 4 -> SNES map 167 event 200197) against SNES event 1121: the SNES gives 1 ability(s), the game 0",
+   "kind": "routed",
+   "content": "b7e0cb130b5d",
+   "seen": [
+    "routed map 279: npc (58,12) object 0 entity 4 -> SNES map 167 event 200197",
+    "bit +1C2",
+    "bit +1FA",
+    "bit -397",
+    "bit +4D8",
+    "item 47 1",
+    "battle",
+    "script sc_b_none",
+    "script snes_event_vm_19",
+    "here 167 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:119": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 119: the SNES fights 1 time(s), the game 0; the SNES gives content [7], the game nothing; the SNES gives 1 spell(s), the game 0; the SNES gives 1 ability(s), the game 0; the SNES ends on map 43, the game stays in its room; flag(s) the port's triggers go by, changed on the SNES and not in the game: +122",
+   "kind": "routed",
+   "content": "039b9c742aba",
+   "seen": [
+    "absent",
+    "here 40 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1196": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 1196: the SNES fights 1 time(s), the game 0; the SNES gives content [20, 221], the game nothing; the SNES gives 1 ability(s), the game 0; the SNES ends on map 125, the game stays in its room; flag(s) the port's triggers go by, changed on the SNES and not in the game: +050, +1B6",
+   "kind": "routed",
+   "content": "c0aabce308c8",
+   "seen": [
+    "absent",
+    "here 127 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1201": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 1201: the SNES fights 1 time(s), the game 0; the SNES gives 2 ability(s), the game 0; the SNES ends on map 128, the game stays in its room; flag(s) the port's triggers go by, changed on the SNES and not in the game: +054, +1B3",
+   "kind": "routed",
+   "content": "2358193c7359",
+   "seen": [
+    "absent",
+    "here 130 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1273": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 233: tile (15,13) object 0 entity 1 -> SNES map 62 event 100043) against SNES event 1273: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "2ef1dfcf9d6c",
+   "seen": [
+    "routed map 233: tile (15,13) object 0 entity 1 -> SNES map 62 event 100043",
+    "held battle",
+    "bit +D4",
+    "item 12 1",
+    "item 225 1",
+    "battle",
+    "script snes_event_vm_12",
+    "script sc_b_none",
+    "script snes_event_vm_13",
+    "here 62 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1303": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 401: npc (14,32) object 0 entity 60 -> SNES map 255 event 200187) against SNES event 1303: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0",
+   "kind": "routed",
+   "content": "949e3fd10975",
+   "seen": [
+    "routed map 401: npc (14,32) object 0 entity 60 -> SNES map 255 event 200187",
+    "held battle",
+    "bit -387",
+    "item 24 1",
+    "item 187 1",
+    "job +6",
+    "battle",
+    "script sc_b_none",
+    "script snes_event_vm_21",
+    "here 255 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1310": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 406: tile (52,12) object 0 entity 1 -> SNES map 258 event 1001E3) it leaves what the SNES event 1310 leaves (1 fight(s); ends on PR map 12)",
+   "kind": "routed",
+   "content": "55b44bfdf0e0",
+   "seen": [
+    "routed map 406: tile (52,12) object 0 entity 1 -> SNES map 258 event 1001E3",
+    "bit +52",
+    "bit +19B",
+    "bit -230",
+    "bit -244",
+    "bit -245",
+    "bit -246",
+    "bit -247",
+    "bit -248",
+    "bit -249",
+    "bit +251",
+    "bit +252",
+    "bit +253",
+    "bit +254"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:136": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 286: tile (53,13) object 0 entity 65 -> SNES map 199 event 100046) against SNES event 136: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0",
+   "kind": "routed",
+   "content": "5721ce9872e7",
+   "seen": [
+    "routed map 286: tile (53,13) object 0 entity 65 -> SNES map 199 event 100046",
+    "held battle",
+    "bit +3C",
+    "bit +3E",
+    "bit +2CB",
+    "bit +2CC",
+    "spell +649",
+    "ability +383",
+    "battle",
+    "script snes_event_vm_4",
+    "script sc_b_none",
+    "script snes_event_vm_5",
+    "here 199 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1366": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6) against SNES event 1366: the SNES gives content nothing, the game [176, 177]",
+   "kind": "routed",
+   "content": "bb53af0a6ccc",
+   "seen": [
+    "routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6",
+    "bit +159",
+    "prflag +4:218",
+    "item 59 2",
+    "item 60 -1",
+    "item 61 -1",
+    "item 77 -1",
+    "item 176 1",
+    "item 177 1",
+    "item 178 -1",
+    "item 213 -1",
+    "party -1",
+    "party -2",
+    "party -3"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1367": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: tile (49,4) object 0 entity 11 -> SNES map 393 event 1001F7) it leaves what the SNES event 1367 leaves (ends on PR map 444)",
+   "kind": "routed",
+   "content": "a0251fa5088d",
+   "seen": [
+    "routed map 443: tile (49,4) object 0 entity 11 -> SNES map 393 event 1001F7",
+    "bit +15D",
+    "prflag +4:218",
+    "map 444 19 46",
+    "script snes_event_vm_46",
+    "here 394 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1386": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 444: tile (15,9) object 0 entity 1 -> SNES map 400 event 1001FA) it leaves what the SNES event 1386 leaves (ends on PR map 453)",
+   "kind": "routed",
+   "content": "cf1adabfe038",
+   "seen": [
+    "routed map 444: tile (15,9) object 0 entity 1 -> SNES map 400 event 1001FA",
+    "bit +16F",
+    "prflag +4:219",
+    "map 453 27 46",
+    "script snes_event_vm_47",
+    "script snes_event_vm_48",
+    "here 404 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1387": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0",
+   "kind": "routed",
+   "content": "86397a3ecf3f",
+   "seen": [
+    "routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D",
+    "held battle",
+    "bit +1B7",
+    "bit -29D",
+    "bit +2A0",
+    "item 24 1",
+    "item 1694 1",
+    "spell +673",
+    "ability +407",
+    "map 452 10 15",
+    "battle",
+    "script snes_event_vm_25",
+    "script sc_b_none",
+    "script snes_event_vm_26"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1388": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 452: tile (45,34) object 0 entity 1 -> SNES map 403 event 1001F8) against SNES event 1388: the SNES fights 1 time(s), the game 0; the SNES gives 1 spell(s), the game 0; the SNES gives 2 ability(s), the game 0; the SNES ends on map 2, the game stays in its room; flag(s) the port's triggers go by, changed on the SNES and not in the game: +1B1, +1F2",
+   "kind": "routed",
+   "content": "76efb10c4b74",
+   "seen": [
+    "routed map 452: tile (45,34) object 0 entity 1 -> SNES map 403 event 1001F8",
+    "here 403 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1401": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 1401: the SNES fights 1 time(s), the game 0; the SNES gives 2 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: +083, +153, +1CD",
+   "kind": "routed",
+   "content": "f8d3afef0092",
+   "seen": [
+    "absent",
+    "here 392 owned"
+   ],
+   "port": "web-12345",
+   "tools": "7ec4ca7c6673bab4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1456": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 410: tile (25,47) object 0 entity 28 -> SNES map 378 event 100177) against SNES event 1456: the SNES gives content nothing, the game [27]; the SNES gives 2 ability(s), the game 1",
+   "kind": "routed",
+   "content": "3db1dd36a34f",
+   "seen": [
+    "routed map 410: tile (25,47) object 0 entity 28 -> SNES map 378 event 100177",
+    "bit +82",
+    "bit +100",
+    "bit -22C",
+    "item 27 1",
+    "ability +339",
+    "battle",
+    "script snes_event_vm_27",
+    "script sc_b_none",
+    "script snes_event_vm_28",
+    "here 378 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (12,27) object 0 entity 67 -> SNES map 386 event 100201) it leaves what the SNES event 1465 leaves (ends on PR map 418)",
+   "kind": "routed",
+   "content": "2d3fc993c5c7",
+   "seen": [
+    "routed map 424: tile (12,27) object 0 entity 67 -> SNES map 386 event 100201",
+    "map 418 6 10",
+    "script snes_event_vm_2",
+    "script snes_event_vm_3",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1474": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 462: tile (19,46) object 0 entity 7 -> SNES map 414 event 1002C3) against SNES event 1474: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "a00c99055d17",
+   "seen": [
+    "routed map 462: tile (19,46) object 0 entity 7 -> SNES map 414 event 1002C3",
+    "held battle",
+    "bit +A1",
+    "bit -221",
+    "battle",
+    "script snes_event_vm_29",
+    "script sc_b_none",
+    "script snes_event_vm_30",
+    "here 414 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1490": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 426: placed on (43,33) -> SNES map 386 event 10007F) against SNES event 1490: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 spell(s), the game 2; the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "010fee5ff538",
+   "seen": [
+    "placed the walk stopped at 11,14",
+    "routed map 426: placed on (43,33) -> SNES map 386 event 10007F",
+    "held battle",
+    "bit +78",
+    "bit -208",
+    "prflag +4:200",
+    "item 119 1",
+    "spell +372",
+    "spell +407",
+    "ability +106",
+    "ability +141",
+    "map 410 18 21",
+    "battle",
+    "script snes_event_vm_31"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1549": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 346: npc (48,39) object 0 entity 7 -> SNES map 310 event 200124) against SNES event 1549: stuck the VM's event, running at 00CB11: 175 instructions, 3 PR scripts, a PR script plays 15842 frames, waits: core 0 main at 21: ExecPuppet [0,0,0,0] | core 0 puppet at 24: Move [2,1,-1,0]; the SNES gives content [23], the game nothing",
+   "kind": "routed",
+   "content": "524fa511f206",
+   "seen": [
+    "routed map 346: npc (48,39) object 0 entity 7 -> SNES map 310 event 200124",
+    "stuck the VM's event, running at 00CB11: 175 instructions, 3 PR scripts, a PR script plays 15842 frames, waits: core 0 main at 21: ExecPuppet [0,0,0,0] | core 0 puppet at 24: Move [2,1,-1,0]",
+    "bit -100",
+    "bit -324",
+    "script snes_event_vm_2",
+    "script snes_event_vm_3",
+    "script sc_e_0402",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1570": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 346: npc (43,58) object 0 entity 14 -> SNES map 310 event 20012B) against SNES event 1570: the SNES gives 0 ability(s), the game 1",
+   "kind": "routed",
+   "content": "3988bdc7111b",
+   "seen": [
+    "routed map 346: npc (43,58) object 0 entity 14 -> SNES map 310 event 20012B",
+    "bit -100",
+    "bit -32B",
+    "spell +652",
+    "ability +386",
+    "script snes_event_vm_4",
+    "script snes_event_vm_5",
+    "script sc_e_0409",
+    "here 310 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1625": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 484: npc (15,24) object 0 entity 4 -> SNES map 427 event 20027F) it leaves what the SNES event 1625 leaves (nothing given)",
+   "kind": "routed",
+   "content": "20bccf3eda77",
+   "seen": [
+    "routed map 484: npc (15,24) object 0 entity 4 -> SNES map 427 event 20027F",
+    "bit +154",
+    "bit -47F",
+    "script snes_event_vm_5",
+    "here 427 owned"
+   ],
+   "port": "web-12345",
+   "tools": "7ec4ca7c6673bab4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1626": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 484: placed on (15,12) -> SNES map 427 event 100250) it leaves what the SNES event 1626 leaves (items 28x+1, 199x+1, 1696x+1; 1 fight(s))",
+   "kind": "routed",
+   "content": "64f30f39224c",
+   "seen": [
+    "placed the walk stopped at 12,21",
+    "routed map 484: placed on (15,12) -> SNES map 427 event 100250",
+    "bit +92",
+    "bit +128",
+    "bit +129",
+    "bit +1B5",
+    "bit -390",
+    "bit -391",
+    "bit -392",
+    "bit -393",
+    "bit -394",
+    "bit -395",
+    "bit -396",
+    "item 28 1"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:166": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 173: npc (8,6) object 0 entity 5 -> SNES map 280 event 20002F) it leaves what the SNES event 166 leaves (nothing given)",
+   "kind": "routed",
+   "content": "9166376a40ef",
+   "seen": [
+    "routed map 173: npc (8,6) object 0 entity 5 -> SNES map 280 event 20002F",
+    "bit +100",
+    "script snes_event_vm_12",
+    "script snes_event_vm_13",
+    "here 280 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1677": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 551: npc (57,34) object 0 entity 27 -> SNES map 493 event 200385) against SNES event 1677: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [197], the game nothing; the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "fa60853e6d9c",
+   "seen": [
+    "routed map 551: npc (57,34) object 0 entity 27 -> SNES map 493 event 200385",
+    "held battle",
+    "bit +171",
+    "bit +174",
+    "battle",
+    "script snes_event_vm_8",
+    "script sc_b_none",
+    "script snes_event_vm_9",
+    "here 493 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1680": {
+   "verdict": "confirmed",
+   "why": "in the game (hidden, routed map 563: tile (46,13) object 0 entity 13 -> SNES map 502 event 10026B) against SNES event 1680: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content nothing, the game [85]",
+   "kind": "routed",
+   "content": "9c3989378f3d",
+   "seen": [
+    "hidden",
+    "routed map 563: tile (46,13) object 0 entity 13 -> SNES map 502 event 10026B",
+    "held battle",
+    "bit +175",
+    "bit -590",
+    "item 85 1",
+    "battle",
+    "script snes_event_vm_10",
+    "script sc_b_0124",
+    "here 502 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1683": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 427: tile (21,58) object 0 entity 1 -> SNES map 387 event 1002C2) against SNES event 1683: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives content [15], the game [15, 19]; the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "5230885ff75f",
+   "seen": [
+    "routed map 427: tile (21,58) object 0 entity 1 -> SNES map 387 event 1002C2",
+    "held battle",
+    "bit +166",
+    "bit -47E",
+    "item 15 1",
+    "item 19 1",
+    "battle",
+    "script snes_event_vm_6",
+    "script sc_b_0074",
+    "here 387 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1684": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 476: tile (21,39) object 0 entity 1 -> SNES map 422 event 1002C4) against SNES event 1684: held battle (ended by force, not won: what the event gives after the fight wasn't seen)",
+   "kind": "routed",
+   "content": "0f3f2e88292d",
+   "seen": [
+    "routed map 476: tile (21,39) object 0 entity 1 -> SNES map 422 event 1002C4",
+    "held battle",
+    "bit +176",
+    "bit -591",
+    "item 18 1",
+    "ability +893",
+    "battle",
+    "script snes_event_vm_11",
+    "script sc_b_none",
+    "here 422 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1700": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 568: npc (39,42) object 0 entity 5 -> SNES map 508 event 200394) against SNES event 1700: held battle (ended by force, not won: what the event gives after the fight wasn't seen)",
+   "kind": "routed",
+   "content": "cb447cab78fe",
+   "seen": [
+    "routed map 568: npc (39,42) object 0 entity 5 -> SNES map 508 event 200394",
+    "held battle",
+    "bit +178",
+    "bit +4DB",
+    "bit -594",
+    "ability +892",
+    "battle",
+    "script snes_event_vm_7",
+    "script sc_e_0352",
+    "script sc_b_none",
+    "script snes_event_vm_8",
+    "here 508 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1716": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 474: npc (30,15) object 0 entity 1 -> SNES map 421 event 200020) against SNES event 1716: the SNES gives 3 ability(s), the game 0",
+   "kind": "routed",
+   "content": "532db9fcd0b6",
+   "seen": [
+    "routed map 474: npc (30,15) object 0 entity 1 -> SNES map 421 event 200020",
+    "bit +E",
+    "bit -220",
+    "bit -45C",
+    "item 2 1",
+    "battle",
+    "script snes_event_vm_13",
+    "script sc_b_none",
+    "script snes_event_vm_14",
+    "here 421 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:1870": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 545: npc (37,17) object 0 entity 48 -> SNES map 491 event 20006D) against SNES event 1870: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 3 ability(s), the game 1",
+   "kind": "routed",
+   "content": "6bb37f700354",
+   "seen": [
+    "routed map 545: npc (37,17) object 0 entity 48 -> SNES map 491 event 20006D",
+    "held battle",
+    "bit -26D",
+    "item 37 1",
+    "gil 50000",
+    "ability +339",
+    "battle",
+    "script snes_event_vm_15",
+    "script sc_b_none",
+    "script snes_event_vm_16",
+    "here 491 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d7affd5f9a414662",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:241": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 167: placed on (20,36) -> SNES map 265 event 100085) against SNES event 241: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: -100",
+   "kind": "routed",
+   "content": "7f31123fafad",
+   "seen": [
+    "placed the walk stopped at 20,37",
+    "routed map 167: placed on (20,36) -> SNES map 265 event 100085",
+    "held battle",
+    "bit +61",
+    "bit +1BA",
+    "item 4 1",
+    "item 1704 1",
+    "battle",
+    "script snes_event_vm_11",
+    "script snes_event_vm_12",
+    "script sc_b_none",
+    "script snes_event_vm_13",
+    "here 265 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:247": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 337: placed on (19,21) -> SNES map 294 event 100105) against SNES event 247: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 3 ability(s), the game 0",
+   "kind": "routed",
+   "content": "1ee80a9c84d5",
+   "seen": [
+    "placed the walk stopped at 19,22",
+    "routed map 337: placed on (19,21) -> SNES map 294 event 100105",
+    "held battle",
+    "bit +66",
+    "bit -4D3",
+    "battle",
+    "script snes_event_vm_14",
+    "script sc_b_none",
+    "script snes_event_vm_15",
+    "here 294 owned"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:264": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 364: placed on (16,11) -> SNES map 342 event 100168) against SNES event 264: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "73b3e618fd09",
+   "seen": [
+    "placed the walk stopped at 16,12",
+    "routed map 364: placed on (16,11) -> SNES map 342 event 100168",
+    "held battle",
+    "bit +77",
+    "bit +20E",
+    "bit +4DC",
+    "bit +4DD",
+    "bit -4E3",
+    "bit -4E4",
+    "bit -4E5",
+    "item 22 1",
+    "spell +408",
+    "ability +142",
+    "map 18 169 165"
+   ],
+   "port": "web-12345",
+   "tools": "dff963ad15777d58",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:42": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 42: the SNES fights 1 time(s), the game 0",
+   "kind": "routed",
+   "content": "8ac2af7783b1",
+   "seen": [
+    "absent",
+    "here 122 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:421": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 325: tile (6,10) object 0 entity 18 -> SNES map 259 event 1001AF) it leaves what the SNES event 421 leaves (nothing given)",
+   "kind": "routed",
+   "content": "63b4a26b3557",
+   "seen": [
+    "routed map 325: tile (6,10) object 0 entity 18 -> SNES map 259 event 1001AF",
+    "script snes_event_vm_39",
+    "here 259 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:422": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 325: tile (29,16) object 0 entity 38 -> SNES map 259 event 1001B0) it leaves what the SNES event 422 leaves (nothing given)",
+   "kind": "routed",
+   "content": "e8892b484c7f",
+   "seen": [
+    "routed map 325: tile (29,16) object 0 entity 38 -> SNES map 259 event 1001B0",
+    "script snes_event_vm_40",
+    "here 259 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:423": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 325: tile (48,17) object 0 entity 39 -> SNES map 259 event 1001B1) it leaves what the SNES event 423 leaves (nothing given)",
+   "kind": "routed",
+   "content": "c11cd56153b5",
+   "seen": [
+    "routed map 325: tile (48,17) object 0 entity 39 -> SNES map 259 event 1001B1",
+    "script snes_event_vm_41",
+    "here 259 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:424": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 325: tile (55,22) object 0 entity 40 -> SNES map 259 event 1001B2) it leaves what the SNES event 424 leaves (nothing given)",
+   "kind": "routed",
+   "content": "301bbf9fb5d6",
+   "seen": [
+    "routed map 325: tile (55,22) object 0 entity 40 -> SNES map 259 event 1001B2",
+    "script snes_event_vm_42",
+    "here 259 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:425": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 325: tile (6,38) object 0 entity 41 -> SNES map 259 event 1001B6) it leaves what the SNES event 425 leaves (nothing given)",
+   "kind": "routed",
+   "content": "3071f2f66667",
+   "seen": [
+    "routed map 325: tile (6,38) object 0 entity 41 -> SNES map 259 event 1001B6",
+    "script snes_event_vm_43",
+    "here 259 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:494": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 243: npc (4,3) object 0 entity 9005 -> SNES map 115 event 2000E1) it leaves what the SNES event 494 leaves (nothing given)",
+   "kind": "routed",
+   "content": "27f4cc5472ac",
+   "seen": [
+    "routed map 243: npc (4,3) object 0 entity 9005 -> SNES map 115 event 2000E1",
+    "script snes_event_vm_51",
+    "here 115 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:55": {
+   "verdict": "harmless",
+   "why": "in the game (absent) it leaves what the SNES event 55 leaves (nothing given)",
+   "kind": "routed",
+   "content": "8de5e1715cc8",
+   "seen": [
+    "absent",
+    "here 22 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:631": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 155: tile (34,8) object 0 entity 1 -> SNES map 301 event 10001C) it leaves what the SNES event 631 leaves (items 130x+1)",
+   "kind": "routed",
+   "content": "66b7c3056f44",
+   "seen": [
+    "routed map 155: tile (34,8) object 0 entity 1 -> SNES map 301 event 10001C",
+    "bit +E6",
+    "bit -214",
+    "item 130 1",
+    "script snes_event_vm_4",
+    "here 301 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6793cb7f036f0c6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:66": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 205: tile (50,16) object 0 entity 17 -> SNES map 29 event 1000BC) against SNES event 66: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 1",
+   "kind": "routed",
+   "content": "8924c5edfbf9",
+   "seen": [
+    "routed map 205: tile (50,16) object 0 entity 17 -> SNES map 29 event 1000BC",
+    "held battle",
+    "bit +120",
+    "bit +145",
+    "bit +1BF",
+    "bit -24A",
+    "item 39 1",
+    "item 257 1",
+    "ability +892",
+    "battle",
+    "script snes_event_vm_2",
+    "script sc_b_none",
+    "script snes_event_vm_3",
+    "here 29 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:735": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 735: the SNES fights 1 time(s), the game 0; the SNES gives content [3], the game nothing; the SNES gives 1 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: +03B, +0AA",
+   "kind": "routed",
+   "content": "96ffa6df4ad9",
+   "seen": [
+    "absent",
+    "here 326 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:805": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 371: npc (36,52) object 0 entity 32 -> SNES map 345 event 20030E) against SNES event 805: the SNES gives content nothing, the game [1697]",
+   "kind": "routed",
+   "content": "d0eb5211df6e",
+   "seen": [
+    "routed map 371: npc (36,52) object 0 entity 32 -> SNES map 345 event 20030E",
+    "bit +1B2",
+    "item 1697 1",
+    "script snes_event_vm_9",
+    "script sc_e_0252_5",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:86": {
+   "verdict": "confirmed",
+   "why": "in the game (hidden, routed map 211: tile (47,25) object 0 entity 89 -> SNES map 43 event 100148) against SNES event 86: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "0a8ffc12fec3",
+   "seen": [
+    "hidden",
+    "routed map 211: tile (47,25) object 0 entity 89 -> SNES map 43 event 100148",
+    "held battle",
+    "bit +21",
+    "item 4 1",
+    "battle",
+    "script snes_event_vm_4",
+    "script sc_b_none",
+    "script snes_event_vm_5",
+    "here 43 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:860": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 599: npc (13,16) object 0 entity 9 -> SNES map 343 event 2000DB) it leaves what the SNES event 860 leaves (nothing given)",
+   "kind": "routed",
+   "content": "e783e7c7d9d1",
+   "seen": [
+    "routed map 599: npc (13,16) object 0 entity 9 -> SNES map 343 event 2000DB",
+    "bit -2DB",
+    "script snes_event_vm_10",
+    "script snes_event_vm_11",
+    "here 343 owned"
+   ],
+   "port": "web-12345",
+   "tools": "d62d885d0d240f4e",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:90": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 232: tile (31,12) object 0 entity 1 -> SNES map 61 event 100042) against SNES event 90: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 spell(s), the game 2; the SNES gives 2 ability(s), the game 0",
+   "kind": "routed",
+   "content": "55eee615f577",
+   "seen": [
+    "routed map 232: tile (31,12) object 0 entity 1 -> SNES map 61 event 100042",
+    "held battle",
+    "bit +23",
+    "bit -298",
+    "item 234 1",
+    "spell +364",
+    "spell +400",
+    "ability +98",
+    "ability +134",
+    "battle",
+    "script snes_event_vm_6",
+    "script sc_b_none",
+    "script snes_event_vm_7",
+    "here 61 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:94": {
+   "verdict": "confirmed",
+   "why": "in the game (routed map 69: npc (37,10) object 1 entity 4 -> SNES map 96 event 2000D5) against SNES event 94: held battle (ended by force, not won: what the event gives after the fight wasn't seen)",
+   "kind": "routed",
+   "content": "0fba7ff51ae5",
+   "seen": [
+    "routed map 69: npc (37,10) object 1 entity 4 -> SNES map 96 event 2000D5",
+    "held battle",
+    "bit +25",
+    "bit -5E",
+    "bit +1B0",
+    "bit -2D5",
+    "item 14 1",
+    "item 170 1",
+    "item 1714 1",
+    "battle",
+    "script sc_b_none",
+    "script snes_event_vm_9",
+    "here 96 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/event:96": {
+   "verdict": "confirmed",
+   "why": "in the game (absent) against SNES event 96: the SNES fights 1 time(s), the game 0; the SNES gives content [147, 166], the game nothing; the SNES gives 1 ability(s), the game 0; flag(s) the port's triggers go by, changed on the SNES and not in the game: +027",
+   "kind": "routed",
+   "content": "c5bcaee6858d",
+   "seen": [
+    "absent",
+    "here 115 owned"
+   ],
+   "port": "web-12345",
+   "tools": "b415e5c9ab23a936",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:434:15,19:1628": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 495: tile (15,19) object 0 entity 6 -> SNES map 434 event 1001EA) it leaves what the SNES event 1628 leaves (nothing given)",
+   "kind": "routed",
+   "content": "b171c2229848",
+   "seen": [
+    "routed map 495: tile (15,19) object 0 entity 6 -> SNES map 434 event 1001EA",
+    "bit +101",
+    "script snes_event_vm_53",
+    "script sc_e_0334",
+    "here 434 owned"
+   ],
+   "port": "web-12345",
+   "tools": "88d44f80c50eaec5",
+   "date": "2026-12-24"
+  }
+ }
+}

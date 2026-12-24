@@ -9,7 +9,8 @@ port of several seeds), less:
   - vanilla's text (RPGe's English isn't shipped, docs/ff5-career-day-scope.md "Text"): every vanilla string is
     zeroed, and the base's strings equal to it too, so both read as empty and the port sees them unchanged; a digest
     of each vanilla string (as the port compares it: shown) tells a seed's string that reads as vanilla's, which is
-    zeroed too at seed time (snes_basedata.zero_shared / rezero). Only the lines Career Day wrote are carried.
+    zeroed too at seed time (snes_basedata.zero_shared / rezero). A line that is RPGe's with a name changed counts as
+    equal (not_ours). Only the lines Career Day wrote are carried.
 
     python tools/cd_basedata.py build [SEED.asm ...]   (dev, with the ROMs) -> data/cd_base*.bin
     python tools/cd_basedata.py check [SEED.asm ...]   (dev) each seed's ROM-free port = its port from the ROMs
@@ -50,6 +51,9 @@ DATA = {
     WEBSITE_BASE: ("cd_base_website.bin", "cd_assets_website.json"),
 }
 ZEROED = "__zeroed_text__"      # facts entry: {record: digest} of the text records zeroed in both images
+# Career Day's lines this port tells itself, by base: in our own words (it changed what they mean but left most of
+# RPGe's wording), or as another vanilla line
+LINES = os.path.join(PR, "data", "cd_dialogue.json")
 # Career Day's own entries for the kit's known-patch catalogue (kit tools/patch_catalog.py): registered with the kit's
 # catalogue whenever a port reads the ROMs (_roms), so the porter's scan knows Career Day's code
 CATALOG = os.path.join(PR, "data", "snes_patches_careerday.json")
@@ -159,6 +163,24 @@ def _roms(profile=LEGACY_BASE, rom=None):
 PORT_VERSION = "10"
 
 
+def line_texts(profile):
+    """{line id: our words, or the vanilla line's id it says}: data/cd_dialogue.json's lines of a base."""
+    with open(LINES, encoding="utf-8") as f:
+        return json.load(f)["lines"].get(profile, {})
+
+
+def not_ours(profile):
+    """zero_shared's same(): a dialogue record that is RPGe's sentence with a name changed (the port shows the PR's own
+    line for it), or one LINES tells in our words."""
+    import snes_line_map as SL
+    ours = line_texts(profile)
+
+    def same(key, van, mod):
+        stem, i = key.rsplit(":", 1)
+        return stem.startswith("dlg") and (i in ours or SL.reworded(shown(key, mod), shown(key, van)))
+    return same
+
+
 def declared(ids):
     """[{id, data}] of CATALOG's patches a seed's options add to the shipped base (cd_options.patches)"""
     with open(CATALOG, encoding="utf-8") as f:
@@ -166,7 +188,7 @@ def declared(ids):
     return [{"id": i, "data": by_id[i]["pr"]["data"]} for i in ids]
 
 
-def _port(mod, name, van, out, cleared_dialogue=(), options=None):
+def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options=None):
     import port_ff5 as PF
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -175,6 +197,7 @@ def _port(mod, name, van, out, cleared_dialogue=(), options=None):
                 declared=declared(cd_options.patches(options or {})))
     p.combat_settings = ask["settings"]
     p.cleared_lines = tuple(cleared_dialogue)
+    p.line_texts = line_texts(profile)
     p.log = lambda *a, **k: None
     p.run()
     with open(os.path.join(out, "cd_port_version.txt"), "w", encoding="ascii") as f:
@@ -244,29 +267,48 @@ def text_records(van, mod):
     return out
 
 
-def build(seeds, profile=LEGACY_BASE, rom=None):
+def _trace(seed, profile, rom, table, work):
+    """({image: offsets read}, facts, assets read) of one seed's port, in a process of its own (table: --assets)"""
     import snes_patch as SP
+    import snes_rip as R
+    if table:
+        R.set_assets("ff5", table)
+    van, base = _roms(profile, rom)
+    BD.reset()
+    BD.record()
+    mod = SP.load(seed, van, base=base)
+    _port(BD.Traced(mod, "mod"), "CdBaseTrace", BD.Traced(van, "vanilla"), work, profile=profile,
+          options=saved(seed).get("options"))
+    offsets = {k: set().union(*whos.values()) for k, whos in BD.reads().items()}
+    offsets.setdefault("mod", set()).update(seed_tables(seed))
+    return {k: BD.regions(v, 0) for k, v in offsets.items()}, BD.facts(), set(R.RipList.seen)
+
+
+def build(seeds, profile=LEGACY_BASE, rom=None, table=None):
+    import concurrent.futures as CF
     import snes_rip as R
     van, base = _roms(profile, rom)
     path, assets = _data_paths(profile)
     offsets = {"vanilla": set(), "mod": set()}
+    if os.path.exists(path):        # what the seeds of an earlier build read stays in: another seed reads it again
+        for label, (_size, regs) in BD.load(path, sparse=True)[0].items():
+            for s, d in regs:
+                offsets[label].update(range(s, s + len(d)))
     facts = {}
     R.RipList.seen.clear()
-    for seed in seeds:
-        BD.reset()
-        BD.record()
-        mod = SP.load(seed, van, base=base)
-        _port(BD.Traced(mod, "mod"), "CdBaseTrace", BD.Traced(van, "vanilla"), os.path.join(WORK, "trace"),
-              options=saved(seed).get("options"))
-        for label, whos in BD.reads().items():
-            for s in whos.values():
-                offsets[label] |= s
-        offsets["mod"] |= seed_tables(seed)
-        for k, v in BD.facts().items():
+    with CF.ProcessPoolExecutor(min(3, len(seeds))) as pool:
+        jobs = [pool.submit(_trace, seed, profile, rom, table, os.path.join(WORK, f"trace{n}"))
+                for n, seed in enumerate(seeds)]
+        traces = [j.result() for j in jobs]
+    for seed, (reads, found, seen) in zip(seeds, traces):
+        for label, regs in reads.items():
+            for s, e in regs:
+                offsets[label].update(range(s, e))
+        R.RipList.seen |= seen
+        for k, v in found.items():
             if facts.get(k, v) != v:
                 raise SystemExit(f"cd_basedata: {k} differs between seeds (a seed changes code?)")
             facts[k] = v
-        BD.off()
         print(f"traced {os.path.basename(os.path.dirname(seed)) or seed}: {len(offsets['mod'])} mod bytes, "
               f"{len(offsets['vanilla'])} vanilla bytes, {len(facts)} facts")
     missing = missing_patches(facts, profile)
@@ -276,7 +318,7 @@ def build(seeds, profile=LEGACY_BASE, rom=None):
                          f"find them (catalogues {', '.join(PCat.catalog_paths())}), so seeds would lose Career Day's own "
                          "maps, warp flags and chest rewards")
     regs = {k: BD.regions(whole_assets(v, van)) for k, v in offsets.items()}
-    v, b, kept = BD.zero_shared(van, base, text_records(van, base), shown)
+    v, b, kept = BD.zero_shared(van, base, text_records(van, base), shown, not_ours(profile))
     n = len(kept)
     facts[ZEROED] = repr(kept)
     with open(assets, "w", encoding="utf-8", newline="\n") as f:
@@ -298,14 +340,33 @@ def missing_patches(facts, profile):
     return [p for p in PATCHES[profile] if p not in found]
 
 
+def base_wording(profile):
+    """[(line id, share)] of a base data file's own lines that are RPGe's wording (the kit's ff5_line_map.copied)"""
+    import ff5_line_map as LM
+    import snes_rip as R
+    path, assets = _data_paths(profile)
+    before = R._ASSETS.get("ff5")
+    R.set_assets("ff5", assets)
+    try:
+        return LM.copied(BD.load(path)[0]["mod"])
+    finally:
+        R.set_assets("ff5", before)
+
+
 def verify(profile):
-    """Refuse a shipped base data file whose recorded known patches lack the profile's (missing_patches)."""
+    """Refuse a shipped base data file whose recorded known patches lack the profile's (missing_patches), or that
+    carries lines in RPGe's words (built before they were zeroed)."""
     path, _ = _data_paths(profile)
     _, facts = BD.load(path, sparse=True)
     missing = missing_patches(facts, profile)
     if missing:
         raise SystemExit(f"cd_basedata: data/{os.path.basename(path)} lacks {', '.join(missing)}: rebuild it with "
                          f"tools/cd_basedata.py build --profile {profile}")
+    copied = base_wording(profile)
+    if copied:
+        raise SystemExit(f"cd_basedata: data/{os.path.basename(path)} carries {len(copied)} lines in RPGe's words "
+                         f"({', '.join(str(i) for i, _ in copied[:8])}): rebuild it with tools/cd_basedata.py build "
+                         f"--profile {profile} (a line that changes what RPGe's means: data/cd_dialogue.json)")
 
 
 def manifest(folder):
@@ -360,7 +421,7 @@ def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None):
             # a line the seed deleted (its terminator over the line) reads as unchanged on the base: it shows blank
             cleared = [int(k.split(":")[1]) for k in BD.blanked(records, kept, patch.written(), shown)
                        if k.startswith("dlg_en:")]
-            return _port(mod, name, images["vanilla"], out, cleared, options)
+            return _port(mod, name, images["vanilla"], out, cleared, profile, options)
     finally:
         BD.off()
         R.set_assets("ff5", None)
@@ -374,7 +435,7 @@ def check(seeds, profile=LEGACY_BASE, rom=None):
         tag = os.path.basename(os.path.dirname(seed))
         t = time.time()
         a = manifest(_port(SP.load(seed, van, base=base), "CdBaseCheck", van, os.path.join(WORK, f"rom-{profile}-{tag}"),
-                           options=saved(seed).get("options")))
+                           profile=profile, options=saved(seed).get("options")))
         t1 = time.time()
         # a fresh process: nothing the ROM port read or cached is left (lru caches of ROM readers)
         out = os.path.join(WORK, f"romfree-{profile}-{tag}")
@@ -425,7 +486,7 @@ def main(argv=None):
     if a.profile == WEBSITE_BASE and a.cmd in ("build", "check"):
         a.seeds += option_seeds()
     if a.cmd == "build":
-        return build(a.seeds or SEEDS, a.profile, a.rom)
+        return build(a.seeds or SEEDS, a.profile, a.rom, a.assets)
     if a.cmd == "check":
         return check(a.seeds or SEEDS, a.profile, a.rom)
     return info(a.profile)

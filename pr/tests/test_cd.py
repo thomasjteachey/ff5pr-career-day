@@ -92,7 +92,35 @@ class CdBasePatches(unittest.TestCase):
             path, _ = cd_basedata._data_paths(profile)
             if not os.path.isfile(path):
                 continue            # ROM-derived, git-ignored: only on the maintainer's machine
-            cd_basedata.verify(profile)
+            cd_basedata.verify(profile)         # and that it holds none of RPGe's wording
+
+
+class CdDialogue(unittest.TestCase):
+    """The lines the port tells itself (data/cd_dialogue.json) and what a base keeps of RPGe's text: nothing."""
+
+    def test_our_lines_are_ours(self):
+        import cd_basedata
+        import ff5_line_map as LM
+        import snes_wording as W
+        index, keys = W.load(W.path("ff5")), LM.load(min_score=0, max_keys=99)
+        for profile in cd_basedata.DATA:
+            for i, t in cd_basedata.line_texts(profile).items():
+                self.assertIn(int(i), keys)
+                if isinstance(t, int):
+                    self.assertIn(t, keys, f"line {i} says line {t}, which has no PR text")
+                else:
+                    self.assertLess(W.share(t, index), W.COPIED, f"{profile} line {i}: {t}")
+
+    def test_a_base_drops_a_renamed_line(self):
+        """RPGe's sentence with a name changed isn't Career Day's line; a line it wrote is."""
+        import cd_basedata
+        from unittest import mock
+        same = cd_basedata.not_ours(cd_seed.WEBSITE_BASE)
+        with mock.patch.object(cd_basedata, "shown", lambda key, raw: raw.decode()):
+            self.assertTrue(same("dlg_en:412", b"No one goes near the Worus Tower!", b"No one goes near the Walse Tower!"))
+            self.assertTrue(same("dlg_en:748", b"Stay but one minute!", b"Welcome!"))        # told in our words
+            self.assertFalse(same("dlg_en:1195", b"The door is locked tight.", b"Steamship Key required."))
+            self.assertFalse(same("item_name_en:3", b"Dagger", b"Daggers"))
 
 
 if __name__ == "__main__":
