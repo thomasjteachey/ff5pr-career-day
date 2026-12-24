@@ -578,35 +578,46 @@ The base's English is RPGe's and isn't shipped: a line the mod left as it was sh
 the lines the mod wrote carry text.
 
 - **Line map** (`tools/ff5_line_map.py` -> `data/ff5_line_map.json`, on the shared core `tools/snes_line_map.py`, which
-  FF IV's `ff4_line_map.py` now uses too): each SNES event's lines (C8, F0, and the lines of the events it calls with CD,
-  in place) are aligned in order with the PR story keys of a script that shows the same words; NPCs' own lines (the A0
-  list) are matched alone: first against the talk keys (`message_key` in `ev_*.json`) of the PR NPCs standing where
-  the SNES NPC stands in any story layout (`npc_place_keys`), then against the room's scripts and objects and the rooms
-  that share their rarer words (many SNES maps have no aligned PR room yet). 962 of RPGe's 2,160
-  lines tie to PR keys surely enough to place text on. A line id's bit 15 is the window's place (`GetDlgPtr`): the
-  dialect's `dialog_mask` is 0x7FFF.
-- **Porter** (`port_ff5.port_dialogue`, `dialog_rows`): the package's dialogue rows give a vanilla line the PR's keys
-  (sure pairs, then weaker ones) and a line the mod changed its own text (`ff5_line_map.pr_text`: pages `<P>`, line
-  breaks, `(BARTZ)` for the hero, RPGe's quote marks, 0x96 as a space); the mod's changed lines outside the VM-owned
-  maps go on the PR's story keys of their vanilla lines. Seed 6477790: of the 547 lines the 222 owned maps show, 339 show
-  the PR's keys, 26 Career Day's own text, and 182 have no text yet (no PR line found: the host shows a placeholder);
-  14 PR story keys carry Career Day's lines (its title card, Tablets, the Rift); 11 changed lines have no place yet.
+  FF IV's `ff4_line_map.py` uses too), through the Japanese since 2026-12-24 (`tools/snes_line_map_ja.py`): a line keeps
+  its number in the Japanese ROM, RPGe's and every mod's, and the PR's Japanese follows the Super Famicom's nearly
+  character for character. The ROM's characters are learned from the PR's `story_mes_ja` (starting from the lines the
+  English pairs), and each line gets the run of one scene's PR keys that says the same; the English only settles a tie
+  or a short line. All 2,160 lines are told: 2,109 by PR keys, 51 in our own words (lines the PR dropped or merged).
+  Matching by English alone had tied 1,184, about 70 of those Career Day shows to the wrong line. The maintainer's
+  build needs the Japanese ROM (`FF5_JP_ROM`, or beside RPGe's); lines settled by hand are in
+  `data/ff5_line_choices.json`. A line id's bit 15 is the window's place: the dialect's `dialog_mask` is 0x7FFF.
+- **Porter** (`port_ff5.port_dialogue`, `dialog_rows`): the package's dialogue rows give a vanilla line the PR's keys (or
+  our words) and a line the mod wrote its own text (`ff5_line_map.pr_text`: pages `<P>`, `(BARTZ)` for the hero, RPGe's
+  quote marks, 0x96 as a space). A line that is RPGe's with a name changed ("the Walse Tower") counts as vanilla's
+  (`snes_line_map.reworded`), one that says another vanilla line gets that line's keys (`moved`), and one whose text
+  another line ran over isn't the mod's. The mod's changed lines outside the VM-owned maps go on the PR's story keys of
+  their vanilla lines.
+- **RPGe's wording isn't shipped**: lines Career Day gave a new meaning but left mostly in RPGe's words are told in ours
+  (`data/cd_dialogue.json`); the base data files are zeroed of them and of the ends of longer lines under shorter ones
+  (`cd_basedata.not_ours`, `snes_basedata.zero_shared`). The kit's `data/ff5_wording.bin` holds hashes of RPGe's word
+  runs: the audit's `lint/wording` checks each seed port with it, `cd_basedata.verify` the base data a bundle ships.
+- **Counts** (the audit's 8 seeds, 773 lines shown by the owned maps and the events they reach): before, 458 by PR keys,
+  68 with text and 247 with none; now 695, 78 and 0.
 - **Songs and sounds** (`tools/ff5_song_map.py` -> `data/ff5_song_map.json`, shared core `tools/snes_song_map.py`):
-  the disassembly's song names against the PR music player's (`etc_text` `BGM_FF5_<nn>_NAME`, `bgm_asset.csv`) decide
-  where they are the same; map songs (byte 25 of MapProp) vote with the aligned PR maps' `bgm_id`; events vote with
-  the PR script of the scene that shows their lines and with the script of the PR object at their trigger's place.
-  42 songs and 21 sounds. Left out on purpose: songs only one or two scenes play (ambience, a guess either way), and
-  Fanfare 1 (the PR's reward commands play their own jingle). Seed 6477790: the owned maps' events play 23 songs, 11
-  with a PR track (unmapped: the eight piano lessons, Fanfare 1, Silence), and 19 sounds, 7 with a PR SE.
+  the kit's checked tables decide (`SONGS`, `SOUNDS`; what the remaster's script of the same scene plays at the same
+  place, else the recorded sound itself); map songs (byte 25 of MapProp), events and scenes still vote, for the ids
+  nobody checked. 69 songs and 54 sounds (43 and 19 before 2026-12-24). Song 11 is silence; 45 is birds and insects at
+  night, which the PR plays on its ambient channel. The audit's 8 seeds: every song, sound and sound-driver command the
+  mod's reachable events and owned maps play has its PR piece (before: 18 songs, 25 sounds and 2 kinds of D0 had
+  none), and `lint/audio` keeps it so. Songs 3E and 46 have none; no Career Day event or owned map plays them.
+- **Room songs (2026-12-24):** an owned room plays its SNES map's song (the package's `maps[].song`), unless the event
+  that brought the party there set flag 1FE, as the SNES map load does. The PR's rooms go by their own row or by a load
+  script that reads the PR's story flags: 45 owned maps differ from their row (`PrKit/Events/SnesRoomSong.cs`).
 - **In game: PASS (2026-12-11)**, requests `ff5-vm-event` and `ff5-vm-line` in `build/batches/ff5-learn.json`: a Tule
   NPC (SNES map 32, PR room 30) routed to the VM says its own line 212 as the PR's `N102_C00_030_01_01` ("The beast in
   the canal..."); the host's trace now names the text each line shows (`msg <key>=<text>`).
-- Tests: `tests/test_ff5.py` LineMapTest, SongMapTest, RewardsTest.test_dialogue.
+- Tests: the kit's `tests/test_ff5.py` LineMapTest, SongMapTest, RewardsTest.test_dialogue, `tests/test_snes_line_map.py`;
+  `tests/test_cd.py` CdDialogue.
 
 ### Twin maps (2026-12-11)
 
 127 of the 222 maps Career Day owns had no aligned PR room (`data/snes_tile_alignment_ff5.json` ties each PR room to
-one SNES map), so their triggers and NPCs couldn't reach the VM, and 109 of the 182 lines without text were theirs.
+one SNES map), so their triggers and NPCs couldn't reach the VM, and 109 of the 182 lines then without text were theirs.
 Most are twins: FF V keeps one place under several map numbers (before and after a story event), and the PR keeps it
 as one room with story layouts. `tools/snes_map_twins.py` (shared) gives such a map the rooms of the aligned maps with
 the same layout key, at the same offset, as copy rooms; FF V's keys come from the map properties
@@ -715,9 +726,10 @@ the compares: next section.
   `MSG_KEY_NAME_PRKIT_nn`), then `Msg T0003_01_01` ("Found (ITEM_N)!"), every language the PR has; gil would show
   "Found <n> gil." (a story key per amount, `port_reward_lines`, English only; this seed has no gil slot behind a
   DF). `port_ff5.reward_line`; the reward is the one the event's last DE gave. 99 of 99.
-- **Sound driver (D0, 69).** `D0 <interrupt> <value>` (`ff5-spc.asm` IntPtrs): 80/81 `ddddmmmm` set the song volume
-  m/15 over d x 16 frames -> `SetVolume [0, 1] (seconds, volume)` as the PR's scripts use it; F0/F1/F2 stop song and
-  sounds -> `StopBGM` / `StopSE` (`ff5_events.spc_ops`). 62 of the owned maps' 69 (25 of the package's are 82, sounds alone: no PR command yet; 7 in owned maps).
+- **Sound driver (D0, 69).** `D0 <interrupt> <value>` (`ff5-spc.asm` IntPtrs): 80/81/82 `ddddmmmm` fade both, the song
+  or the sounds to volume m/15 over d x 16 frames (the event host fades what plays); F0/F1/F2 stop them; below 80 the
+  driver plays a sound of its own (1A, the string of explosions) (`ff5_events.spc_ops`). All 69 of the owned maps' since
+  2026-12-24 (62 before). 83-8B (tempo, pitch, balance) and F3-F5 (mono, mute) have no PR command; nothing plays them.
 - **RAM compares (FA/F9, the 41).** FA/F9 compare a byte/word at `$0500 + (w & $3FFF)`, top two bits `==`, `>=`,
   `<`. The kit's event VM now takes **state compares** in case lists beside the bits (`SnesEventPackage.Compare`:
   `[quantity, op, [values]]`; game-free), which a host reads through `ISnesEventQuantities`; a compare it can't read

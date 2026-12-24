@@ -137,8 +137,11 @@ def build(out=OUT):
                 raise SystemExit(f"bundle: missing data/{f}: build the {profile} data with tools/cd_basedata.py")
         cd_basedata.verify(profile)
         tables.extend(files)
-    for f in DATA + tables:
-        shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
+    import prkit
+    for f in DATA + tables:             # the porter's tables are the kit's (a copy in pr/data may be an older kit's)
+        kits = os.path.join(prkit.KIT_PR, "data", f)
+        shutil.copy2(kits if f in DATA and os.path.isfile(kits) else os.path.join(PR, "data", f),
+                     os.path.join(gen, "data", f))
     pr_files, dis, own = traced_inputs(os.path.join(out, "trace"))
     shutil.rmtree(os.path.join(out, "trace"), ignore_errors=True)
     extra = sorted(f for f in own if not os.path.exists(os.path.join(gen, "data", f)))
