@@ -1,0 +1,18 @@
+{
+ "_doc": [
+  "Career Day's lines this port tells itself, by base (tools/cd_basedata.py LINES): {line id: our words} for a line it",
+  "changed the meaning of but left mostly in RPGe's wording, which isn't shipped (748, 749: Odin with no time limit; 806,",
+  "808: Lenna in Galuf's place); {line id: another line's id} for one that says that vanilla line, in the PR's words."
+ ],
+ "lines": {
+  "legacy": {},
+  "website": {
+   "748": "So, you mean to best me? ...A pity. I've no time to waste on the likes of you.",
+   "749": "Hah... Expect no quarter from me. You'd still try your luck?",
+   "806": "Lenna: There, there. No harm done.",
+   "808": "Lenna: Had enough already?",
+   "1148": "(BARTZ): Hey... Is this a Moogle Suit!?",
+   "2006": 2005
+  }
+ }
+}
