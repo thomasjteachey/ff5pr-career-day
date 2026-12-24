@@ -127,7 +127,8 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 7: a native story flag whose scene Career Day cut reads as set (kit: snes_native_flags.json's scene events), so the
 #    remaster's own Tycoon return (sc_e_0037) no longer plays on entering Tycoon.
 # 8: restore missing NPC dialogue using the kit's mappings for scripted NPCs.
-PORT_VERSION = "8"
+# 9: event gil rewards are the SNES amounts (kit ff5_events: opcode AF gives ten times its operand; kit #144).
+PORT_VERSION = "9"
 
 
 def _port(mod, name, van, out, cleared_dialogue=()):
