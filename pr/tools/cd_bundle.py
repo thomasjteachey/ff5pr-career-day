@@ -201,10 +201,12 @@ def check(out, seed="20261213", options=("exp_mult=2", "world_lock=2", "progress
         import cd_basedata
         import cd_seed
         import snes_patch as SP
+        import snes_rip as R
         asm = os.path.join(dest, "cd_seed.asm")
         profile = cd_seed.saved_base(asm)
         van, base = cd_basedata._roms(profile)
         mine = os.path.join(out, "check_project")
+        R.set_assets("ff5", cd_basedata._data_paths(profile)[1])    # as the bundle reads them: no disassembly needed
         cd_basedata._port(SP.load(asm, van, base=base), "CdBundleCheck", van, mine,
                           profile=profile, options=cd_seed.saved(asm).get("options"))
         a, b = cd_basedata.manifest(mine), cd_basedata.manifest(os.path.join(dest, "port"))

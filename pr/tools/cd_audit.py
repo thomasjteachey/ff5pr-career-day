@@ -44,8 +44,12 @@ SEEDS = [
                                                    "boss_exp_percent=250"]},
     {"name": "web-plain", "seed": "1003", "set": ["trapped_chests=false", "tiering_config=false", "hints_flag=false",
                                                   "place_all_rewards=false", "exp_mult=1"]},
-    # the options that make the porter read or do something else (cd_basedata.OPTION_SEEDS)
-    *({"name": f"web-options-{seed}", "seed": seed, "set": list(options)} for seed, options in cd_basedata.OPTION_SEEDS),
+    # the options that make the porter read or do something else (cd_basedata.OPTION_SEEDS), but progressive rewards:
+    # the ROM played here is the website's default base, whose code gives a chain's number as it stands. The legacy
+    # base has the chains in its code, so its seeds compare them.
+    *({"name": f"web-options-{seed}", "seed": seed,
+       "set": [o for o in options if not o.startswith("progressive_rewards=")]}
+      for seed, options in cd_basedata.OPTION_SEEDS),
     {"name": "legacy-20261213", "seed": "20261213", "legacy": True},
     {"name": "legacy-31337", "seed": "31337", "legacy": True},
 ]
