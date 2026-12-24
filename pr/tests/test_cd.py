@@ -120,6 +120,33 @@ class CdRiftTablets(unittest.TestCase):
                     self.assertEqual(run(snes_map, tablets), {360: int(tablets >= n), 361: 1}, (snes_map, tablets))
 
 
+class CdHooks(unittest.TestCase):
+    """The list of the code hooks Career Day installs: each is ported, with what proves it, or says why not."""
+
+    def test_every_row_says_how_or_why(self):
+        with open(Path(__file__).resolve().parent.parent / "data/port_check/mod_hooks/careerday.json", encoding="utf-8") as f:
+            hooks = json.load(f)["hooks"]
+        for at, row in hooks.items():
+            self.assertIn(row["status"], ("ported", "partly", "not ported"), at)
+            self.assertTrue(row["what"], at)
+            self.assertTrue(row.get("by") if row["status"] == "ported" else row.get("reason"), at)
+        # the event commands and field hooks: all in the port
+        for at in ("C0A5C2", "C0A5C4", "C0A5C6", "C0A5CC", "C0046C", "C00654", "C0061E", "C02F9C", "C0BBC1", "C0BBFD"):
+            self.assertEqual(hooks[at]["status"], "ported", at)
+
+    def test_route_legs_name_no_code_address(self):
+        """A leg names an event by number: a base's code moves (the Trench leg's address was one build's)."""
+        with open(Path(__file__).resolve().parent.parent / "data/route_tests/careerday.json", encoding="utf-8") as f:
+            legs = json.load(f)["legs"]
+        ids = [leg["id"] for leg in legs]
+        self.assertEqual(len(ids), len(set(ids)))
+        for leg in legs:
+            self.assertIn(leg.get("from", ids[0]), ids)
+            for step in leg["do"] if isinstance(leg["do"], list) else [leg["do"]]:
+                if step.startswith("snesev run "):
+                    self.assertTrue(step.startswith("snesev run event:"), step)
+
+
 class CdDialogue(unittest.TestCase):
     """The lines the port tells itself (data/cd_dialogue.json) and what a base keeps of RPGe's text: nothing."""
 

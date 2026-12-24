@@ -278,7 +278,7 @@ What 0.1.2 adds (checklist B11-B13) and how. Kit side: ffpr-kit PR #36 (porter r
 - **EE / EF.** Read as data, not code: their handlers are short procedures over RAM flags; `bit_commands` writes them as ordered cases. EF's map test uses the
   VM's SNES map (the trigger's); EE runs after a world warp, where the VM's map is the destination.
 - **Open:** the lock-open path into the Trench page event starts its boss (pack 62) whose fight doesn't end headless even with `endfight` (harness gap 18);
-  the test sets the page bit so the key item case lets the party through without it. ED's world 2 vehicle writes, F2, EC not ported.
+  the test sets the page bit so the key item case lets the party through without it. ED's world 2 vehicle writes and F2: done 12-24, below.
 - **Released** 2026-12-13: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.2 (pre-release; zip sha256 f5c72446..., 737 files, no exe/ROM;
   gate `build/test_logs/20261213-180146_cd-0.1.2-gate@laptop.json` 18/18, build e3e9804fdcef; kit main 2d7845b = PR #36; CD repo 77740ac). Check A: 8 -> 15 ported, 25 -> 18 limits.
 
@@ -959,6 +959,29 @@ for an option in neither.
 - **Saves:** a save's jobs, key items and checks only fit the seed it was made on, and the old single list showed every
   seed's saves with the installed seed's data. Each seed now has its own list, as in Worlds Collide. Saves from before go
   to the seed installed at the time. Steam Cloud doesn't reach the lists.
+
+### Event commands and field hooks (2026-12-24)
+
+Kit side: the `event-commands` branch (VM, host, porter readers); here: the hook list, the route test, the batch
+`cd-event-commands` (workshop `build/batches`). Not yet played in the game: the test machines were off the network.
+
+- **Count** (seed 12345, website base): of the events a player can reach, 337 commands had no primitive or no host case;
+  now none is without one, a PR command or a listed reason. What is left is pictures only (party figures, circle masks,
+  palettes, colour sums), listed in the kit's dialect (`LIMITS`).
+- **F2, the name check:** the event asks for a name with the remaster's own window, compares it with the seed's, sets the flag
+  and puts the old name back. The wanted name comes from the hook's bytes.
+- **ED:** each vehicle write carries its flag test (`when`). World 2's star puts the submarine at (172,165) and the hiryuu at (173,165).
+- **Added cells (`XYCoordinateHook`):** eight cells start a case list of their own (`added_triggers`): the submarine's shrine
+  under world 2, the three rifts, the Castle. The hooks' flags go with the case list.
+- **Torna Canal (`CanalAccessFix`):** the canal's cells start their event whatever the party rides (`step_riding`).
+- **Inns (AD):** price, question, yes/no and "not enough gil" are one offer on the remaster's gil window. The 50,000 gil offer of
+  Bal Castle's timer guard is in the legacy base only.
+- **Clocks (D7, 7C):** the remaster's own `SetTimer` for the clocks whose end it has a scene for (Karnak, Walse, Odin), so they run
+  in battle too; the kit's clock for the rest, which doesn't end a battle.
+- **Game over (BF 00):** the remaster's own. BF 01 (out to the world cell last left) isn't ported: no seed reaches it.
+- **Sword award:** nothing to port. The remaster sells no sword spell: learning the black magic spell brings it.
+- **Left:** EC uses the Pixel Remaster's job stats (the combat rule); two warps of event 208 have no arrival in the remaster;
+  the moogle suit's slot on SNES map 262 is unanswered.
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
