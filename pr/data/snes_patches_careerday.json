@@ -72,6 +72,35 @@
    "notes": "Assembled with !progressive = 1, an ability or magic reward id is a slot in a table of chains (abilities: 8 learned-ability indices per slot at $F80600; spells: 4 spell ids per slot at $F80400; $FF ends a chain); the reward is the chain's first entry the party lacks (the last when it has them all). With !progressive = 0 the routine starts LDA !rewardid and this site doesn't match."
   },
   {
+   "id": "careerday/four-job-mode",
+   "name": "Four Job Mode's starting jobs",
+   "base": "ff5",
+   "from": [
+    "career-day"
+   ],
+   "kind": "code",
+   "source": "career_day shared_asm/shared_core/new_event.asm (RandomizerJobSetting; !fourjobmode = 1)",
+   "bodies": [
+    {
+     "bytes": "AF 02 9F E7 29 07 AA BF ?? ?? C0 48 AF 02 9F E7 4A 4A 4A AA 68"
+    }
+   ],
+   "pr": {
+    "status": "data",
+    "feature": "port_ff5 starting_job_slots (the starting jobs command reads one pair per party member)",
+    "data": {
+     "starting_jobs": [
+      "E7/9F00",
+      "E7/9F02",
+      "E7/9F04",
+      "E7/9F06"
+     ]
+    },
+    "evidence": "pr/docs/ff5-career-day-scope.md 'Seed options'"
+   },
+   "notes": "Assembled with !fourjobmode = 1, the starting jobs command (EC) opens four jobs from (job, spell) pairs at $E79F00, one per party member; without it, the first pair's job for everyone. A seed's port names this patch from its options, since the shipped base has the website's defaults. The menu lock that comes with four different jobs (4_job_lock.asm) isn't ported."
+  },
+  {
    "id": "careerday/warp-flags",
    "name": "Event commands EE (flags set on a world warp) and EF (the Rift tablet check)",
    "base": "ff5",

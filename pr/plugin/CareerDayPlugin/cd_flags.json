@@ -19,6 +19,12 @@
     }
    ]
   },
+  "progressive_rewards": {
+   "label": "Progressive rewards",
+   "help": "Magic and abilities come in order (Fire before Fira). Shops keep their own.",
+   "port": "yes",
+   "type": "bool"
+  },
   "tiering_config": {
    "label": "Reward tiering",
    "help": "Rewards follow tiers of value, better ones later.",
@@ -73,22 +79,287 @@
    "port": "yes",
    "type": "bool"
   },
+  "fjf_strict": {
+   "label": "No random abilities",
+   "help": "No ability is placed in a chest, event or shop.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "fjf": {
+   "label": "Four Job Mode",
+   "help": "Start with four jobs and never get more. The SNES menu also won't let you leave with a job unused; here that is up to you.",
+   "port": "partly",
+   "type": "bool"
+  },
+  "fjf_num_jobs": {
+   "label": "Number of jobs",
+   "help": "Fewer than four: some characters share a job.",
+   "port": "yes",
+   "type": "int",
+   "default": "4",
+   "min": 1,
+   "max": 4,
+   "requires": [
+    {
+     "fjf": "true"
+    }
+   ]
+  },
+  "job_1": {
+   "label": "Job 1",
+   "help": "The job, or a random one.",
+   "port": "yes",
+   "type": "str",
+   "default": "Random",
+   "choices": [
+    "Random",
+    "Knight",
+    "Monk",
+    "Thief",
+    "Dragoon",
+    "Ninja",
+    "Samurai",
+    "Berserker",
+    "Hunter",
+    "MysticKnight",
+    "WhiteMage",
+    "BlackMage",
+    "TimeMage",
+    "Summoner",
+    "BlueMage",
+    "RedMage",
+    "Trainer",
+    "Chemist",
+    "Geomancer",
+    "Bard",
+    "Dancer",
+    "Mimic",
+    "Freelancer"
+   ],
+   "requires": [
+    {
+     "fjf": "true"
+    }
+   ]
+  },
+  "job_2": {
+   "label": "Job 2",
+   "help": "The job, or a random one.",
+   "port": "yes",
+   "type": "str",
+   "default": "Random",
+   "choices": [
+    "Random",
+    "Knight",
+    "Monk",
+    "Thief",
+    "Dragoon",
+    "Ninja",
+    "Samurai",
+    "Berserker",
+    "Hunter",
+    "MysticKnight",
+    "WhiteMage",
+    "BlackMage",
+    "TimeMage",
+    "Summoner",
+    "BlueMage",
+    "RedMage",
+    "Trainer",
+    "Chemist",
+    "Geomancer",
+    "Bard",
+    "Dancer",
+    "Mimic",
+    "Freelancer"
+   ],
+   "requires": [
+    {
+     "fjf": "true"
+    }
+   ]
+  },
+  "job_3": {
+   "label": "Job 3",
+   "help": "The job, or a random one.",
+   "port": "yes",
+   "type": "str",
+   "default": "Random",
+   "choices": [
+    "Random",
+    "Knight",
+    "Monk",
+    "Thief",
+    "Dragoon",
+    "Ninja",
+    "Samurai",
+    "Berserker",
+    "Hunter",
+    "MysticKnight",
+    "WhiteMage",
+    "BlackMage",
+    "TimeMage",
+    "Summoner",
+    "BlueMage",
+    "RedMage",
+    "Trainer",
+    "Chemist",
+    "Geomancer",
+    "Bard",
+    "Dancer",
+    "Mimic",
+    "Freelancer"
+   ],
+   "requires": [
+    {
+     "fjf": "true"
+    }
+   ]
+  },
+  "job_4": {
+   "label": "Job 4",
+   "help": "The job, or a random one.",
+   "port": "yes",
+   "type": "str",
+   "default": "Random",
+   "choices": [
+    "Random",
+    "Knight",
+    "Monk",
+    "Thief",
+    "Dragoon",
+    "Ninja",
+    "Samurai",
+    "Berserker",
+    "Hunter",
+    "MysticKnight",
+    "WhiteMage",
+    "BlackMage",
+    "TimeMage",
+    "Summoner",
+    "BlueMage",
+    "RedMage",
+    "Trainer",
+    "Chemist",
+    "Geomancer",
+    "Bard",
+    "Dancer",
+    "Mimic",
+    "Freelancer"
+   ],
+   "requires": [
+    {
+     "fjf": "true"
+    }
+   ]
+  },
+  "item_randomization": {
+   "label": "Random weapons",
+   "help": "Weapons get random stats, magic and effects.",
+   "port": "partly",
+   "type": "bool"
+  },
+  "item_randomization_percent": {
+   "label": "Weapons changed",
+   "help": "The percent of weapons that change.",
+   "port": "yes",
+   "type": "int",
+   "default": "100",
+   "min": 1,
+   "max": 100,
+   "requires": [
+    {
+     "item_randomization": "true"
+    }
+   ]
+  },
+  "randomize_loot": {
+   "label": "Random loot",
+   "help": "Monsters' steals and drops. Match: only slots that had loot. Full: every slot. Variable: a chance per slot.",
+   "port": "yes",
+   "type": "str",
+   "default": "none",
+   "choices": [
+    "none",
+    "match",
+    "full",
+    "variable"
+   ]
+  },
+  "loot_percent": {
+   "label": "Loot chance",
+   "help": "The percent chance per slot, for Variable.",
+   "port": "yes",
+   "type": "int",
+   "default": "25",
+   "min": 1,
+   "max": 100,
+   "requires": [
+    {
+     "randomize_loot": "variable"
+    }
+   ]
+  },
+  "world_lock": {
+   "label": "Locked worlds",
+   "help": "1: worlds 2 and 3 open later. 2: only world 3 opens later. 0: every world is open from the start.",
+   "port": "yes",
+   "type": "int",
+   "default": "1",
+   "choices": [
+    "1",
+    "2",
+    "0"
+   ]
+  },
+  "free_tablets": {
+   "label": "Free tablets",
+   "help": "How many of the four tablets you start with.",
+   "port": "yes",
+   "type": "int",
+   "default": "0",
+   "min": 0,
+   "max": 4
+  },
+  "grantkeyitems": {
+   "label": "Start with key items",
+   "help": "Every key item is yours from the start.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "starting_cara": {
+   "label": "Start with Krile",
+   "help": "Krile is in the party in Galuf's place.",
+   "port": "yes",
+   "type": "bool"
+  },
+  "abbreviated": {
+   "label": "Skip the tutorial",
+   "help": "Leaves out Choco's talk at the start.",
+   "port": "yes",
+   "type": "str",
+   "default": "yes",
+   "choices": [
+    "yes",
+    "no"
+   ]
+  },
   "free_shops": {
    "label": "Free shops",
    "help": "Everything in every shop costs nothing.",
    "port": "yes",
    "type": "bool"
   },
-  "music_randomization": {
-   "label": "Random music",
-   "help": "The songs are shuffled.",
+  "kuzar_credits_warp": {
+   "label": "Credits in Kuzar",
+   "help": "Someone in Kuzar can take you straight to the credits.",
    "port": "yes",
    "type": "bool"
   },
   "exp_mult": {
    "label": "EXP multiplier",
-   "help": "Battle EXP x1, x2 or x4.",
-   "port": "partly",
+   "help": "Battle EXP and ABP x1, x2 or x4.",
+   "port": "yes",
    "type": "int",
    "default": "4",
    "choices": [
@@ -97,11 +368,53 @@
     "4"
    ]
   },
-  "progressive_bosses": {
-   "label": "Progressive bosses",
-   "help": "Bosses of worlds 1 and 2 get stronger where world 2 or 3 key items are needed.",
-   "port": "partly",
+  "everysteprandomencounter": {
+   "label": "Battle every step",
+   "help": "Each step on dangerous ground starts a battle while encounters are on, and levels past 50 need far less EXP.",
+   "port": "yes",
    "type": "bool"
+  },
+  "battle_speed": {
+   "label": "Battle speed",
+   "help": "A new game's battle speed, 1 (fastest) to 6. 3 leaves the remaster's own.",
+   "port": "yes",
+   "type": "int",
+   "default": "3",
+   "min": 1,
+   "max": 6
+  },
+  "remove_flashes": {
+   "label": "Fewer flashes",
+   "help": "Leaves out the white flashes after Omega. The remaster draws its own battle flashes (Grand Cross) either way.",
+   "port": "partly",
+   "type": "str",
+   "default": "yes",
+   "choices": [
+    "yes",
+    "no"
+   ]
+  },
+  "atb": {
+   "label": "Battle clock",
+   "help": "SNES: gauges fill and turns come as in the SNES game. PR: the remaster's own ATB.",
+   "port": "yes",
+   "type": "str",
+   "default": "snes",
+   "choices": [
+    "snes",
+    "pr"
+   ]
+  },
+  "combat_rules": {
+   "label": "Battle rules",
+   "help": "PR: the remaster's battle rules. SNES: the SNES game's, where the port has them; it has none for FINAL FANTASY V yet, so both play the same.",
+   "port": "partly",
+   "type": "str",
+   "default": "pr",
+   "choices": [
+    "pr",
+    "snes"
+   ]
   },
   "boss_exp_percent": {
    "label": "Boss EXP percent",
@@ -118,6 +431,12 @@
    "port": "partly",
    "type": "bool"
   },
+  "end_on_exdeath1": {
+   "label": "End at the first Exdeath",
+   "help": "Beating Exdeath in world 2 ends the game.",
+   "port": "yes",
+   "type": "bool"
+  },
   "portal_boss": {
    "label": "Portal boss",
    "help": "The custom end boss beside Neo Exdeath.",
@@ -131,6 +450,40 @@
     "SomberMage",
     "Tetsudono"
    ]
+  },
+  "lenna_name": {
+   "label": "Lenna",
+   "help": "Letters and digits, up to 6.",
+   "port": "yes",
+   "type": "str",
+   "default": "Lenna"
+  },
+  "galuf_name": {
+   "label": "Galuf",
+   "help": "Letters and digits, up to 6.",
+   "port": "yes",
+   "type": "str",
+   "default": "Galuf"
+  },
+  "cara_name": {
+   "label": "Krile",
+   "help": "Letters and digits, up to 6. Cara is the SNES translation's name: the remaster's Krile stays.",
+   "port": "yes",
+   "type": "str",
+   "default": "Cara"
+  },
+  "faris_name": {
+   "label": "Faris",
+   "help": "Letters and digits, up to 6.",
+   "port": "yes",
+   "type": "str",
+   "default": "Faris"
+  },
+  "spoiler_log": {
+   "label": "Race seed",
+   "help": "Writes no spoiler log. The same seed number then makes another seed than with one.",
+   "port": "yes",
+   "type": "bool"
   }
  },
  "sections": [
@@ -144,6 +497,10 @@
     {
      "kind": "flag",
      "flag": "enforce_all_jobs"
+    },
+    {
+     "kind": "flag",
+     "flag": "progressive_rewards"
     },
     {
      "kind": "flag",
@@ -182,24 +539,126 @@
     {
      "kind": "flag",
      "flag": "learning_abilities"
+    },
+    {
+     "kind": "flag",
+     "flag": "fjf_strict"
     }
    ],
    "port": "yes"
+  },
+  {
+   "title": "Four Job Mode",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "fjf"
+    },
+    {
+     "kind": "flag",
+     "flag": "fjf_num_jobs"
+    },
+    {
+     "kind": "flag",
+     "flag": "job_1"
+    },
+    {
+     "kind": "flag",
+     "flag": "job_2"
+    },
+    {
+     "kind": "flag",
+     "flag": "job_3"
+    },
+    {
+     "kind": "flag",
+     "flag": "job_4"
+    }
+   ],
+   "port": "partly"
+  },
+  {
+   "title": "Items",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "item_randomization"
+    },
+    {
+     "kind": "flag",
+     "flag": "item_randomization_percent"
+    },
+    {
+     "kind": "flag",
+     "flag": "randomize_loot"
+    },
+    {
+     "kind": "flag",
+     "flag": "loot_percent"
+    }
+   ],
+   "port": "partly"
   },
   {
    "title": "World",
    "rows": [
     {
      "kind": "flag",
+     "flag": "world_lock"
+    },
+    {
+     "kind": "flag",
+     "flag": "free_tablets"
+    },
+    {
+     "kind": "flag",
+     "flag": "grantkeyitems"
+    },
+    {
+     "kind": "flag",
+     "flag": "starting_cara"
+    },
+    {
+     "kind": "flag",
+     "flag": "abbreviated"
+    },
+    {
+     "kind": "flag",
      "flag": "free_shops"
     },
     {
      "kind": "flag",
-     "flag": "music_randomization"
-    },
+     "flag": "kuzar_credits_warp"
+    }
+   ],
+   "port": "yes"
+  },
+  {
+   "title": "Battles",
+   "rows": [
     {
      "kind": "flag",
      "flag": "exp_mult"
+    },
+    {
+     "kind": "flag",
+     "flag": "everysteprandomencounter"
+    },
+    {
+     "kind": "flag",
+     "flag": "battle_speed"
+    },
+    {
+     "kind": "flag",
+     "flag": "remove_flashes"
+    },
+    {
+     "kind": "flag",
+     "flag": "atb"
+    },
+    {
+     "kind": "flag",
+     "flag": "combat_rules"
     }
    ],
    "port": "partly"
@@ -207,10 +666,6 @@
   {
    "title": "Bosses",
    "rows": [
-    {
-     "kind": "flag",
-     "flag": "progressive_bosses"
-    },
     {
      "kind": "flag",
      "flag": "boss_exp_percent"
@@ -221,13 +676,49 @@
     },
     {
      "kind": "flag",
+     "flag": "end_on_exdeath1"
+    },
+    {
+     "kind": "flag",
      "flag": "portal_boss"
     }
    ],
    "port": "partly"
+  },
+  {
+   "title": "Names",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "lenna_name"
+    },
+    {
+     "kind": "flag",
+     "flag": "galuf_name"
+    },
+    {
+     "kind": "flag",
+     "flag": "cara_name"
+    },
+    {
+     "kind": "flag",
+     "flag": "faris_name"
+    }
+   ],
+   "port": "yes"
+  },
+  {
+   "title": "Seed",
+   "rows": [
+    {
+     "kind": "flag",
+     "flag": "spoiler_log"
+    }
+   ],
+   "port": "yes"
   }
  ],
  "presets": {
-  "Website defaults": "place_all_rewards tiering_config tiering_percentage:5 tiering_threshold:1 trapped_chests hints_flag exp_mult:4 boss_exp_percent:100 portal_boss:Random"
+  "Website defaults": "place_all_rewards tiering_config tiering_percentage:5 tiering_threshold:1 trapped_chests hints_flag fjf_num_jobs:4 job_1:Random job_2:Random job_3:Random job_4:Random item_randomization_percent:100 randomize_loot:none loot_percent:25 world_lock:1 free_tablets:0 abbreviated:yes exp_mult:4 battle_speed:3 remove_flashes:yes atb:snes combat_rules:pr boss_exp_percent:100 portal_boss:Random lenna_name:Lenna galuf_name:Galuf cara_name:Cara faris_name:Faris"
  }
 }

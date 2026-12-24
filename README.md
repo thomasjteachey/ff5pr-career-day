@@ -13,8 +13,9 @@ Download `CareerDay-PR.zip` from the [releases](../../releases) and follow its R
 bleeding edge) and Magicite first, then extract the zip into the FINAL FANTASY V PR folder. Steam Deck / Linux:
 add `WINEDLLOVERRIDES="winhttp=n,b" %command%` to the game's launch options.
 
-On the title screen choose **Career Day**, pick options, make a seed, then restart the game once (the seed's data
-loads at start) and start a New Game: it begins where Career Day's own intro puts the party.
+On the title screen choose **Career Day**, pick options, make a seed and start a New Game: it begins where Career
+Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
+its saves.
 
 ## How it works
 
@@ -39,6 +40,7 @@ python pr/tools/cd_basedata.py assemble-website JP_ROM ASAR
 python pr/tools/cd_seed.py --seed 12345 --out pr/build/website-seeds/12345
 python pr/tools/cd_seed.py --seed 777 --out pr/build/website-seeds/777
 python pr/tools/cd_seed.py --seed 4242 --out pr/build/website-seeds/4242
+# adds seeds of its own for the options that make the porter read more
 python pr/tools/cd_basedata.py build pr/build/website-seeds/12345/cd_seed.asm pr/build/website-seeds/777/cd_seed.asm pr/build/website-seeds/4242/cd_seed.asm --profile website
 ```
 

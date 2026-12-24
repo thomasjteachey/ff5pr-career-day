@@ -97,8 +97,8 @@ plugin's defaults, with none of its options:
 - The SNES's command waits apply, and Sing raises its stats every 2 counts.
 
 - **Switch:** the port's `combat.json` key `"atb"`: `"snes"` turns it on, `"pr"` leaves the PR's ATB. The FF V
-  porter writes `"snes"` (`--atb pr` for off). The seed option will call `OriginalAtb.Set(true/false)`, which
-  wins over the file, as `CombatRules.Set` does; that waits on the in-menu seed screen. Harness:
+  porter writes `"snes"` (`--atb pr` for off). Career Day's seed option "Battle clock" (default SNES)
+  writes the key in the seed's port, see "Seed options". Harness:
   `atb [status|snes|pr|port]` gives the switch and what the hooks did. It is independent of the combat-rules
   flag.
 - **Hosting:** `FeatureHost.ApplyAll` in FF V builds. One plugin per process hooks it, and only when an installed
@@ -138,8 +138,8 @@ plugin's defaults, with none of its options:
 battle-engine routines, `engine_vm.json`) or the PR's own. The AI and engine hooks ask it on every call,
 so a choice made after start-up holds from the next turn. Who decides, first match wins:
 
-1. A mod's own switch, `CombatRules.Set(true | false | null)`: Career Day's in-menu seed flag will call
-   this, the way WC's `-bnw` sets `BnwGate`.
+1. A mod's own switch, `CombatRules.Set(true | false | null)`. Career Day needs none: its seed option "Battle rules"
+   (default PR) is written in the seed's own `combat.json` (3).
 2. The player's config: `[Kit] CombatRules = Port | SNES | PR` in any kit plugin's config (Port goes on
    to 3).
 3. The port's default, `combat.json` (`{"rules": "pr"}`) beside its data, written by the porter:
@@ -893,6 +893,36 @@ the compares: next section.
   (GPL-3, its LICENSE with it), and the PR files the port reads, made on the player's machine
   (`tools/cd_gamedata.py setup`, from `gamedata.json`). `--check` makes and ports a seed with the bundled Python
   alone and compares it with the project's ROM port.
+
+## Seed options (2026-12-24)
+
+`pr/tools/cd_options.py` is the one list: what the screen asks (`OFFERED`), what it doesn't with the reason
+(`NOT_OFFERED`), and what a seed's options ask of the port. `tests/test_cd_options.py` reads the website's form and fails
+for an option in neither.
+
+- **Offered:** 44 options in 9 sections, up from 17 in 4: 42 of the website's 50 and the port's own two (Battle clock,
+  Battle rules), which the generator never sees.
+- **Not offered (8):** music shuffle and progressive bosses (the generator ignores them), the level 50 EXP table (the
+  server takes Battle every step's setting for it), job palettes (SNES palettes), three window colors (the PR has no such
+  setting) and the menu patches (L/R, Optimum, re-equip: SNES menu code).
+- **Options that change the website's base ROM** (asar flags: worlds, tablets, key items, tutorial, Krile, Kuzar, flashes,
+  the first Exdeath's end, the level table): the player zip has one base, made with the defaults, so
+  `cd_base_options.overlay` puts the difference at the head of `cd_seed.asm`, read from Career Day's own sources with the
+  kit's `snes_asm`. It is empty for the defaults. Progressive rewards and Four Job Mode are code: the port names their
+  known patch from the options.
+- **Battle settings** go in the port's `combat.json`, for the kit's rules on the PR's own battle results: EXP x1/2/4 up to
+  65,535, ABP x1/2/4 up to 255 (the SNES counters' sizes), a battle at every step, a new game's battle speed.
+- **Upstream bug:** the pinned generator crashes with any free tablet (its `Reward` lost an argument its caller still
+  passes), so the website makes no such seed. `cd_seed._reward` takes the argument again.
+- **Four Job Mode's menu lock** (every job in use before the menu closes, `4_job_lock.asm`) isn't ported; the help says so.
+- **Base data:** `cd_basedata.py build` and `check` for the website base add three seeds of their own (`OPTION_SEEDS`)
+  that turn on every option the porter handles differently. Such options read bytes the default seeds never do.
+- **Start:** the SNES party starts with 500 gil, three Potions and the WarpShard (measured on the SNES base after the
+  opening). The PR's new game adds a Memento and three Potions of its own (`INIT_ITEM_1`, `INIT_ITEM_2`); the porter now
+  leaves both out.
+- **Saves:** a save's jobs, key items and checks only fit the seed it was made on, and the old single list showed every
+  seed's saves with the installed seed's data. Each seed now has its own list, as in Worlds Collide. Saves from before go
+  to the seed installed at the time. Steam Cloud doesn't reach the lists.
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
