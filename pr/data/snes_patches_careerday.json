@@ -164,7 +164,9 @@
           "==",
           [
            220,
-           476
+           476,
+           1,
+           257
           ]
          ],
          [
@@ -190,7 +192,9 @@
           "==",
           [
            220,
-           476
+           476,
+           1,
+           257
           ]
          ],
          [
@@ -216,7 +220,9 @@
           "==",
           [
            220,
-           476
+           476,
+           1,
+           257
           ]
          ],
          [
@@ -242,7 +248,9 @@
           "==",
           [
            220,
-           476
+           476,
+           1,
+           257
           ]
          ],
          [
@@ -268,7 +276,9 @@
           "==",
           [
            220,
-           476
+           476,
+           1,
+           257
           ]
          ]
         ],
@@ -290,7 +300,9 @@
           "==",
           [
            223,
-           479
+           479,
+           2,
+           258
           ]
          ],
          [
@@ -320,7 +332,9 @@
           "==",
           [
            223,
-           479
+           479,
+           2,
+           258
           ]
          ],
          [
@@ -350,7 +364,9 @@
           "==",
           [
            223,
-           479
+           479,
+           2,
+           258
           ]
          ],
          [
@@ -380,7 +396,9 @@
           "==",
           [
            223,
-           479
+           479,
+           2,
+           258
           ]
          ],
          [
@@ -410,7 +428,9 @@
           "==",
           [
            223,
-           479
+           479,
+           2,
+           258
           ]
          ],
          [
@@ -440,7 +460,9 @@
           "==",
           [
            223,
-           479
+           479,
+           2,
+           258
           ]
          ],
          [
@@ -470,7 +492,9 @@
           "==",
           [
            223,
-           479
+           479,
+           2,
+           258
           ]
          ]
         ],
@@ -492,7 +516,9 @@
           "==",
           [
            236,
-           492
+           492,
+           3,
+           259
           ]
          ],
          [
@@ -526,7 +552,9 @@
           "==",
           [
            236,
-           492
+           492,
+           3,
+           259
           ]
          ],
          [
@@ -560,7 +588,9 @@
           "==",
           [
            236,
-           492
+           492,
+           3,
+           259
           ]
          ],
          [
@@ -594,7 +624,9 @@
           "==",
           [
            236,
-           492
+           492,
+           3,
+           259
           ]
          ],
          [
@@ -628,7 +660,9 @@
           "==",
           [
            236,
-           492
+           492,
+           3,
+           259
           ]
          ]
         ],
@@ -650,7 +684,9 @@
           "==",
           [
            240,
-           496
+           496,
+           4,
+           260
           ]
          ],
          [
@@ -688,7 +724,9 @@
           "==",
           [
            240,
-           496
+           496,
+           4,
+           260
           ]
          ]
         ],
@@ -696,6 +734,28 @@
          [
           360,
           0
+         ],
+         [
+          361,
+          1
+         ]
+        ]
+       },
+       {
+        "if": [
+         [
+          "snes_map",
+          "==",
+          [
+           0,
+           256
+          ]
+         ]
+        ],
+        "set": [
+         [
+          360,
+          1
          ],
          [
           361,
@@ -708,7 +768,7 @@
         "set": [
          [
           360,
-          1
+          0
          ],
          [
           361,
@@ -721,7 +781,7 @@
     },
     "evidence": "pr/docs/ff5-career-day-scope.md 'Key item locks, ability shops, EE/EF'"
    },
-   "notes": "bit_commands: {command code: [{if: conditions, set: [[VM bit, 1|0]]}]}, first holding case wins; a condition is [bit, 1|0] or [\"snes_map\", \"==\", [maps]] (the VM's own SNES map: the warp's destination for EE, the trigger's map for EF). EE: the Rift-exit flag ($0A14 bit 0) cleared; world 1 with the Adamantite ($0A4C bit 2) opens Ronka ($0A53 bit 2); world 3 with the Submarine Key ($0A4A bit 1) puts the submarine on the airship ($0A53 bit 1). EF: the tablets ($0A4D bits 5, 4, 2, 3) counted against the Rift map's need (maps $DC/$DF/$EC/$F0, low byte only as the mod compares it: 1-4, else 0): enough sets $0A41 bits 0 and 1, too few clears bit 0 and sets bit 1."
+   "notes": "bit_commands: {command code: [{if: conditions, set: [[VM bit, 1|0]]}]}, first holding case wins; a condition is [bit, 1|0] or [\"snes_map\", \"==\", [maps]] (the VM's own SNES map: the warp's destination for EE, the trigger's map for EF). EE: the Rift-exit flag ($0A14 bit 0) cleared; world 1 with the Adamantite ($0A4C bit 2) opens Ronka ($0A53 bit 2); world 3 with the Submarine Key ($0A4A bit 1) puts the submarine on the airship ($0A53 bit 1). EF: the tablets ($0A4D bits 5, 4, 2, 3) counted against the Rift map's need (maps $DC/$DF/$EC/$F0, low byte only as the mod compares it: 1-4; on any other map the code loads no need and compares with the map's low byte itself, so world map 1's trigger at (178,163) wants one tablet): enough sets $0A41 bits 0 and 1, too few clears bit 0 and sets bit 1."
   },
   {
    "id": "careerday/warpshard",
