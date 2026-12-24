@@ -188,7 +188,7 @@ PROFILE.after = walker.after(EVIDENCE)
 
 def walk(argv):
     """python -B tools/cd_audit.py walk [--only NAME ...] [--machine laptop+cd] [--workshop PR] [--limit N] [--dry]
-                                        [--event N ...] [--trigger M:X,Y ...]
+                                        [--event N ...] [--trigger M:X,Y ...] [--recheck]
 
     Plays every candidate that has no evidence yet, port by port, on a test machine (the maintainer's workshop: its
     tools/remote_batch.py runs the batch, its Extra Options FF V build hosts the port), and writes what the game did
@@ -207,6 +207,9 @@ def walk(argv):
     ap.add_argument("--trigger", nargs="+", default=[], metavar="M:X,Y",
                     help="triggers to play as well, by SNES map and cell (any the router answers, through an object "
                          "or by cell); @FILE reads a JSON list of [map, x, y]")
+    ap.add_argument("--recheck", action="store_true",
+                    help="play the remaster's scripts the walker saw running and the audit no longer lists again, "
+                         "instead: what is quiet now leaves walker.json")
     a = ap.parse_args(argv)
     triggers = []
     for t in a.trigger:
@@ -217,7 +220,7 @@ def walk(argv):
             m, _, xy = t.partition(":")
             triggers.append((int(m), *(int(v) for v in xy.split(","))))
     stats = walker.walk(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only, limit=a.limit,
-                        per_launch=a.per_launch, dry=a.dry, events=a.event, triggers=triggers)
+                        per_launch=a.per_launch, dry=a.dry, events=a.event, triggers=triggers, recheck=a.recheck)
     for s in stats:
         print(s)
     return 0
