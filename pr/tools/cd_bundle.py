@@ -8,7 +8,8 @@ OUT_DIR/plugin/  -> BepInEx/CareerDay/ (the plugin's data folder)
                           tools/cd_seed.py stands in for them (the website's options never call them)
   generator/tools/        the porter: the scripts cd_seed.py and cd_gamedata.py need (gen_bundle.copy_tools)
   generator/careerday/    Career Day's generator (bigbridge-web/careerdayapi; MIT, LICENSE.txt): its modules,
-                          local-config.ini, tables/ and portal_boss_ai/ (what a seed reads); no server, GUI or tests
+                          local-config.ini, tables/ and portal_boss_ai/ (what a seed reads), and the asm sources of the
+                          options the website builds into its base (cd_base_options); no server, GUI or tests
   generator/data/         cd_base*.bin (tools/cd_basedata.py: the tables the port reads for each supported base),
                           cd_assets*.json (the same tool: where those tables and texts are and how the text is
                           encoded, in the kit's own asset-table form: none of the disassembly's files ship) and the
@@ -47,7 +48,8 @@ OTHER_MODS = {"bnw_plugin_data", "port_bnw", "profile_bnw", "wc_seed", "wc_live"
 GEN_SKIP_FILES = ["server.py", "boss_testing.py", "log_analyzer.py", "ram_watch_util_supplement.py", "convert_script.py",
                   "*backup*.py", "*.exe", "*.sfc", "*.smc", "*.log"]
 GEN_DIRS = ["tables", "portal_boss_ai"]
-DATA = ["ff5_idmap.json", "ff5_line_map.json", "ff5_song_map.json", "ff5_names.json", "snes_tile_alignment_ff5.json"]
+DATA = ["ff5_idmap.json", "ff5_line_map.json", "ff5_song_map.json", "ff5_names.json", "snes_tile_alignment_ff5.json",
+        "snes_patches_careerday.json"]
 TRACE_SEEDS = ["12345", "777", "4242"]
 LEGACY_TRACE_SEED = "20261213"
 
@@ -62,6 +64,10 @@ def careerday(dst):
         if os.path.isfile(p) and (f.endswith(".py") or f == "local-config.ini") and \
                 not any(fnmatch.fnmatch(f, x) for x in GEN_SKIP_FILES):
             shutil.copy2(p, os.path.join(dst, f))
+    import cd_base_options
+    for f in cd_base_options.files():         # the sources of the options the website builds into its base
+        os.makedirs(os.path.dirname(os.path.join(dst, f)), exist_ok=True)
+        shutil.copy2(os.path.join(src, f), os.path.join(dst, f))
     for d in GEN_DIRS:
         GB.copytree(os.path.join(src, d), os.path.join(dst, d), skip_dirs={"__pycache__"})
     lic = os.path.join(src, "..", "..", "LICENSE")
@@ -81,19 +87,19 @@ sys.addaudithook(hook)
 import cd_seed, cd_basedata
 legacy, *website = sys.argv[3:]
 for s in [legacy, *website]:
-    options = cd_seed.LEGACY_DEFAULTS if s == legacy else cd_seed.DEFAULTS
+    s, _, flags = s.partition("|")
+    options = cd_seed.LEGACY_DEFAULTS if s == legacy else cd_seed.options_from(flags.split())
     out = os.path.join(sys.argv[2], s)
-    os.makedirs(out, exist_ok=True)
-    patch, _, info = cd_seed.generate(s, options)
-    with open(os.path.join(out, "cd_seed.asm"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(patch)
-    cd_basedata.port_romfree(os.path.join(out, "cd_seed.asm"), "CdTrace", os.path.join(out, "port"),
-                            profile=info["base"])
+    patch, spoiler, info = cd_seed.generate(s, options, base=cd_seed.LEGACY_BASE if s == legacy else cd_seed.WEBSITE_BASE)
+    asm = cd_seed.write_seed(out, patch, spoiler, info)
+    cd_basedata.port_romfree(asm, "CdTrace", os.path.join(out, "port"), profile=info["base"], options=options)
 print(json.dumps(sorted(seen)))
 """
+    import cd_basedata
     # no cached facts (prkit.gdcache): the trace must see every game file a player's first seed reads
     env = dict(os.environ, PRKIT_NO_CACHE="1")
-    p = subprocess.run([sys.executable, "-c", code, HERE, work, LEGACY_TRACE_SEED, *TRACE_SEEDS],
+    p = subprocess.run([sys.executable, "-c", code, HERE, work, LEGACY_TRACE_SEED, *TRACE_SEEDS,
+                        *(f"{s}|{' '.join(o)}" for s, o in cd_basedata.OPTION_SEEDS)],
                        cwd=PR, capture_output=True, text=True,
                        encoding="utf-8", env=env)
     if p.returncode:
@@ -137,8 +143,10 @@ def build(out=OUT):
                 raise SystemExit(f"bundle: missing data/{f}: build the {profile} data with tools/cd_basedata.py")
         cd_basedata.verify(profile)
         tables.extend(files)
-    for f in DATA + tables:
-        shutil.copy2(os.path.join(PR, "data", f), os.path.join(gen, "data", f))
+    import prkit
+    for f in DATA + tables:                   # this repository's data, else the kit's
+        mine = os.path.join(PR, "data", f)
+        shutil.copy2(mine if os.path.isfile(mine) else os.path.join(prkit.KIT_PR, "data", f), os.path.join(gen, "data", f))
     pr_files, dis, own = traced_inputs(os.path.join(out, "trace"))
     shutil.rmtree(os.path.join(out, "trace"), ignore_errors=True)
     extra = sorted(f for f in own if not os.path.exists(os.path.join(gen, "data", f)))
@@ -171,7 +179,7 @@ def build(out=OUT):
     print(f"bundle: {'; '.join(notes)}; generator {GB.size(gen) >> 20} MB {parts}; {time.time() - t0:.0f} s -> {out}")
 
 
-def check(out, seed="20261213"):
+def check(out, seed="20261213", options=("exp_mult=2", "world_lock=2", "progressive_rewards=yes")):
     """A seed made and ported with the bundled Python alone = the project's ROM port of the same seed."""
     gen = os.path.join(out, "plugin", "generator")
     py = os.path.join(gen, "python", "python.exe")
@@ -181,7 +189,8 @@ def check(out, seed="20261213"):
     env["PYTHONIOENCODING"] = "utf-8"
     t = time.time()
     p = subprocess.run([py, "-I", "-B", os.path.join(gen, "tools", "cd_seed.py"), "--seed", seed, "--out", dest,
-                        "--port", os.path.join(dest, "port"), "--name", "CdBundleCheck"],
+                        "--port", os.path.join(dest, "port"), "--name", "CdBundleCheck",
+                        *(x for o in options for x in ("--set", o))],
                        cwd=os.path.join(gen, "tools"), env=env, capture_output=True, text=True, encoding="utf-8",
                        errors="replace")
     print("\n".join(p.stdout.strip().splitlines()[-2:]) if p.returncode == 0 else p.stdout[-500:] + p.stderr[-1500:])
@@ -191,10 +200,12 @@ def check(out, seed="20261213"):
         import cd_basedata
         import cd_seed
         import snes_patch as SP
-        profile = cd_seed.saved_base(os.path.join(dest, "cd_seed.asm"))
+        asm = os.path.join(dest, "cd_seed.asm")
+        profile = cd_seed.saved_base(asm)
         van, base = cd_basedata._roms(profile)
         mine = os.path.join(out, "check_project")
-        cd_basedata._port(SP.load(os.path.join(dest, "cd_seed.asm"), van, base=base), "CdBundleCheck", van, mine)
+        cd_basedata._port(SP.load(asm, van, base=base), "CdBundleCheck", van, mine,
+                          options=cd_seed.saved(asm).get("options"))
         a, b = cd_basedata.manifest(mine), cd_basedata.manifest(os.path.join(dest, "port"))
         diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
         print(f"bundle parity: {len(a)} files, " + ("the project's ROM port, every one" if not diff else

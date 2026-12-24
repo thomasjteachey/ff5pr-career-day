@@ -56,12 +56,9 @@ def make(spec, dest):
     import ff5_events as EV
     import port_ff5 as PF
     o = dict(cd_seed.LEGACY_DEFAULTS) if spec.get("legacy") else cd_seed.options_from(spec.get("set"))
-    patch, spoiler, info = cd_seed.generate(spec["seed"], o)
-    asm = os.path.join(dest, "cd_seed.asm")
-    with open(asm, "w", encoding="utf-8", newline="\n") as f:
-        f.write(patch)
-    with open(os.path.join(dest, "cd_spoiler.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(spoiler)
+    patch, spoiler, info = cd_seed.generate(spec["seed"], o, base=cd_seed.LEGACY_BASE if spec.get("legacy") else
+                                            cd_seed.WEBSITE_BASE)
+    asm = cd_seed.write_seed(dest, patch, spoiler, info)
     kept = {}
     real = PF.Port.run
 
@@ -81,7 +78,7 @@ def make(spec, dest):
         kept.update(report=rep, slots=slots, key_items=keys)
         return rep
     PF.Port.run = run
-    cd_basedata.port_romfree(asm, "CdAudit", os.path.join(dest, "port"), profile=info["base"])
+    cd_basedata.port_romfree(asm, "CdAudit", os.path.join(dest, "port"), profile=info["base"], options=o)
     with open(os.path.join(dest, "port_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(kept, f, indent=0, default=str)
     with open(os.path.join(dest, "cd_seed.json"), "w", encoding="utf-8", newline="\n") as f:

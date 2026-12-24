@@ -40,7 +40,8 @@ try:
 except ImportError:
     pass
 import snes_basedata as BD  # noqa: E402
-from cd_seed import LEGACY_BASE, WEBSITE_BASE  # noqa: E402
+import cd_options  # noqa: E402
+from cd_seed import LEGACY_BASE, WEBSITE_BASE, saved  # noqa: E402
 
 # where the port finds FF V's tables and text and how the text is encoded: an asset table (kit snes_rip RipList.table)
 # made here from the disassembly's asset list, so the shipped generator carries none of the disassembly's files
@@ -67,6 +68,31 @@ WORK = os.path.join(PR, "build", "career-day-gen", "basedata")
 # also rewrites code, $F0/$F8; a generated seed writes data only)
 SEEDS = [os.path.join(PR, "build", "career-day-gen", "s12345", "cd_seed.asm"),
          os.path.join(PR, "build", "career-day-gen", "s777", "cd_seed.asm")]
+
+
+# Seeds with the options the website builds into its base ROM (cd_base_options), for the website profile's build, check and
+# bundle trace: between them they read every table and event such a seed can. An option added there goes into one of these.
+OPTION_SEEDS = (
+    ("5001", ("world_lock=0", "abbreviated=no", "free_tablets=4", "grantkeyitems=yes", "starting_cara=yes",
+              "progressive_rewards=yes", "everysteprandomencounter=yes", "kuzar_credits_warp=yes", "remove_flashes=no")),
+    ("5002", ("world_lock=2", "end_on_exdeath1=yes", "free_tablets=2", "fjf=yes", "item_randomization=yes",
+              "randomize_loot=full")),
+    ("5003", ("fjf=yes", "fjf_num_jobs=2", "fjf_strict=yes", "randomize_loot=variable", "exp_mult=1", "battle_speed=1",
+              "lenna_name=Reina", "cara_name=Kururu", "combat_rules=snes", "atb=pr", "spoiler_log=yes")),
+)
+
+
+def option_seeds(folder=None):
+    """OPTION_SEEDS made in build/ -> their patches"""
+    import cd_seed
+    out = []
+    for seed, options in OPTION_SEEDS:
+        patch, spoiler, info = cd_seed.generate(seed, cd_seed.options_from(options))
+        dest = os.path.join(folder or os.path.join(PR, "build", "option-seeds"), seed)
+        out.append(cd_seed.write_seed(dest, patch, spoiler, info))
+        with open(os.path.join(dest, "cd_seed.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(info, f, indent=1)
+    return out
 
 
 def assemble_website(jp_rom, asar, out):
@@ -133,11 +159,21 @@ def _roms(profile=LEGACY_BASE, rom=None):
 PORT_VERSION = "10"
 
 
-def _port(mod, name, van, out, cleared_dialogue=()):
+def declared(ids):
+    """[{id, data}] of CATALOG's patches a seed's options add to the shipped base (cd_options.patches)"""
+    with open(CATALOG, encoding="utf-8") as f:
+        by_id = {p["id"]: p for p in json.load(f)["patches"]}
+    return [{"id": i, "data": by_id[i]["pr"]["data"]} for i in ids]
+
+
+def _port(mod, name, van, out, cleared_dialogue=(), options=None):
     import port_ff5 as PF
     if os.path.isdir(out):
         shutil.rmtree(out)
-    p = PF.Port(mod, name, van, out=out)
+    ask = cd_options.port_settings(options or {})
+    p = PF.Port(mod, name, van, out=out, combat=ask["combat"], atb=ask["atb"],
+                declared=declared(cd_options.patches(options or {})))
+    p.combat_settings = ask["settings"]
     p.cleared_lines = tuple(cleared_dialogue)
     p.log = lambda *a, **k: None
     p.run()
@@ -220,7 +256,8 @@ def build(seeds, profile=LEGACY_BASE, rom=None):
         BD.reset()
         BD.record()
         mod = SP.load(seed, van, base=base)
-        _port(BD.Traced(mod, "mod"), "CdBaseTrace", BD.Traced(van, "vanilla"), os.path.join(WORK, "trace"))
+        _port(BD.Traced(mod, "mod"), "CdBaseTrace", BD.Traced(van, "vanilla"), os.path.join(WORK, "trace"),
+              options=saved(seed).get("options"))
         for label, whos in BD.reads().items():
             for s in whos.values():
                 offsets[label] |= s
@@ -301,8 +338,9 @@ class NoRom:
         builtins.open = self.real
 
 
-def port_romfree(seed, name, out, *, profile=LEGACY_BASE):
-    """A seed's port with no ROM: the data file's images and facts, the seed's patch on its base image."""
+def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None):
+    """A seed's port with no ROM: the data file's images and facts, the seed's patch on its base image. options: the
+    seed's (cd_seed.json's)."""
     import snes_asm
     import snes_rip as R
     path, assets = _data_paths(profile)
@@ -322,7 +360,7 @@ def port_romfree(seed, name, out, *, profile=LEGACY_BASE):
             # a line the seed deleted (its terminator over the line) reads as unchanged on the base: it shows blank
             cleared = [int(k.split(":")[1]) for k in BD.blanked(records, kept, patch.written(), shown)
                        if k.startswith("dlg_en:")]
-            return _port(mod, name, images["vanilla"], out, cleared)
+            return _port(mod, name, images["vanilla"], out, cleared, options)
     finally:
         BD.off()
         R.set_assets("ff5", None)
@@ -335,10 +373,11 @@ def check(seeds, profile=LEGACY_BASE, rom=None):
     for seed in seeds:
         tag = os.path.basename(os.path.dirname(seed))
         t = time.time()
-        a = manifest(_port(SP.load(seed, van, base=base), "CdBaseCheck", van, os.path.join(WORK, "rom")))
+        a = manifest(_port(SP.load(seed, van, base=base), "CdBaseCheck", van, os.path.join(WORK, f"rom-{profile}-{tag}"),
+                           options=saved(seed).get("options")))
         t1 = time.time()
         # a fresh process: nothing the ROM port read or cached is left (lru caches of ROM readers)
-        out = os.path.join(WORK, "romfree")
+        out = os.path.join(WORK, f"romfree-{profile}-{tag}")
         subprocess.run([sys.executable, os.path.abspath(__file__), "romfree", seed, out, "--profile", profile],
                        check=True)
         b = manifest(out)
@@ -379,10 +418,12 @@ def main(argv=None):
     if a.cmd == "romfree":
         if len(a.seeds) != 2:
             ap.error("romfree needs SEED.asm OUT")
-        port_romfree(a.seeds[0], "CdBaseCheck", a.seeds[1], profile=a.profile)
+        port_romfree(a.seeds[0], "CdBaseCheck", a.seeds[1], profile=a.profile, options=saved(a.seeds[0]).get("options"))
         return 0
     if a.profile == WEBSITE_BASE and a.cmd in ("build", "check") and not a.seeds:
         ap.error(f"{a.cmd} --profile website needs one or more website seed patches")
+    if a.profile == WEBSITE_BASE and a.cmd in ("build", "check"):
+        a.seeds += option_seeds()
     if a.cmd == "build":
         return build(a.seeds or SEEDS, a.profile, a.rom)
     if a.cmd == "check":
