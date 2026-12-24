@@ -297,6 +297,22 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
   not last (culture string order of "~": order by an empty-key flag instead); the CD golden case re-recorded for track.json
   (`build/golden/record_cd_track.out`).
 
+### Menus and comforts (2026-12-24)
+
+What the SNES mod adds outside its events and battles, and where the port has it. "Website" = one of the three
+third-party patches of the site's "Extra patches" option (on by default; `careerday_website_base.sfc` has them byte for
+byte, `careerday_base.sfc` has none).
+
+| On the SNES | In the port |
+| --- | --- |
+| **L/R menu** (website, `ff5_lr_menu-1.0`): L/R changes the character in the job, ability, equipment, status and magic menus and turns the pages of the item, equipment, magic and shop lists | The remaster's own: its menus do all of it |
+| **Re-equip** (website, `ff5_reequip`): after a job or ability change only what can no longer be worn comes off; the setting "Optimum / As is" puts the best on after a job change only | Kit `Ff5/KeepEquipment`: the Re-Equip setting's "Remove All" reads "Keep" and does that; "Optimal" stays, after a job change only |
+| **Optimize** (website, `ff5_optimize`): Optimum never picks Excalipoor, Blood Sword, Lilith Rod, Thornlet, Bone Mail, Cursed Ring or the cursed shield $CE | Kit `KeepEquipment`'s list, Career Day's ids in `CdComfort`; the shield isn't in the remaster |
+| **HP colour** (`ff5_hp_color`: battle HP grey at 0, yellow at 1/8 or less) | Not in Career Day: its author left the patch out (commented out in `server.py` and `all_patches.asm`; no base has its bytes) |
+| **World map speed** (C0CBBE, C0106E): B runs at twice the walk; vehicles go twice their old speed, and B slows them to a quarter of that (the airship to an eighth) | Kit `WorldTravel` with Career Day's numbers in `CdComfort`, on top of the remaster's own speeds; config `[Travel] WorldMapSpeeds`. The remaster ignores the dash button there |
+| **Town and dungeon speed** (C0123E): everyone runs with B | The remaster's own: the dash button, or Default Speed |
+| **Encounter switch** (C0CAB2), **walk speeds hidden in the config** (C2FBE9), **L+R+Select ends a battle** (C116E6) | The remaster's own switch; no such list there; combat stays the remaster's |
+
 ## Test bed (built 2026-12-10)
 
 Built by `tools/ff5_careerday_base.py` with our own IPS code (`snes_patch`, run isolated);

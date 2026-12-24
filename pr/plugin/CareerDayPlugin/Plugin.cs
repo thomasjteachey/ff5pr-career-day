@@ -89,6 +89,7 @@ namespace CareerDay
             // the SNES's two pictures
             for (int star = 2; star <= 10; star++)
                 PrKit.Events.RoomBackdrops.AddActor(harmony, 510, star, Path.Combine(Data.Root, "backdrops", "snes_510_star.png"), 0.2f);
+            CdComfort.Apply(harmony, Config);
             CdHarness.Register();
             var (py, script, err) = CdSeeds.Gen.Resolve();
             Kit.Info($"[cd] Career Day {Version}: {FlagDefs?.Flags.Count ?? 0} options; generator: {err ?? $"{py} {script}"}");
