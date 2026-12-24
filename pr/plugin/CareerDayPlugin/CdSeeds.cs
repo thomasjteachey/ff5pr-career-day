@@ -16,7 +16,7 @@ namespace CareerDay
     {
         public const string Marker = "cd_installed.txt";   // in the Magicite folder: the seed id its port came from
         const string PortVersion = "cd_port_version.txt";
-        const string CurrentVersion = "9";   // tools/cd_basedata.py PORT_VERSION (tests/test_cd.py checks they match)
+        const string CurrentVersion = "10";   // tools/cd_basedata.py PORT_VERSION (tests/test_cd.py checks they match)
 
         public sealed class Seed : SeedInfo
         {

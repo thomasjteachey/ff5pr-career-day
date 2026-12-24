@@ -132,7 +132,9 @@ def _roms(profile=LEGACY_BASE, rom=None):
 #    remaster's own Tycoon return (sc_e_0037) no longer plays on entering Tycoon.
 # 8: restore missing NPC dialogue using the kit's mappings for scripted NPCs.
 # 9: event gil rewards are the SNES amounts (kit ff5_events: opcode AF gives ten times its operand; kit #144).
-PORT_VERSION = "9"
+# 10: a new game starts with the SNES's gil: the remaster's own 500 (INIT_GIL) is cleared, the opening grants its 500
+#     (kit snes_port.set_start, ff5_events.NEW_GAME_GIL). Before, a new game had 1000.
+PORT_VERSION = "10"
 
 
 def line_texts(profile):
