@@ -47,6 +47,10 @@ The porter takes Career Day's own maps, warp flags and chest rewards from the co
 (`pr/data/snes_patches_careerday.json`). If the scan misses any of them, the build stops, and so does
 `cd_bundle.py` for a data file built without them.
 
+What another mod could use belongs in the kit. This repository holds only what is Career Day's own, and never uses another
+mod's code: see the kit's [three levels](https://github.com/thomasjteachey/ffpr-kit/blob/main/pr/docs/layers.md). CI checks it, and so
+does `python kit/pr/tools/layer_check.py --repo . --base origin/main`.
+
 ## Credits and license
 
 FFV: Career Day is by Studio Big Bridge (caerulius and contributors), MIT licensed: see `NOTICE` and the
