@@ -651,6 +651,26 @@ field).
   router picks 169 (8 of its objects on the field, none of the others'), and NPC 62 routed there says line 659 as the
   PR's `N110_C00_273_02_01` ("Some books in the basement...").
 
+#### Rooms by their doors, warps on their cell (2026-12-24)
+
+Tiles alone give a room to the wrong one of the maps that share a layout, and about 110 warps landed on the room's
+nearest arrival point, up to 95 cells from the SNES's. Now, all by rule:
+
+- **Which rooms a map has:** `snes_map_twins.settle` (kit, any game) walks the SNES exits and the PR's doors side by side
+  from the world maps: the room behind a door stands for the map behind the exit. FF V's hand-made pairs for "after the
+  twins" (`ff5_room_pairs.json`) went from 60 to 13, all for what doors can't tell.
+- **Where a warp lands:** on the SNES cell itself, facing as the SNES says (`snes_event_common.FrontEnd.landing`); the port
+  adds the arrival point (`added_points`) where the room has none there. A cell the PR closed takes the open one within
+  two cells.
+- **Maps with no PR room:** the ending's desert (118) and starfield (511) are maps of their own (kit
+  `ff5_room_hosts.json`), as 13 and 510 are, with the SNES map as their picture (`tools/snes_room_backdrop.py` draws it
+  into `plugin/CareerDayPlugin/backdrops`; the plugin shows any `snes_<map>.png` there).
+- **Which of its SNES maps a room is now:** the router asks the SNES door the party left through: the exit on the
+  party's last cell, or the trigger there, whose case list is evaluated on the flags as they are (flag 2B in Tycoon). The
+  package lists them (`exits`, `lands`). The objects on the field decide only where no door does.
+- `python -B tools/cd_audit.py run --audit rooms` lists what is left: maps without a room, warps that arrive elsewhere,
+  doors that lead elsewhere.
+
 ### Object placement: D3 / D8 (2026-12-11)
 
 D3 puts an object on a cell, facing a way (`obj`, `ddxxxxxx`, `y`); D8 puts it a step from the party (`ddoooooo`, then
