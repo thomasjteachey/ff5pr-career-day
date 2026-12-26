@@ -77,8 +77,8 @@ namespace CareerDay
             bool on = CdRoom.Room.Client != null;
             rows.Add(new Row
             {
-                Label = on ? "Disconnect" : "Connect", Value = CdRoom.Active ? CdRoom.Room.Status() : "the current seed isn't of a room", Disabled = !CdRoom.Active,
-                Help = !CdRoom.Active ? "Join a room first." : "While connected, your checks go out and other players' items come in (in the field). A lost connection comes back by itself.",
+                Label = on ? "Disconnect" : "Connect", Value = CdRoom.Active ? CdRoom.Room.Brief() : "the current seed isn't of a room", Disabled = !CdRoom.Active,
+                Help = !CdRoom.Active ? "Join a room first." : (on ? Sentence(CdRoom.Room.Status()) + " " : "") + "While connected, your checks go out and other players' items come in (in the field). A lost connection comes back by itself.",
                 Activate = () => { if (on) CdRoom.Room.Disconnect(); else CdRoom.Connect(); },
             });
             rows.Add(new Row
@@ -88,6 +88,8 @@ namespace CareerDay
             });
             return rows;
         }
+
+        static string Sentence(string s) => s == "" ? "" : char.ToUpperInvariant(s[0]) + s.Substring(1) + ".";
 
         static void ToggleAuto()
         {
@@ -210,7 +212,7 @@ namespace CareerDay
             Title = RoomPage,
             Rows = () =>
             {
-                var rows = new List<Row> { new Row { Label = "Connection", Value = CdRoom.Room.Status(), Help = CdRoom.Room.LastMessage } };
+                var rows = new List<Row> { new Row { Label = "Connection", Value = CdRoom.Room.Brief(), Help = (Sentence(CdRoom.Room.Status()) + " " + CdRoom.Room.LastMessage).Trim() } };
                 if (CdRoom.Places is { } room)
                 {
                     int taken = room.Places.Values.Count(room.Taken);
