@@ -995,7 +995,7 @@ window), the name check, vehicles, submarine, clock, sword award, rift cell and 
 
 ### The last fight and the ending (2026-12-26)
 
-Kit side: the `cd-last-fight` branch (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/BattleForms.cs`, `Ff5/EndingCards.cs`, `PartyStandIns.cs`).
+Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/BattleForms.cs`, `Ff5/EndingCards.cs`, `PartyStandIns.cs`).
 
 - **Which party:** the last fight (event 1924, SNES formation 495) is the remaster's party 504: Exdeath, then Neo Exdeath
   (party 608) by its own battle script. Up to 0.1.18 the port took party 496.
