@@ -46,8 +46,8 @@ SNES battle engine (`core_code` battle routines) and the SNES monster AI scripts
 PR's own AI. "More or less" leaves room for exceptions, decided case by case, likely:
 
 - Career Day's custom end-game bosses (portal bosses, the rebuilt Gilgamesh): new stats on a PR monster
-  row work as data, but a boss whose script Career Day rewrote fights with the PR script of the row it
-  took over. Whether any need their own AI is open.
+  row work as data (all of it since 2026-12-26, see "Every event fight"), but a boss whose script Career Day rewrote
+  fights with the PR script of the row it took over. Whether any need their own AI is open.
 - The randomized weapon system's new weapon features: placed on PR weapon columns where the PR has an
   equivalent (`trigger_ability_id`, element, status), otherwise dropped.
 
@@ -377,7 +377,7 @@ the RPGe baseline's 2.5 MB. Of those, 47,885 bytes (86%) are events in `$C8`–`
 | `ff5_idmap.py` -> `data/ff5_idmap.json` | SNES ids -> PR rows | Items 221 of 237, spells 219 of the 242 real ones (none known wrong), monsters 364 of 383, jobs 22 of 22, shops 57 of 64 |
 | `snes_pr_map.match_runs` (kit, any game) | Places a table the PR keeps in the SNES order in runs, each with its own shift: every record votes for the shifts its name matches, takes the one its neighbours agree on, and a run doesn't spill past its end | Done (2026-12-11) |
 | `snes_port.SnesPort` (kit, any game) | The game-free half of a blind porter: fitted conversions, the generic row porter, sell prices, shops, the report. `port_ff4.py` now runs on it (Ultima's port byte-identical before and after) | Done (2026-12-11) |
-| `port_ff5.py`, `kit.py port --game ff5` | Weapons, armor and items (stats, prices), spells (MP), monsters (stats, EXP, gil, steals, drops, names), formations (monsters, can't-run, AP, music), shops, chests (contents, monster-in-a-box battles, boxes made and unmade), item and spell names | Done (2026-12-11) |
+| `port_ff5.py`, `kit.py port --game ff5` | Weapons, armor and items (stats, prices), spells (MP), monsters (stats, attack count, elements, status immunities, kind, starting statuses, EXP, gil, steals, drops, names, a borrowed picture; the PR's copies for later forms too), formations (monsters, can't-run, AP, music), shops, chests (contents, monster-in-a-box battles, boxes made and unmade), item and spell names | Done (2026-12-11) |
 | `tests/test_ff5.py` | Token rules, prices, synthetic names, the RPGe ROM's tables, the map's anchors, a synthetic mod ported | 11 tests pass |
 
 What the matching found:
@@ -1018,6 +1018,18 @@ Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/Bat
   remaster's own party figures (`ResidentPartyEntity`, the ones a scene sets walking) have none. The kit makes no such
   figure. The press then does nothing, and the buttons work again after the scene (2026-12-26, on SNES maps 414 and 509).
   The release gate accepts exactly this error, in the two cases that press the button during a scene.
+
+### Every event fight (2026-12-26)
+
+`python -B tools/cd_fights.py` plays every battle of a seed in the game to its own end (kit `docs/port-audit.md`, "The
+fight runner"); `--data` compares the bosses' data with the seed's ROM without the game. What it found:
+
+- **Boss data the port lost.** Every seed gives 70 to 80 bosses another attack count; the port kept vanilla's. The rebuilt
+  bosses (Omega, Shinryu, Exdeath, the portal boss) also have elements, immunities, a kind and starting statuses of their own.
+- **Later forms.** The remaster keeps a row of its own for each later stage of a boss (Necrophobe, Tonberry, Metamorph,
+  Zephyrus). They kept vanilla's HP, EXP and drops, so a seed's Necrophobe grew back to 44,044 HP and gave no EXP.
+- **The portal boss** (event 1468) is drawn as another monster by seed (Cherie, Iron Giant; three different ones in a trio).
+  The port showed the three bosses whose rows it took. Its own colors aren't ported: the forms look alike.
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
