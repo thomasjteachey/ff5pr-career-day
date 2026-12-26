@@ -340,6 +340,9 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
   this seed has each say (track.json "hints"). A test compares them with every line of a seed that begins as a hint does.
 - **Heard** means the event VM showed one of those lines (`SnesEventVm.Said`). The hint's number goes into the same sidecar as the checks
   taken ("heard"), so it is saved, loaded and dropped with that seed's own saves. Until then the page tells only how many there are.
+- **All fifteen can be heard.** Fourteen of the people had an object in the remaster's rooms. Tycoon's chancellor had none: he comes
+  to the SNES throne room (map 76) once his gift is taken, and the remaster's has nobody there. The port gives him one of its own
+  (`must_hear` in the kit's `ff5_events.py`: an NPC with a hint to tell whom no room of the map has an object for).
 - A seed without hints has none in track.json, and Track has no Hints page.
 
 ### Menus and comforts (2026-12-24)
