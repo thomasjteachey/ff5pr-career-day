@@ -296,9 +296,25 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
 - **Test.** `cd-track` in `build/batches/cd-0.1.3-gate.json`: `track menu` / `track open` / `track text`, the Red Mage slot's own event on
   the VM (089FD), the row dim after. Shots show the menu's Track entry only (harness-gaps 19: `shot` misses IMGUI).
 - **Open:** 35 of 110 checks have no place (seed 12345, 2026-12-26; 48 of 109 at first): their reward event is called from
-  another event ("Elsewhere"). "Elsewhere" sorts first,
-  not last (culture string order of "~": order by an empty-key flag instead); the CD golden case re-recorded for track.json
+  another event ("Elsewhere"); the CD golden case re-recorded for track.json
   (`build/golden/record_cd_track.out`).
+
+### Track tells no reward before it is taken (2026-12-26, port version 12)
+
+- **The leak.** The Checks page listed every reward under its place from the start; the harness's `track text` prints the same rows. Two
+  more: a check counted as taken once the party had its reward from anywhere (a shop's Potion told a check's Potion), and "?" with
+  "gil and the like" told which checks hold gil.
+- **Names.** `data/cd_checks.json` names each reward slot by its spot, the same in every seed, no two alike; the porter passes it on
+  (`port_ff5.Port.check_names`, track.json "name"). A port without names numbers a place's checks ("Check 1").
+- **Taken.** The event VM reports each reward command it runs (`SnesEventVm.Rewarded`), and the kit keeps the slots beside each save
+  (sidecar `track`, `TrackRecord`): exact for a game begun with this version. An older save is read by story bits that only a slot's own
+  events write (track.json "marks", `tools/ff5_track.py`): 95 of 110 slots have one, the others show "?" in such a save until
+  they are taken.
+- **Not a check:** after Exdeath in the second world the player picks one of three of the seed's key items (events 0x388, 0x325, 0x3C2).
+  Their reward command names the slot the seed put that item in, so it would mark and reveal that check. `cd_checks.json` "copies" lists
+  the events; track.json "copies" holds where their commands are.
+- **For other readers** (`PrKit/Events/PortChecks.cs`): `Name`, `Taken`, `MayShowReward` are separate; `PortTrack.CheckTaken` fires as
+  a check is taken.
 
 ### Menus and comforts (2026-12-24)
 
