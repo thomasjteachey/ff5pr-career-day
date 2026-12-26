@@ -43,8 +43,6 @@ import gen_bundle as GB  # noqa: E402
 GB.HERE = HERE
 OUT = os.path.join(PR, "build", "CareerDay")
 ENTRY_TOOLS = ["cd_seed", "cd_gamedata", "cd_basedata", "port_ff5"]
-OTHER_MODS = {"bnw_plugin_data", "port_bnw", "profile_bnw", "wc_seed", "wc_live", "wc_run", "wc_romfree",
-              "wc_basedata", "wc_gamedata", "wc_bundle", "wc_events", "bc_seed", "bc_live", "bc_gamedata", "bc_bundle"}
 GEN_SKIP_FILES = ["server.py", "boss_testing.py", "log_analyzer.py", "ram_watch_util_supplement.py", "convert_script.py",
                   "*backup*.py", "*.exe", "*.sfc", "*.smc", "*.log"]
 GEN_DIRS = ["tables", "portal_boss_ai"]
@@ -131,7 +129,7 @@ def build(out=OUT):
     shutil.rmtree(out, ignore_errors=True)
     gen = os.path.join(plugin, "generator")
     notes = [GB.python_runtime(os.path.join(gen, "python"))]
-    needed, total = GB.copy_tools(os.path.join(gen, "tools"), ENTRY_TOOLS, OTHER_MODS)
+    needed, total = GB.copy_tools(os.path.join(gen, "tools"), ENTRY_TOOLS)
     notes.append(f"{len(needed)} of {total} tool scripts")
     careerday(os.path.join(gen, "careerday"))
     os.makedirs(os.path.join(gen, "data"), exist_ok=True)
@@ -200,6 +198,7 @@ def check(out, seed="20261213", options=("exp_mult=2", "world_lock=2", "progress
     if ok:
         import cd_basedata
         import cd_seed
+        import snes_basedata as BD
         import snes_patch as SP
         import snes_rip as R
         asm = os.path.join(dest, "cd_seed.asm")
@@ -209,7 +208,7 @@ def check(out, seed="20261213", options=("exp_mult=2", "world_lock=2", "progress
         R.set_assets("ff5", cd_basedata._data_paths(profile)[1])    # as the bundle reads them: no disassembly needed
         cd_basedata._port(SP.load(asm, van, base=base), "CdBundleCheck", van, mine,
                           profile=profile, options=cd_seed.saved(asm).get("options"))
-        a, b = cd_basedata.manifest(mine), cd_basedata.manifest(os.path.join(dest, "port"))
+        a, b = BD.manifest(mine), BD.manifest(os.path.join(dest, "port"))
         diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
         print(f"bundle parity: {len(a)} files, " + ("the project's ROM port, every one" if not diff else
                                                      f"{len(diff)} differ: {', '.join(diff[:6])}"))

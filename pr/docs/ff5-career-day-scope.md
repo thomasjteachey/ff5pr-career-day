@@ -969,7 +969,8 @@ for an option in neither.
 ### Event commands and field hooks (2026-12-24)
 
 Kit side: the `event-commands` branch (VM, host, porter readers); here: the hook list, the route test, the batch
-`cd-event-commands` (workshop `build/batches`). Not yet played in the game: the test machines were off the network.
+`cd-event-commands` (workshop `build/batches`). Played on the laptop on 2026-12-26: inns (yes, no, too little gil, the
+window), the name check, vehicles, submarine, clock, sword award, rift cell and game over.
 
 - **Count** (seed 12345, website base): of the events a player can reach, 337 commands had no primitive or no host case;
   now none is without one, a PR command or a listed reason. What is left is pictures only (party figures, circle masks,
@@ -979,6 +980,9 @@ Kit side: the `event-commands` branch (VM, host, porter readers); here: the hook
 - **ED:** each vehicle write carries its flag test (`when`). World 2's star puts the submarine at (172,165) and the hiryuu at (173,165).
 - **Added cells (`XYCoordinateHook`):** eight cells start a case list of their own (`added_triggers`): the submarine's shrine
   under world 2, the three rifts, the Castle. The hooks' flags go with the case list.
+- **Objects without an id:** the rift before the door on SNES map 479 never started: the porter had tied it to the door's
+  opening, which the remaster gives no entity id. Now such a trigger goes by its cell (also the step on map 338), and doors and
+  scripted objects without an id go by theirs (the doors of map 207, the healing pot of map 467).
 - **Torna Canal (`CanalAccessFix`):** the canal's cells start their event whatever the party rides (`step_riding`).
 - **Inns (AD):** price, question, yes/no and "not enough gil" are one offer on the remaster's gil window. The 50,000 gil offer of
   Bal Castle's timer guard is in the legacy base only.

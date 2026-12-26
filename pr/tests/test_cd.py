@@ -166,9 +166,10 @@ class CdDialogue(unittest.TestCase):
     def test_a_base_drops_a_renamed_line(self):
         """RPGe's sentence with a name changed isn't Career Day's line; a line it wrote is."""
         import cd_basedata
+        import ff5_basedata
         from unittest import mock
         same = cd_basedata.not_ours(cd_seed.WEBSITE_BASE)
-        with mock.patch.object(cd_basedata, "shown", lambda key, raw: raw.decode()):
+        with mock.patch.object(ff5_basedata, "shown", lambda key, raw: raw.decode()):
             self.assertTrue(same("dlg_en:412", b"No one goes near the Worus Tower!", b"No one goes near the Walse Tower!"))
             self.assertTrue(same("dlg_en:748", b"Stay but one minute!", b"Welcome!"))        # told in our words
             self.assertFalse(same("dlg_en:1195", b"The door is locked tight.", b"Steamship Key required."))
