@@ -64,7 +64,7 @@ namespace CareerDay
             }
             if (FlagDefs != null)
             {
-                Screen = new CdScreen { Defs = FlagDefs, Lib = CdSeeds.Lib, Gen = CdSeeds.Gen, ModOn = () => true };
+                Screen = new CdScreen { Defs = FlagDefs, Lib = CdSeeds.Lib, Gen = CdSeeds.Gen, ModOn = () => true, Timer = CdRun.Timer };
                 PadInput.Tag = "[cd]";
                 PadInput.Patch(harmony);
                 TitleMenuEntry.Label = "Career Day";
@@ -72,13 +72,15 @@ namespace CareerDay
                 TitleMenuEntry.Open = () => Screen.Show(true);
                 TitleMenuEntry.Chosen = id =>
                 {
+                    CdRun.Timer.Chosen(id);
                     if (id == Last.Defaine.TitleCommandId.NewGame && CdSeeds.RestartNeeded)
                         Kit.Warn($"[cd] New Game with seed {CdSeeds.Started} still running; seed {CdSeeds.Installed} needs a restart");
                     if (id == Last.Defaine.TitleCommandId.NewGame && CdSeeds.Updating)
                         Kit.Warn($"[cd] New Game while seed {CdSeeds.Installed}'s port is still being updated: it plays the older port");
                 };
                 TitleMenuEntry.Patch(harmony);
-                // Track in the field menu: the seed's key items, locks, worlds and checks (the kit's PortTrack pages)
+                CdRun.Init(harmony, Config, folder);   // the run timer, tracker, summary, soft reset and practice mode
+                // Track in the field menu: the seed's key items, locks, worlds and checks (the kit's PortTrack pages), and the run's
                 FieldMenuEntry.Tag = "[cd]";
                 FieldMenuEntry.Add(harmony, "Track", OpenTrack, () => PrKit.Events.SnesEventHost.Hosting);
             }
@@ -99,12 +101,13 @@ namespace CareerDay
             AddComponent<CareerDayRunner>();
         }
 
-        // the Track pages: the kit's (Progress, Key Items, Worlds, Checks), then the seed in play
+        // the Track pages: the kit's (Progress, Key Items, Worlds, Checks), then the seed in play, then the run's (CdRun)
         internal static void OpenTrack()
         {
             var pages = TrackPages.Port();
             if (CdRoom.Active) pages.Add(CdScreen.RoomTrack());
             pages.Add(TrackPages.Seed(CdSeeds.Lib));
+            pages.AddRange(CdRun.Pages.All());
             Screen.ShowPages("Career Day: Track", pages);
         }
     }
@@ -121,6 +124,7 @@ namespace CareerDay
             {
                 Plugin.Features?.Update();
                 CdSeeds.Update();
+                if (Plugin.Screen != null) CdRun.Update();
                 if (Plugin.Screen != null && Plugin.Screen.Active) { Plugin.Screen.Poll(); Plugin.Screen.PollJoin(); Plugin.Screen.Update(); }
                 CdRoom.Update();
                 CdHarness.Update();

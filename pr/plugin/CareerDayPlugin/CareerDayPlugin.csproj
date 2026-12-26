@@ -15,5 +15,6 @@
   <Import Project="$(KitProps)" />
   <ItemGroup>
     <None Include="cd_flags.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="cd_run.json" CopyToOutputDirectory="PreserveNewest" />   <!-- the run tools' bosses and practice places (CdRun.cs) -->
   </ItemGroup>
 </Project>
