@@ -964,6 +964,10 @@ for an option in neither.
 - **Four Job Mode's menu lock** (`4_job_lock.asm`): with four different jobs, the main menu stays open, with the error sound, while four are
   in the party and two of them share a job. The Tent, the Cottage, the WarpShard and Teleport are refused then too. The seed's port asks
   for it (`cd_options.port_settings`: `"jobs": "one_each"`), the kit does it (`PrKit/Ff5/OneEachJobs`, harness `jobrule`).
+- **Teleport** froze the game in world 1 up to 0.1.19: the remaster's spell reads its way back from points it only put beside
+  the doors of worlds 2 and 3. The kit now keeps the spot the party left the world from, as the SNES game does (`$0AF5`), in
+  the save (`PrKit/Events/WorldReturn`, harness `worldreturn`). In a save made inside a dungeon by an older version the spell
+  is refused, without costing MP, until the party has been on a world map again.
 - **Base data:** `cd_basedata.py build` and `check` for the website base add three seeds of their own (`OPTION_SEEDS`)
   that turn on every option the porter handles differently. Such options read bytes the default seeds never do.
 - **Start:** the SNES party starts with 500 gil, three Potions and the WarpShard (measured on the SNES base after the
