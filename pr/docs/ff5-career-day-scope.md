@@ -338,11 +338,15 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
 - **The hints.** With Hints on the generator writes fifteen lines over those of the people in its `hint_npc.csv`. `cd_checks.json` "hints"
   lists them by dialogue line (two of them have two such lines, one has three), with who they are and their SNES map; the porter adds what
   this seed has each say (track.json "hints"). A test compares them with every line of a seed that begins as a hint does.
-- **Heard** means the event VM showed one of those lines (`SnesEventVm.Said`). The hint's number goes into the same sidecar as the checks
-  taken ("heard"), so it is saved, loaded and dropped with that seed's own saves. Until then the page tells only how many there are.
-- **All fifteen can be heard.** Fourteen of the people had an object in the remaster's rooms. Tycoon's chancellor had none: he comes
-  to the SNES throne room (map 76) once his gift is taken, and the remaster's has nobody there. The port gives him one of its own
-  (`must_hear` in the kit's `ff5_events.py`: an NPC with a hint to tell whom no room of the map has an object for).
+- **Heard** means the player was shown one of those lines: by the event VM (`SnesEventVm.Said`), or by the remaster's own people and
+  scripts. The mod didn't change some rooms, so their people stay the remaster's, and the port puts the mod's line on their message. Seven
+  of the fifteen speak that way: Walse, Surgate, Regole, Moore, the two in the Phantom Village's pub, and Kelger in one scene. track.json
+  names those messages ("keys"), and `PortTrack` listens where the game shows one. The first in-game run missed exactly these.
+- The hint's number goes into the same sidecar as the checks taken ("heard"), so it is saved, loaded and dropped with that seed's own
+  saves. Until then the page tells only how many there are.
+- **All fifteen can be heard.** Tycoon's chancellor had nobody to stand for him: he comes to the SNES throne room (map 76) once his gift is
+  taken, and the remaster's has no one there. The port gives him an object of its own (`must_hear` in the kit's `ff5_events.py`: an NPC
+  with a hint to tell whom no room of the map has an object for). A test finds a speaker for each of the fifteen.
 - A seed without hints has none in track.json, and Track has no Hints page.
 
 ### Archipelago (2026-12-26)
