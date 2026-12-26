@@ -1012,6 +1012,11 @@ Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/Bat
   with Galuf still in the party; the ending's "Krile joins" then finds no free place, and the first picture never came up. Galuf stands in for her, in the battle and on the card.
 - **Testing:** `snesev walk start last 569 1 509 c30,18 secs=5400 fight=own` steps on the fight's cell and leaves the
   monsters their own HP (other walks set them to 1 HP). `keepalive fit` keeps the test's party on its feet.
+- **A known log line:** when the button is pressed during a scene, the remaster's own check for something to talk to
+  (`FieldPlayerKeyController.OnKeyDown`) can log a NullReferenceException. It asks each figure for its data, and the
+  remaster's own party figures (`ResidentPartyEntity`, the ones a scene sets walking) have none. The kit makes no such
+  figure. The press then does nothing, and the buttons work again after the scene (2026-12-26, on SNES maps 414 and 509).
+  The release gate accepts exactly this error, in the two cases that press the button during a scene.
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
