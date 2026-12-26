@@ -316,6 +316,35 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
 - **For other readers** (`PrKit/Events/PortChecks.cs`): `Name`, `Taken`, `MayShowReward` are separate; `PortTrack.CheckTaken` fires as
   a check is taken.
 
+### Track says which checks are in reach (2026-12-26, port version 14)
+
+- **Whose rules.** The generator only places key items at 38 boss slots, and its `rewards.json` says what each takes, with a column per
+  world lock. `tools/cd_track.py` reads that table for the seed's lock: the column without a lock is what the place takes, the rest is
+  what its world takes. A slot the same event gives goes by the boss's rule (13 more).
+- **What we add,** each with its reason in `cd_checks.json` and a test: crystals that lie past a boss with a rule ("behind", 19), and
+  the twelve sealed weapons ("shares": the event code gives three picks for each Tablet laid down).
+- **28 of 110 slots have no rule** (songs, townspeople's gifts, hidden rooms). Track says "no rule" and in which worlds the place is,
+  and "needs ..." only when all of those are shut. Nothing is guessed from the map.
+- **Worlds.** Open is the story bit itself (0x2D8 World 2, 0x2DA World 3), which the opening clears by the seed's lock, Adamantite sets
+  and beating Exdeath in World 2 sets. With "End on Exdeath 1" and a lock, World 3 "stays shut".
+- **Key items** count by their own story bit (it stays when a Tablet is used up; it is all "Start with key items" sets) or by the item
+  itself. Tablets given at the start count as held, and the slots that give them are no checks.
+- **Places.** A check's place now follows the events a trigger calls, not only the trigger's own: 35 of 110 had none ("Elsewhere"), now
+  all have one. Three are named by hand ("places"), where the remaster's room belongs to another area.
+- **For other readers:** `PortChecks.WayTo(check)` answers Open, Blocked (with what is missing) or Unknown.
+
+### Track keeps the hints heard (2026-12-26, port version 15)
+
+- **The hints.** With Hints on the generator writes fifteen lines over those of the people in its `hint_npc.csv`. `cd_checks.json` "hints"
+  lists them by dialogue line (two of them have two such lines, one has three), with who they are and their SNES map; the porter adds what
+  this seed has each say (track.json "hints"). A test compares them with every line of a seed that begins as a hint does.
+- **Heard** means the event VM showed one of those lines (`SnesEventVm.Said`). The hint's number goes into the same sidecar as the checks
+  taken ("heard"), so it is saved, loaded and dropped with that seed's own saves. Until then the page tells only how many there are.
+- **All fifteen can be heard.** Fourteen of the people had an object in the remaster's rooms. Tycoon's chancellor had none: he comes
+  to the SNES throne room (map 76) once his gift is taken, and the remaster's has nobody there. The port gives him one of its own
+  (`must_hear` in the kit's `ff5_events.py`: an NPC with a hint to tell whom no room of the map has an object for).
+- A seed without hints has none in track.json, and Track has no Hints page.
+
 ### Archipelago (2026-12-26)
 
 The multiworld's world is a community one for the SNES game (junglechief87/arch_ffvcd 83.3, game name `Final Fantasy V
