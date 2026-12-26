@@ -1043,7 +1043,9 @@ Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/Bat
   pictures, the clear save, the title. Before, the event ended with the party standing on a map.
 - **The closing pictures** take Krile, Faris, Lenna and Bartz one by one, each with a battle and a record card. Up to
   0.1.20 most games ended with Galuf still in the party; the ending's "Krile joins" then found no free place, and the first
-  picture never came up. Galuf stands in for her, in the battle and on the card: still so for a game that ends without her.
+  picture never came up, until Galuf stood in for her in the battle and on the card. Seeds made with the kit's own party
+  changes ("Party changes") turn Galuf into Krile there, as the SNES does, so the picture and the card are hers whoever
+  arrived. Played to the end on 2026-12-26 from a party with Galuf and from one with Krile. The stand-in stays for older seeds.
 - **Testing:** `snesev walk start last 569 1 509 c30,18 secs=5400 fight=own` steps on the fight's cell and leaves the
   monsters their own HP (other walks set them to 1 HP). `keepalive fit` keeps the test's party on its feet.
 - **A known log line:** when the button is pressed during a scene, the remaster's own check for something to talk to
