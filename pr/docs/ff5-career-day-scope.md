@@ -747,6 +747,12 @@ What it found on the seed set, all fixed in the kit:
 - **People an event sent off** stay off until the room loads again (the wolf of Quelb, the gate guards of Bal):
   `SnesEventRouter.SentOff`.
 
+Played in the game on 2026-12-26 (web-12345, the events started from New Game's state): the ship, chocobo, black chocobo,
+hiryuu, submarine and both airships carry the party after their scenes (events 122, 170, 192, 199, 251, 690, 740, 1094, 1229,
+1230, 1349, 1718, 1761, 1842, 1851); the hiryuu, black chocobo and third world's airship also fly, and that airship lands. A
+scene that takes the party into a room leaves the vehicle behind (860, 1090). Not played: Boko (row 3), and the Guardian Tree
+or the Fork Tower as part of a whole game.
+
 ### Shops, vehicles and key items (2026-12-11)
 
 - **Shops.** A1 `<shop>` -> `SysCall "KIT:shop <PR product group>"` (the idmap's group for that SNES shop; its stock
