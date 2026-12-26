@@ -13,6 +13,7 @@ namespace CareerDay
     //   cd                        the generator, the seed library, the installed seed and the event host
     //   cdgen SEED [FLAGS...]     make a seed in game (answers at once; FLAGS: the screen's flag string, default
     //                             the website's) and install it as the screen does; `cd` reports it made or the error
+    //   cdroom ...                an Archipelago room (CdRoomHarness.cs)
     static class CdHarness
     {
         static readonly HarnessSeedGen Maker = new HarnessSeedGen
@@ -28,6 +29,7 @@ namespace CareerDay
                 "pad: the gamepad focus setting (kit PadFocus) and whether the installed seed still has a map_script folder");
             Harness.Register("track", Track, "track [open|text|close|menu]: the Track pages (open: as the field menu's pick; text: each page's rows, dim ones marked -)");
             Harness.Register("cdgen", Gen, "cdgen SEED [FLAGS...]: make a Career Day seed in game and install it (answers at once); `cd` reports it");
+            CdRoomHarness.Register();
             Harness.Register("cdbgm", Bgm, "cdbgm [volume]: the playing track and mixer volume, optionally set the test mixer's gain");
         }
 

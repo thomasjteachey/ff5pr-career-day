@@ -4,6 +4,7 @@
     <AssemblyName>CareerDay.PR</AssemblyName>
     <RootNamespace>CareerDay</RootNamespace>
     <PrKitSeeds>true</PrKitSeeds>   <!-- the kit's seed system (PrKit/Seeds): flags, screen, generator, seed library -->
+    <PrKitMultiworld>true</PrKitMultiworld>   <!-- the kit's Archipelago client and session (PrKit/Multiworld): CdRoom.cs -->
   </PropertyGroup>
   <!-- the kit: plugin/PrKit/*.cs, the game's BepInEx + interop references (pr/MODDING.md); PrKit beside this plugin
        (the project), else in the kit/ submodule (the public repository) -->

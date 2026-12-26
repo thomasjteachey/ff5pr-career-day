@@ -92,6 +92,7 @@ namespace CareerDay
             for (int star = 2; star <= 10; star++)
                 PrKit.Events.RoomBackdrops.AddActor(harmony, 510, star, Path.Combine(backdrops, "snes_510_star.png"), 0.2f);
             CdComfort.Apply(harmony, Config);
+            CdRoom.Init(Config, harmony);
             CdHarness.Register();
             var (py, script, err) = CdSeeds.Gen.Resolve();
             Kit.Info($"[cd] Career Day {Version}: {FlagDefs?.Flags.Count ?? 0} options; generator: {err ?? $"{py} {script}"}");
@@ -102,6 +103,7 @@ namespace CareerDay
         internal static void OpenTrack()
         {
             var pages = TrackPages.Port();
+            if (CdRoom.Active) pages.Add(CdScreen.RoomTrack());
             pages.Add(TrackPages.Seed(CdSeeds.Lib));
             Screen.ShowPages("Career Day: Track", pages);
         }
@@ -119,7 +121,8 @@ namespace CareerDay
             {
                 Plugin.Features?.Update();
                 CdSeeds.Update();
-                if (Plugin.Screen != null && Plugin.Screen.Active) { Plugin.Screen.Poll(); Plugin.Screen.Update(); }
+                if (Plugin.Screen != null && Plugin.Screen.Active) { Plugin.Screen.Poll(); Plugin.Screen.PollJoin(); Plugin.Screen.Update(); }
+                CdRoom.Update();
                 CdHarness.Update();
             }
             catch (Exception e) { Hooks.WarnOnce("cd-update", e); }

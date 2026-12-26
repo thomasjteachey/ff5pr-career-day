@@ -21,6 +21,7 @@ namespace CareerDay
         public sealed class Seed : SeedInfo
         {
             public string Port = "port";                  // the port's folder, in the seed's folder
+            public string Room = "";                      // the slot it was made for in an Archipelago room
         }
 
         internal static readonly SeedGenerator Gen = new SeedGenerator
@@ -110,6 +111,7 @@ namespace CareerDay
             var s = new Seed { Id = id, Dir = dir };
             SeedLibrary.ReadCommon(s, r);
             if (r.TryGetProperty("port", out var p) && p.ValueKind == JsonValueKind.String) s.Port = p.GetString();
+            if (r.TryGetProperty("archipelago", out var room) && room.TryGetProperty("slot", out var slot)) s.Room = slot.GetString();
             return Directory.Exists(Path.Combine(dir, s.Port)) ? s : null;   // a seed without its port can't be played
         }
 

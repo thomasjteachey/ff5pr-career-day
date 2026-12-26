@@ -200,19 +200,24 @@ def declared(ids):
     return [{"id": i, "data": by_id[i]["pr"]["data"]} for i in ids]
 
 
-def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options=None, done=None):
+def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options=None, done=None, room=None):
+    import cd_room
     import port_ff5 as PF
     if os.path.isdir(out):
         shutil.rmtree(out)
     ask = cd_options.port_settings(options or {})
     p = PF.Port(mod, name, van, out=out, combat=ask["combat"], atb=ask["atb"],
-                declared=declared(cd_options.patches(options or {})))
+                declared=declared(cd_options.patches(options or {})), others=cd_room.others(room) if room else None)
     p.combat_settings = ask["settings"]
     p.cleared_lines = tuple(cleared_dialogue)
     p.line_texts = line_texts(profile)
     p.check_names, p.check_copies = checks()
     p.log = lambda *a, **k: None
+    if room:
+        cd_room.before_port(room, p)
     p.run()
+    if room:
+        cd_room.write_room(room, out)
     if done:
         done(p)
     with open(os.path.join(out, "cd_port_version.txt"), "w", encoding="ascii") as f:
@@ -333,9 +338,10 @@ def verify(profile):
                          f"--profile {profile} (a line that changes what RPGe's means: data/cd_dialogue.json)")
 
 
-def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None, done=None):
+def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None, done=None, room=None):
     """A seed's port with no ROM: the data file's images and facts, the seed's patch on its base image. options: the
-    seed's (cd_seed.json's). done(port): called with the porter once it ran."""
+    seed's (cd_seed.json's). done(port): called with the porter once it ran. room: the multiworld slot it is a seed of
+    (cd_room.Room)."""
     import snes_asm
     import snes_rip as R
     path, assets = _data_paths(profile)
@@ -354,7 +360,7 @@ def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None, done=Non
             # a line the seed deleted (its terminator over the line) reads as unchanged on the base: it shows blank
             cleared = [int(k.split(":")[1]) for k in BD.blanked(records, kept, patch.written(), FB.shown)
                        if k.startswith("dlg_en:")]
-            return _port(mod, name, images["vanilla"], out, cleared, profile, options, done)
+            return _port(mod, name, images["vanilla"], out, cleared, profile, options, done, room)
     finally:
         BD.off()
         R.set_assets("ff5", None)

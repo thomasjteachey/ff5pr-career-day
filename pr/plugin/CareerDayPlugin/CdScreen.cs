@@ -4,7 +4,7 @@ namespace CareerDay
 {
     // The Career Day screen: the kit's options screen with Career Day's options (cd_flags.json: tools/cd_flags_export.py,
     // the website's options supported by the port). A seed is any text, as on the website.
-    sealed class CdScreen : SeedScreen
+    sealed partial class CdScreen : SeedScreen
     {
         public CdScreen()
         {
@@ -22,6 +22,8 @@ namespace CareerDay
         public override string PortNote => "Options marked * work partly in the Pixel Remaster port so far. Every option still goes into Career Day's own seed.";
         public override string RandomSeed() => new System.Random().Next(1, 1_000_000_000).ToString();
         public override bool LooksLikeFlags(string text) => text.Contains(":") || text.Contains("_");
+
+        protected override string SeedLabel(SeedInfo s) => s is CdSeeds.Seed { Room: not "" } r ? $"Archipelago: {r.Room}" : base.SeedLabel(s);
 
         protected override void OnActiveSeed(SeedInfo seed)
         {
