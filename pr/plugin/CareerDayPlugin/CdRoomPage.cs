@@ -45,7 +45,7 @@ namespace CareerDay
                 new Row
                 {
                     Label = "Join from room link", Disabled = !idle,
-                    Value = join.Running ? join.Status + "..." : making != null ? $"making the seed... {Gen.Status}" : "",
+                    Value = join.Running ? join.Status + "..." : making != null ? "making the seed..." : "",
                     Help = !title ? notHere : "Paste the archipelago.gg room link (Ctrl+V) and confirm: your slot's seed is made and installed, and the game connects. " +
                         "The room decides its places, starting jobs, world lock and goal; every other option is this screen's. A room with a password: enter it below first.",
                     Activate = () => StartEdit("ap_link", CdRoom.Link),
