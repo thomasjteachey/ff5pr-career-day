@@ -180,7 +180,7 @@ namespace CareerDay
 
         static void Won(string how)
         {
-            if (Room.GoalDone) return;
+            if (Room.GoalDone || CdRun.Practice.On) return;     // a practice run wins nothing
             Room.Goal();
             Log("Goal reached: " + how);
             Kit.Info("[ap] goal: " + how);

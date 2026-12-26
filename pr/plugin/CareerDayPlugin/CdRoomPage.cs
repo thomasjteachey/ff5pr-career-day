@@ -148,8 +148,8 @@ namespace CareerDay
         // each frame: a join that ended -> its seed made (or found again), installed, and connected
         public void PollJoin()
         {
-            // the generator gave up, or the game left the title meanwhile (Poll said so): its result was taken a frame ago
-            if (making != null && !Gen.Running) { if (stopped++ > 1) { making = null; JoinState = "error: " + Lately; } }
+            // no seed came of it (Poll said why): its result was taken a frame ago
+            if (making != null && !Gen.Running) { if (stopped++ > 1) { making = null; JoinState = "error: " + LastSaid; } }
             else stopped = 0;
             if (!join.Take(out var joined, out var error))
             {
@@ -179,7 +179,6 @@ namespace CareerDay
             catch (Exception e) { Told("error: " + e.Message, "Couldn't join the room: " + e.Message); }
         }
         int stopped;
-        string Lately => Gen.Log.Split('\n').LastOrDefault() ?? "";
 
         protected override void SeedMade(SeedInfo s)
         {

@@ -53,6 +53,7 @@ options (experience, battle speed, names, combat rules and so on) are yours: set
 - **Places the story closes** (the Tower of Walse, Castle Karnak and others) are sent when they close, so nobody waits for them.
 - **Later sessions** connect when you load or start a game on that seed. The room's port may change; the mod looks it up
   by the link. The password is never saved: type it again after a restart.
+- **A practice run** (Track > Practice) still sends its checks, but never reports the goal.
 
 ## How it works
 
