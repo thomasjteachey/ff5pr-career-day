@@ -36,6 +36,6 @@
   "C2F012": {"status": "ported", "what": "ability and crystal shops sell abilities and jobs (shop award)", "by": "event_vm.json#ability_shops"},
   "C2F05B": {"status": "ported", "what": "a shop skips rewards the party already owns", "by": "event_vm.json#ability_shops"},
   "C2F12B": {"status": "ported", "what": "the shop list for ability and crystal shops (ShopHook)", "by": "event_vm.json#ability_shops"},
-  "C2F2BF": {"status": "ported", "what": "magic and ability shop prices from the mod's tables (ReindexShop)", "by": "event_vm.json#ability_shops"}
+  "C2F2BF": {"status": "partly", "what": "magic and ability shop prices from the mod's tables (ReindexShop)", "reason": "ability shops charge the mod's prices; magic shops don't yet, so many spells have the wrong price and some cost nothing"}
  }
 }
