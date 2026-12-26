@@ -162,7 +162,8 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 11: event battles fight the mod's own enemy groups (nearly every boss was another); the remaster's scenes, rewards
 #     and people a mod cut are gone from its scripts; every reachable trigger, map, song, sound, line, event command
 #     and start item is ported (kit PR 181).
-PORT_VERSION = "11"
+# 12: a magic shop asks Career Day's prices, and Four Job Mode keeps the menu open while two share a job.
+PORT_VERSION = "12"
 
 
 def line_texts(profile):

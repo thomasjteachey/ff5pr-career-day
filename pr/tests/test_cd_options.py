@@ -86,6 +86,10 @@ class Options(unittest.TestCase):
         self.assertEqual(told["settings"], {
             "rewards": {"experience": {"times": 4, "max": 65535}, "ability_points": {"times": 4, "max": 255}},
             "encounters": "every_step", "battle_speed": 4})
+        # the menu lock comes with four different jobs, as in Career Day's own base (4_job_lock.asm)
+        four = {**O.DEFAULTS, "fjf": True}
+        self.assertEqual([O.port_settings({**four, **more})["settings"].get("jobs") for more in ({}, {"fjf_num_jobs": 3}, {"fjf": False})],
+                         ["one_each", None, None])
         # a seed saved before the options were: their defaults
         self.assertEqual(O.port_settings({}), same)
         self.assertEqual(O.patches(O.DEFAULTS), [])

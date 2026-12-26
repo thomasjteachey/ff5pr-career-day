@@ -98,7 +98,7 @@
     },
     "evidence": "pr/docs/ff5-career-day-scope.md 'Seed options'"
    },
-   "notes": "Assembled with !fourjobmode = 1, the starting jobs command (EC) opens four jobs from (job, spell) pairs at $E79F00, one per party member; without it, the first pair's job for everyone. A seed's port names this patch from its options, since the shipped base has the website's defaults. The menu lock that comes with four different jobs (4_job_lock.asm) isn't ported."
+   "notes": "Assembled with !fourjobmode = 1, the starting jobs command (EC) opens four jobs from (job, spell) pairs at $E79F00, one per party member; without it, the first pair's job for everyone. A seed's port names this patch from its options, since the shipped base has the website's defaults. The menu lock that comes with four different jobs (4_job_lock.asm) is the port's setting \"jobs\": \"one_each\" (cd_options.port_settings, kit Ff5/OneEachJobs)."
   },
   {
    "id": "careerday/warp-flags",

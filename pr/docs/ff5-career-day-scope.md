@@ -961,7 +961,9 @@ for an option in neither.
   65,535, ABP x1/2/4 up to 255 (the SNES counters' sizes), a battle at every step, a new game's battle speed.
 - **Upstream bug:** the pinned generator crashes with any free tablet (its `Reward` lost an argument its caller still
   passes), so the website makes no such seed. `cd_seed._reward` takes the argument again.
-- **Four Job Mode's menu lock** (every job in use before the menu closes, `4_job_lock.asm`) isn't ported; the help says so.
+- **Four Job Mode's menu lock** (`4_job_lock.asm`): with four different jobs, the main menu stays open, with the error sound, while four are
+  in the party and two of them share a job. The Tent, the Cottage, the WarpShard and Teleport are refused then too. The seed's port asks
+  for it (`cd_options.port_settings`: `"jobs": "one_each"`), the kit does it (`PrKit/Ff5/OneEachJobs`, harness `jobrule`).
 - **Base data:** `cd_basedata.py build` and `check` for the website base add three seeds of their own (`OPTION_SEEDS`)
   that turn on every option the porter handles differently. Such options read bytes the default seeds never do.
 - **Start:** the SNES party starts with 500 gil, three Potions and the WarpShard (measured on the SNES base after the
@@ -1085,10 +1087,9 @@ for its own check:
   the other `0.0`. Merging them changes port files, so do it with a port version bump. `ai_compile.mn` and
   `port_merchants.op` (FF VI) are further copies.
 
-## Magic shop prices (found 2026-12-26, open)
+## Magic shop prices (fixed 2026-12-26, port version 12)
 
 `ReindexShop` (`$C2/F2BF`) reads a magic shop's prices from the mod's own table at `$F80000`, and an ability shop's from
-`$F80200`. The port reads only the second one: spells keep the vanilla price of their row. On seed 20261213, 69 of the 89
-spells for sale cost the wrong amount and 44 of them nothing. The fix: `ff5_mod_code.ability_shops` reads the first table
-too, and `port_ff5.port_spells` writes the ability rows' `buy`. It is a new recorded fact, so both `cd_base*.bin` have to be
-built again, with a port version bump.
+`$F80200`. Up to 0.1.19 the port read only the second one: on seed 20261213, 69 of the 89 spells for sale cost the wrong
+amount and 44 of them nothing (the remaster never sells spellblade, blue magic, summons or songs). Now
+`ff5_mod_code.spell_prices` finds the first table and `port_ff5.port_spell_prices` writes the ability rows' `buy`.
