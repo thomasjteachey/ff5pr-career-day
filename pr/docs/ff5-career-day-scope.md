@@ -741,8 +741,8 @@ What it found on the seed set, all fixed in the kit:
 - **Leaving a place by a scene while riding**: the party gets off first and the vehicle leaves the map, as the SNES hides
   the one ridden (the package's `ride_off`, `ff5_events.ride_off`).
 - **D2** takes the vehicle's other rows off the maps first, so no second airship is left standing.
-- **Krile (B7 04, B7 84)** stands in Galuf's slot on the SNES. She now takes his place when she joins (a full party had no
-  room for her: the Guardian Tree), and "Krile leaves" takes out whichever of the two is there (Fork Tower's two halves).
+- **Krile (B7 04, B7 84)** stands in Galuf's slot on the SNES. A party that joins her or sends her off now ends as the SNES's
+  does (a full party had no room for her: the Guardian Tree; the Fork Tower's two halves); how: "Party changes" below.
 - **The party after BF 08** (the teleport onto the airship) is drawn again.
 - **People an event sent off** stay off until the room loads again (the wolf of Quelb, the gate guards of Bal):
   `SnesEventRouter.SentOff`.
