@@ -56,37 +56,20 @@ SEEDS = [
     {"name": "legacy-31337", "seed": "31337", "legacy": True},
 ]
 
+PORT_NAME = "CdAudit"      # the mod name the audited ports carry
+
 
 def make(spec, dest):
     """One seed: the generator's patch and spoiler, the ROM-free port, and what the porter knew about its rewards
     (port_report.json: the report, each reward slot's address, events and reward, each key item's flags)."""
     import cd_seed
-    import ff5_events as EV
-    import port_ff5 as PF
     o = dict(cd_seed.LEGACY_DEFAULTS) if spec.get("legacy") else cd_seed.options_from(spec.get("set"))
     patch, spoiler, info = cd_seed.generate(spec["seed"], o, base=cd_seed.LEGACY_BASE if spec.get("legacy") else
                                             cd_seed.WEBSITE_BASE)
     asm = cd_seed.write_seed(dest, patch, spoiler, info)
     kept = {}
-    real = PF.Port.run
-
-    def run(self, *a, **k):
-        rep = real(self, *a, **k)
-        rw = self.mod_rewards()
-        slots = []
-        for s in rw["slots"]:
-            at = s["address"] & 0x3FFFFF
-            kind, value = self.reward_of(self.mod.data[at], self.mod.data[at + 1])
-            slots.append({"n": s["n"], "address": s["address"], "events": s.get("events", []),
-                          "original": s.get("original"), "type": self.mod.data[at], "id": self.mod.data[at + 1],
-                          "kind": kind, "value": value,
-                          "chain": self.chain_of(kind, value) if kind in self.progression else None})
-        keys = {str(k): {"name": d.get("name"), "bits": EV.ram_bits(*d["bit"]) if d.get("bit") else []}
-                for k, d in rw["key_items"].items()}
-        kept.update(report=rep, slots=slots, key_items=keys)
-        return rep
-    PF.Port.run = run
-    cd_basedata.port_romfree(asm, "CdAudit", os.path.join(dest, "port"), profile=info["base"], options=o)
+    cd_basedata.port_romfree(asm, PORT_NAME, os.path.join(dest, "port"), profile=info["base"], options=o,
+                             done=lambda port: kept.update(port.seed_report()))
     with open(os.path.join(dest, "port_report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(kept, f, indent=0, default=str)
     with open(os.path.join(dest, "cd_seed.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -188,6 +171,7 @@ PROFILE = gate.Profile(
 # the report, one it confirmed is high with what was seen.
 EVIDENCE = os.path.join(PR, "data", "audit", "walker.json")
 PROFILE.after = walker.after(EVIDENCE)
+PROFILE.port_name = PORT_NAME
 
 
 def walk(argv):

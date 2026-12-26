@@ -969,7 +969,8 @@ for an option in neither.
 ### Event commands and field hooks (2026-12-24)
 
 Kit side: the `event-commands` branch (VM, host, porter readers); here: the hook list, the route test, the batch
-`cd-event-commands` (workshop `build/batches`). Not yet played in the game: the test machines were off the network.
+`cd-event-commands` (workshop `build/batches`). Played on the laptop on 2026-12-26: inns (yes, no, too little gil, the
+window), the name check, vehicles, submarine, clock, sword award, rift cell and game over.
 
 - **Count** (seed 12345, website base): of the events a player can reach, 337 commands had no primitive or no host case;
   now none is without one, a PR command or a listed reason. What is left is pictures only (party figures, circle masks,
@@ -979,6 +980,9 @@ Kit side: the `event-commands` branch (VM, host, porter readers); here: the hook
 - **ED:** each vehicle write carries its flag test (`when`). World 2's star puts the submarine at (172,165) and the hiryuu at (173,165).
 - **Added cells (`XYCoordinateHook`):** eight cells start a case list of their own (`added_triggers`): the submarine's shrine
   under world 2, the three rifts, the Castle. The hooks' flags go with the case list.
+- **Objects without an id:** the rift before the door on SNES map 479 never started: the porter had tied it to the door's
+  opening, which the remaster gives no entity id. Now such a trigger goes by its cell (also the step on map 338), and doors and
+  scripted objects without an id go by theirs (the doors of map 207, the healing pot of map 467).
 - **Torna Canal (`CanalAccessFix`):** the canal's cells start their event whatever the party rides (`step_riding`).
 - **Inns (AD):** price, question, yes/no and "not enough gil" are one offer on the remaster's gil window. The 50,000 gil offer of
   Bal Castle's timer guard is in the legacy base only.
@@ -988,6 +992,22 @@ Kit side: the `event-commands` branch (VM, host, porter readers); here: the hook
 - **Sword award:** nothing to port. The remaster sells no sword spell: learning the black magic spell brings it.
 - **Left:** EC uses the Pixel Remaster's job stats (the combat rule); two warps of event 208 have no arrival in the remaster;
   the moogle suit's slot on SNES map 262 is unanswered.
+
+### The last fight and the ending (2026-12-26)
+
+Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/BattleForms.cs`, `Ff5/EndingCards.cs`, `PartyStandIns.cs`).
+
+- **Which party:** the last fight (event 1924, SNES formation 495) is the remaster's party 504: Exdeath, then Neo Exdeath
+  (party 608) by its own battle script. Up to 0.1.18 the port took party 496.
+- **Forms that come later:** an SNES formation can hide monsters until another one falls. The port had put them all on the
+  field at once, and party 478 then never ended. Each form is a party of its own now, brought in by a battle script
+  (`KIT:next_form`); the portal boss (events 1468/1447, party 492: monsters 381, 382, 383) is one of these.
+- **The ending's end:** `B6 F0` (the credits) goes over to the remaster's own `sc_e_0162_47`: the staff roll, four closing
+  pictures, the clear save, the title. Before, the event ended with the party standing on a map.
+- **The closing pictures** take Krile, Faris, Lenna and Bartz one by one, each with a battle and a record card. Most games end
+  with Galuf still in the party; the ending's "Krile joins" then finds no free place, and the first picture never came up. Galuf stands in for her, in the battle and on the card.
+- **Testing:** `snesev walk start last 569 1 509 c30,18 secs=5400 fight=own` steps on the fight's cell and leaves the
+  monsters their own HP (other walks set them to 1 HP). `keepalive fit` keeps the test's party on its feet.
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
