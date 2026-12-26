@@ -17,10 +17,36 @@ On the title screen choose **Career Day**, pick options, make a seed and start a
 Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
 its saves.
 
+## Racing and practice
+
+All of this is in the field menu's **Track**, and its settings are in `BepInEx/config/prmod.cd.cfg`.
+
+- **Timer**: the run's load-free time (map and save loads don't count, so a PC and a Steam Deck race on equal terms). It
+  starts at a New Game, carries on across saves and restarts, and stops at the win that ends the game: Neo Exdeath, the portal
+  boss, or the first Exdeath in a seed made to end there. It splits on key items, bosses or checks, as you choose, and can
+  stand in the screen's corner.
+- **LiveSplit**: with its TCP server on (right-click > Control > Start TCP Server) the mod starts its timer at a New Game,
+  splits for you and sets its Game Time to the load-free time.
+- **Race a friend**: finish a seed and send your friend the file from `BepInEx/CareerDay/races`
+  (`career-day_<seed>_<time>.run.json`: the seed and your times, no rewards). They make the same seed with the same options,
+  put the file in their own `races` folder (or leave it in Downloads or on the Desktop) and pick it on this page. The timer in
+  the corner then shows how far ahead or behind they are at each split, and the summary compares the whole run. A file from
+  another seed, other options or another hash is refused with the reason.
+- **Summary**: bosses, key items, jobs and checks in the order done, battles and party KOs, Copy for Discord, and a
+  `run_summary.txt` in the seed's folder.
+- **Spoilers**: the seed's spoiler log, once the run is over. A seed made with **Race seed** has none.
+- **Practice**: warps to towns and dungeons and boss refights. It marks the run as practice.
+- **Tracker** for a stream: `BepInEx/CareerDay/tracker.json`, and with the web server on, `http://127.0.0.1:16840/tracker.json`
+  plus an overlay page for OBS at `/`. It lists key items, checks, bosses and jobs, and never what an untaken check holds.
+- **Soft reset**: hold L1+R1+Start+Select, or F8, for half a second to go back to the title screen.
+- **Seed of the day and of the week**, on the Career Day screen's first page: the website's options as a race seed, the same
+  for everyone who makes it. Compare the hash.
+
 ## How it works
 
 - `pr/plugin/CareerDayPlugin`: the BepInEx plugin (the in-game seed screen, the generator runner, the seed
-  library; the kit's SNES event VM, monster AI and battle hosts run the seed's port).
+  library; the kit's SNES event VM, monster AI and battle hosts run the seed's port). `CdRun.cs` says what counts in a run and
+  how a seed ends; `cd_run.json` lists the bosses and practice mode's places.
 - `pr/tools`: the generator, run in the game with a bundled Python: Career Day's own code (the
   `mods/career-day/source` submodule, untouched) makes a seed's patch, and the kit's FF V porter turns it into
   Pixel Remaster data with no ROM (`cd_basedata.py`: the bytes the porter reads, made once from the ROMs by the
