@@ -1,5 +1,6 @@
 """An Archipelago slot's seed (tools/cd_room.py): the room's placements in Career Day's places, what each item is given by, and
 the options the room decides. The slot is made up (ap_slot.py): no server, no ROM."""
+import glob
 import json
 import os
 import subprocess
@@ -191,6 +192,21 @@ class Ported(unittest.TestCase):
         self.assertNotIn("own", self.at(CHEST))
         self.assertTrue(self.at(0xC0FBF0)["own"] and self.at(0xC0FBF0)["by_plugin"] and self.at(0xC0FBF0)["bit"] == 0x179)
         self.assertNotIn("by_plugin", self.at(CHESTS[0]))
+
+    def test_a_chest_with_nothing_of_its_own_stays_open(self):
+        """Another player's item, an ability, a job: content 0, which the game can't name. TreasureBox with its line
+        would fail before the chest's flag is set."""
+        found = 0
+        for path in glob.glob(os.path.join(self.port, "**", "sc_prkit_*.json"), recursive=True):
+            with open(path, encoding="utf-8") as f:
+                ops = json.load(f)["Mnemonics"]
+            at = next((i for i, m in enumerate(ops) if m["mnemonic"] == "TreasureBox"), None)
+            if at is None:
+                continue
+            own_line = ops[at + 1]["mnemonic"] == "Tag"
+            found += own_line
+            self.assertEqual(ops[at]["operands"]["iValues"][2], 1 if own_line else 0, path)
+        self.assertGreater(found, 0)
 
     def test_the_port_made_again_is_the_same(self):
         import snes_basedata as BD
