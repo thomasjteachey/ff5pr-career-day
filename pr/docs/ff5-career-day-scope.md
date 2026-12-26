@@ -236,6 +236,7 @@ the Hydra, power 5 never landed: no cast either time). A vanilla proc weapon (24
 | **2026-12-13: + New Game at Career Day's start (M5 B5)** (kit PortStart + initialize_data from the port: the party starts on the world map by Tycoon and Career Day's intro event runs on the VM; same weights; install 3 x ~95%, events 20 x ~66%) | **~47%** (~58% of the PR-combat scope) |
 | **2026-12-13: + world travel (0.1.1)** (the WarpShard on a kit item-event hook; the warp area hosted with its stars; worlds 1-3 reached in game; same weights; events 20 x ~70%) | **~48%** (~59% of the PR-combat scope) |
 | **2026-12-18: re-measured at 0.1.15** (seed 12345 ported by main 165108a, kit ca1f6e3; same weights, engine and AI still 0 (the PR's combat). Data 20 x ~90%: 252 of 252 chests, 58 of 110 reward slots in PR scripts, 55 shops and 18 ability shops, 21 key items, the WarpShard; text 10 x ~63%: names, and 417 of the 566 lines the owned maps show (357 on the PR's keys, 60 the mod's own; 149 have none); events 20 x ~78%: 231 SNES maps on the VM, 1,552 routed triggers, 475 warps, 541 commands as PR ops, key item locks (5 of 8 spots block), EE/EF, the opening, native story flags and the scenes Career Day cuts; open: F2, ED's world 2 vehicles, 52 reward slots outside PR scripts, twin rooms not routed by story state (Tycoon's bit 0x2B); maps 10 x ~62%: PR maps of their own for SNES maps 13 and 510, 44 arrival points, no room for SNES map 83; menus 5 x ~30%: Track and the seed screen (Career Day's LR menu, re-equip and HP colour not ported); graphics and music 12 x ~25%: 11 of 22 songs and 7 of 20 sounds on PR ids, the warp area's backdrop; install 3 x 100%: seeds made in game, taken in live, re-ported in the background, the Deck's launcher. Code hooks: 15 ported, 4 partly, 14 not, as since 0.1.2) | **~54%** (~67% of the PR-combat scope) |
+| **2026-12-25: re-measured for 0.1.19** (seed 12345, website base, ported by the `cd-final` branches: Career Day 8b6bc8d, kit 485320b; same weights, engine and AI still 0. The counts are offline, by the audit's own reader; what was played in the game says so. Data 20 x ~98%: 252 of 252 chests, 110 of 110 reward slots given (63 in PR scripts, the rest by the mod's own events), 55 shops and 18 ability shops, 21 key items, the start's gil and items; two shop entries have no PR row (ability shop id 6, one ware of shop 27). Text 10 x ~98%: all 598 lines the owned maps show have their text (532 on the PR's keys, 66 of our own or the mod's); new key items and the mod's lines are English only. Events 20 x ~97%: 256 SNES maps on the VM, 2,509 routed triggers, 557 warps, 709 commands as PR ops; the 1,264 events a player can start hold 20,712 commands, of which 322 are left out with a reason (311 pictures only, 124 of them the party's figure) and 2 are warps of an event nothing starts; 566 triggers played in the game, 555 as on the SNES, the other 11 explained; all 10 key item locks with a trigger block. Maps 10 x ~98%: every map a player can get to has its room (one the mod owns has none, and no way leads there), 4 own maps, all but 1 warp on their SNES cell. Menus 5 x ~90%: Track, the seed screen with 42 of the website's 50 options and the port's 2, a save list per seed, kept equipment and Optimal's exclusions; Four Job Mode's menu lock is missing. Graphics and music 12 x ~62%: 23 of 23 songs and 21 of 21 sounds, each room its SNES map's song (half the weight, as in the row above); of the other half about a quarter, a judgment: the own maps' backdrops, but no job palettes and none of the 311 picture commands. Install 3 x 100%. Code hooks: 27 ported, 1 partly, 5 not, each with its reason) | **~74%** (~92% of the PR-combat scope) |
 | + FF V data reader and idmap (jobs, abilities, items, monsters, shops, names; reuses `snes_rip`, `snes_patch`, `snes_font`, `snes_pr_map`) | ~30–40% |
 | + FF V event dialect (the about 170 rewritten events, locks, warps) on the VM | ~55–65% |
 | ~~+ FF V battle-engine and AI dialects~~: out of scope, the port uses the PR's combat (user, 2026-12-11) | — |
@@ -254,7 +255,7 @@ ROM, then plays. Ordered by what blocks that. Done items name their proof.
 | B1 | Career Day's own generator makes a seed (no ROM, no asar, no pandas): `tools/cd_seed.py`, then the dev port of that seed | done 12-13: G1 golden 6/6, G2 0 errors; `cd-genseed@laptop` 17/17 PASS (ledger 01:38:51, `build/test_logs/20261213-013238_cd-genseed@laptop.json`; the chest-box case now picks a box the test party can hit) |
 | B2 | ROM-free seed port: the base's tables the porter reads, shipped as data (the `wc_base.bin` way), so a seed ports without a ROM; parity with the ROM port | done 12-13: `data/cd_base.bin` (`tools/cd_basedata.py`, kit `snes_basedata.py`), `cd_basedata.py check` 7/7 seeds = the ROM port file for file; golden 6/6 after (`build/golden/check_m5_b2.out`) |
 | B3 | The seed port runs in the game's embedded Python (kit `EmbeddedPython`; the porter's tools in the bundle); time on the Deck | done on the PC 12-13: `tools/cd_bundle.py --check`: the bundle's own Python, no ROM, seed + port 11.5 s, 363 files = the project's ROM port. Deck time not measured yet |
-| B4 | A Career Day player mod: plugin on the kit's seed screen (Career Day's options, the SNES ATB seed option, the combat-rules flag), generator job, the seed's port applied at new game; a `modkit.json` entry and zip (MIT notice, no ROM or PR files) | done 12-13, but for the ATB and combat-rules options: `plugin/CareerDayPlugin` (`kit.py new-mod`; the kit's seed screen with 17 of the website's options, `tools/cd_flags_export.py`; `cd_seed.py --flags`), the seed library installs a seed's port over the CareerDay Magicite folder, taken at the next start (event host and Magicite read at start; no live switch, no seed per save yet); `modkit.json` `cd`, zip 11 MB (no ROM, PR files or python.exe; MIT notice). Since 12-13 no ff5-disasm file ships: `data/cd_assets.json`, the port's own asset table (kit `snes_rip` `snes-asset-table-1`), replaces the 33 GPL-3 files, `cd_basedata.py check` still 7/7 byte-identical with a guard that refuses any disassembly file; the generator runs in the game's own Python (EmbeddedPython), so the zip has no python.exe (737 files). `cd-plugin@laptop` 3/3 PASS (ledger 01:50:16, `build/test_logs/20261213-014802_cd-plugin@laptop.json`): the zip's first start makes the game data, `cdgen` makes seed 20261213 in game in 16 s (same patch hash 552a28b2 as the PC), the next start hosts it |
+| B4 | A Career Day player mod: plugin on the kit's seed screen (Career Day's options, the SNES ATB seed option, the combat-rules flag), generator job, the seed's port applied at new game; a `modkit.json` entry and zip (MIT notice, no ROM or PR files) | done 12-13, but for the ATB and combat-rules options: `plugin/CareerDayPlugin` (`kit.py new-mod`; the kit's seed screen with 17 of the website's options (42 since 2026-12-24, and the port's ATB and combat rules: "Seed options" below), `tools/cd_flags_export.py`; `cd_seed.py --flags`), the seed library installs a seed's port over the CareerDay Magicite folder, taken at the next start (event host and Magicite read at start; no live switch then; since 0.1.7 a seed made at the title is taken in at once, and since 0.1.19 each seed has its own save list); `modkit.json` `cd`, zip 11 MB (no ROM, PR files or python.exe; MIT notice). Since 12-13 no ff5-disasm file ships: `data/cd_assets.json`, the port's own asset table (kit `snes_rip` `snes-asset-table-1`), replaces the 33 GPL-3 files, `cd_basedata.py check` still 7/7 byte-identical with a guard that refuses any disassembly file; the generator runs in the game's own Python (EmbeddedPython), so the zip has no python.exe (737 files). `cd-plugin@laptop` 3/3 PASS (ledger 01:50:16, `build/test_logs/20261213-014802_cd-plugin@laptop.json`): the zip's first start makes the game data, `cdgen` makes seed 20261213 in game in 16 s (same patch hash 552a28b2 as the PC), the next start hosts it |
 | B5 | New game into Career Day's start (its opening, starting crystal/jobs, open world) on the PR | done 12-13 on a shared kit hook (user's choice): the porter finds the event a mod's New Game runs when it differs from vanilla's (`snes_event_common.start`: event $10 calls Career Day's $26; its first warp: SNES map 0 -> PR map 1 point 22) and writes it as the package's `start` plus the port's own `initialize_data` rows (INT_START_MAP_ID / INT_MAP_POINTIN); kit `Events/PortStart` runs that event on the VM once the start map is up, dropping the PR's reserved opening script. `cd-plugin@laptop` 4/4 PASS (ledger 02:34, build 79f5082d27db): the party stands outside Tycoon on the world map, Career Day's four intro lines play, its flags/items/party are set. Golden: only ff5-careerday-seed changed (event_vm.json `start`, initialize_data.csv), re-recorded 12-13 with that reason (`build/golden/check_m5_b5.out`) |
 | B6 | Release batch `cd-*-gate` (generator -> seed -> new game -> the seed's formation sweep -> chests/shops/jobs) and a `cd` entry in `data/release_gates.json` | done 12-13: `build/batches/cd-0.1.0-gate.json` = cd-make (game data, a seed made in game), cd-play (hosted, New Game at the start) and a `smoke-cd` run on the installed seed (New Game start, two battles won, the menu): `cd-0.1.0-gate@laptop` 8/8 PASS (ledger 05:2x, build 90a87e93b4bc); `release_gate.py check --mod cd` PASS (gate + smoke; test_batch ledger lines now list their runs, so a gate batch's smoke run counts). Not in it yet: the seed's own formation sweep (the sweep pattern isn't required), chests/shops/jobs cases |
 | B7 | Public repo and GitHub pre-release | done 12-13 (user's OK): https://github.com/thomasjteachey/ff5pr-career-day (`tools/cd_publish.py`: MIT + NOTICE with Career Day's MIT notice and Studio Big Bridge's credit; submodules kit = ffpr-kit `cd-0.1.0-pin` (PRs #32 + #33 until they merge) and Career Day's source; no `cd_base.bin`), pre-release v0.1.0 https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.0 (`release_gate.py release --prerelease`, the zip gated as itself); no Nexus page |
@@ -272,7 +273,8 @@ What 0.1.2 adds (checklist B11-B13) and how. Kit side: ffpr-kit PR #36 (porter r
 
 - **Locks.** The hook replaces `$23`/`$26` (the trigger's condition range in the table at `$F04000`) when the map (`$0AD6`) and cell (`$0AD8`: x low, y high) match. The
   porter reads each block (CMP map, CMP cell, LDA #start / STA $23, LDA #end / STA $26) and gives the spot's trigger the mod's list. A lock only works where the PR
-  room has a trigger object on that cell (the router needs one): Steamship (210), Trench (414), Falls (422), Rift (476) and Torna Canal (40) do; 316, 387, 434 don't.
+  room has a trigger object on that cell (the router needs one): Steamship (210), Trench (414), Falls (422), Rift (476) and Torna Canal (40) do; since 2026-12-24 the port's own
+  step cells answer on 316, 387 and 434 too (B11).
 - **Shops.** PR shops sell contents, not abilities or jobs, so each reward is a stand-in item named after it. The swap happens when the shop closes (the next PR op
   after `KIT:shop`), so a headless test gives the stand-ins with `fixture give` and runs the shop's event with `kitshops off`.
 - **EE / EF.** Read as data, not code: their handlers are short procedures over RAM flags; `bit_commands` writes them as ordered cases. EF's map test uses the
@@ -293,7 +295,8 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
   reward slots by PR area with a done rule: job released / content owned / ability chain learned; world maps). Career Day adds a Seed page.
 - **Test.** `cd-track` in `build/batches/cd-0.1.3-gate.json`: `track menu` / `track open` / `track text`, the Red Mage slot's own event on
   the VM (089FD), the row dim after. Shots show the menu's Track entry only (harness-gaps 19: `shot` misses IMGUI).
-- **Open:** 48 of 109 checks have no place (their reward event is called from another event: "Elsewhere"); "Elsewhere" sorts first,
+- **Open:** 35 of 110 checks have no place (seed 12345, 2026-12-25; 48 of 109 at first): their reward event is called from
+  another event ("Elsewhere"). "Elsewhere" sorts first,
   not last (culture string order of "~": order by an empty-key flag instead); the CD golden case re-recorded for track.json
   (`build/golden/record_cd_track.out`).
 
@@ -501,7 +504,7 @@ commands, ability lists, ABP): Career Day's jobs and abilities are rewards.
   the job's SysCall, a GetItem with that content and count) or as a map chest no SNES chest claimed (Bal Castle's
   moat); a reward vanilla gives in several places goes to the one beside its slot's companions. The seed's reward
   replaces the command. Seed 6477790: 54 of 109 slots found, 42 changed in 32 scripts. The rest: 38 key-item slots
-  (Career Day's bosses drop them: its own events), 11 ability rewards (no command yet), songs (the id map doesn't
+  (Career Day's bosses drop them: its own events), 11 ability rewards (`KIT:learn` below), songs (the id map doesn't
   place spells 89+), Holy and Flare (no GetItem or chest has them), Cabins and potions vanilla gives in more than one
   place.
 - **Caveat: the progressive option.** With `progressive_rewards`, a magic or ability id is a progression slot
@@ -563,7 +566,8 @@ front end's model; `port_ff5.port_events` runs it in every port (`kit.py port --
   (`random_skip`, `stride`), F3/F4 tile blocks sized by nibbles (`tiles_nib`).
 - **Conditions**: trigger lists (`EventCond`) and NPC scripts (cases up to F0, then the NPC's own line list for A0).
   Event flags are VM bits 0-511, NPC flags 512-1535 (an NPC shows while its flag is set); a RAM test of one of
-  those bits is that bit. The other RAM tests (vehicle, gil, positions: 41 in RPGe and in Career Day) stay unmet.
+  those bits is that bit. The other RAM tests (vehicle, gil, positions) are state compares the host reads ("RAM compares"
+  below); none is unread since 2026-12-24.
 - **A mod's tables and commands**: tables are found where the field code reads them (`snes_event_common.relocated`):
   Career Day moved the event conditions to `$F04000`. A changed handler in the command table gets a row:
   Career Day's eight (CC destination, DE reward slot, DF reward line, EC jobs, ED conditional vehicle, EE/EF warp
@@ -577,15 +581,15 @@ front end's model; `port_ff5.port_events` runs it in every port (`kit.py port --
 - **Checks**: RPGe walks 1,922 event bodies with no unknown command and owns no map (the self-check); the
   Career Day base owns 222 SNES maps (697 routed triggers, 325 warps). `Events.Tests sweep` runs every event
   of a package offline: all 1,939 of RPGe's and of Career Day's end, none fail. Seed 6477790: 60 commands become PR
-  ops; 12 ability rewards have no PR command yet. Tests: `tests/test_ff5.py` (EventDialectTest, EventsTest,
+  ops; 12 ability rewards had no PR command then (`KIT:learn` below gives them). Tests: `tests/test_ff5.py` (EventDialectTest, EventsTest,
   RewardsTest.test_event_rewards).
 
 **In game (2026-12-11).** No FF V port had shipped its package: `port_ff5.run` wrote `event_vm.json` before the Magicite
 writer cleared the folder (FF IV's porter writes it after; fixed). With it installed, Extra Options (FF V build) hosts
 the VM for the port (`snesev host`: 222 owned SNES maps, routing on), and an owned room's object runs its SNES event
 through the router: NPC 4 of SNES map 189 (PR room 124, `Map_20101_1`), whose event plays a song and has no line;
-the request `ff5-vm-event` in `build/batches/ff5-learn.json`. The package has no song table yet (`songs` is empty:
-the host notes the song and plays nothing). To pick such events, `Events.Tests sweep <dialect> <package> --plain N`
+the request `ff5-vm-event` in `build/batches/ff5-learn.json`. (The package had no song table then; it has since the
+same day: "Text and songs" below.) To pick such events, `Events.Tests sweep <dialect> <package> --plain N`
 lists events that end with no line, question or unsupported command.
 
 ### Text and songs (2026-12-11)
@@ -645,7 +649,8 @@ field).
 
 - 183 SNES maps had rooms; with twins 418. Seed 6477790: owned maps without a room 127 -> 27 (18 with twins in several
   places, 9 with none); routed triggers 697 -> 1,544, warps 325 -> 467; lines on PR keys 339 -> 363 (RPGe lines tied
-  surely 962 -> 983), lines with no text 182 -> 158. `Events.Tests sweep`: all 1,939 events end.
+  surely 962 -> 983), lines with no text 182 -> 158. `Events.Tests sweep`: all 1,939 events end. (2026-12-25, seed 12345:
+  2,509 routed triggers, 557 warps, no line without text, and one owned map without a room, which nothing leads to.)
 - Tests: `tests/test_ff5.py` MapTwinsTest. **In game: PASS (2026-12-11)**, request `ff5-vm-twin` in
   `build/batches/ff5-learn.json`: PR room 273 (`Map_20221_2`) stands for SNES maps 165, 169 and 493 (all copies); the
   router picks 169 (8 of its objects on the field, none of the others'), and NPC 62 routed there says line 659 as the
@@ -724,7 +729,8 @@ balloons, rings and fire): the PR plays those as its own animations, not entitie
   (hide) -> `LoseVehicle` for every PR row the vehicle can be (`ff5_events.VEHICLES`, `VEHICLE_GRAPHICS`,
   `VEHICLE_ROWS`: FF V's $0ADC list on `transportation.csv`; a graphic picks a variant where vanilla pairs one).
   World maps align at offset 0. 20 SetVehicle, 12 LoseVehicle. Harness `fixture vehicles` lists the save's
-  `OwnedTransportationList` (kit, any game). D6 (board) and the warps' vehicle bits: not yet.
+  `OwnedTransportationList` (kit, any game). D6 (board): no event a player can start uses it
+  (seed 12345), so it has no command.
 - **Key items.** Career Day's key items are FF V's own list ($0A4A, high bit first, inside the event flags: VM bits
   0x1B0 on) plus a routine per key item that sets or clears story flags. The port reads both from the mod's bytes
   (`tools/ff5_mod_code.py` `key_items`: the reward command's dispatcher and each routine as it runs; until 2026-12-11
@@ -734,8 +740,8 @@ balloons, rings and fire): the PR plays those as its own animations, not entitie
   `MSG_KEY_NAME_PRKIT_nn` / `MSG_KEY_INF_PRKIT_nn`, English only): 14 new. A key item reward (DE on its slot) ->
   `GetItem [content, 1]` plus the VM bits (kit: a PR-op entry's `"bits": [[bit, 1|0]]`, applied when the host
   splices it); a key item chest -> its item in the chest and `SysCall "KIT:snesev_bits <bit>=<1|0> ..."` (kit,
-  game-free) before it opens (this seed has none in chests). 39 key item rewards in the package. Not yet: the
-  Hiryuu Call / Submarine Key routines' world 2 vehicle writes; other languages' names.
+  game-free) before it opens (this seed has none in chests). 39 key item rewards in the package. The
+  Hiryuu Call / Submarine Key routines' world 2 vehicles: ported 2026-12-24 (ED, below). Not done: other languages' names.
 - **Fixed:** DE's operand is the slot's number in the table (`$C0FAB2 + 2n`), not the data's `idx`: event slots 39
   on had read the next slot's reward.
 - In game: **PASS (2026-12-11)** `ff5-vm-shop` (SNES map 152's event 104 opens SNES shop 62 -> `[kit shop] 5
@@ -744,11 +750,10 @@ balloons, rings and fire): the PR plays those as its own animations, not entitie
   `tests/test_ff5.py` HostCommandsTest, KeyItemTest (46 tests); Events.Tests sweep 1,939/1,939 end.
 
 The "41 RAM conditions" are vanilla FF V's (Career Day adds none): FA/F9 compares on the current vehicle ($0ADC),
-vehicle cells, the party sprite, a character byte and gil (>= 10,000), which the VM reads as unmet.
+vehicle cells, the party sprite, a character byte and gil (>= 10,000). The VM first read them as unmet; the next section has them.
 
-Not yet: effect objects (sprite 0) as PR animations, the 27 owned maps still without a room, the other lines with no
-PR key, the piano songs, D6 and the warps' vehicles, party graphics (B1, 90); the party changes, reward lines, D0 and
-the compares: next section.
+Of what was open here, the rooms, the lines without text and the songs are done (2026-12-24). Left out for good: the party's
+figure (B1, 124 commands in seed 12345's events) stays the remaster's own.
 
 ### Party changes, reward lines, sound, RAM compares (2026-12-11)
 
@@ -772,9 +777,8 @@ the compares: next section.
   is unmet, as before. The PR host (`SnesEventPrHost.Quantity`, `Last.*` only) reads `gil` (`OwendGil`), `riding`
   (the field's `transportation.CurrentTransportation.id`, 0 on foot) and `vehicle_x:<id>` / `vehicle_y:<id>` (an
   `OwnedTransportationList` row's cell). FF V's map (`ff5_events.ram_compare`): gil's low word and high byte, `$0ADC`
-  (the vehicle ridden -> its PR rows), `$0ADD + 4(v-1) + 2/3` (vehicle v's x/y -> its PR transportation). 31 of 41;
-  still unmet: `$0515 + $50n == 95` (8: a character byte, each case paired with gil) and `$0ADA == 8` (2: the party
-  sprite). Trace: `compare <quantity> <op> <values> (<read value>)`.
+  (the vehicle ridden -> its PR rows), `$0ADD + 4(v-1) + 2/3` (vehicle v's x/y -> its PR transportation). 31 of 41 at first,
+  all since 2026-12-24 (`$0515 + $50n == 95`, a character byte, and `$0ADA == 8`, the party sprite, were the last). Trace: `compare <quantity> <op> <values> (<read value>)`.
 - Tests: `tests/test_ff5.py` HostCommandsTest.test_party_and_sound, EventDialectTest.test_conditions,
   RewardsTest.test_event_rewards (DF lines, party SysCalls). Events.Tests sweep 1,939/1,939 end; PrKit.Tests 24.
 - **In game: PASS (2026-12-11)**, all 12 requests of `build/batches/ff5-learn.json`: `ff5-vm-party` (event 1608's
@@ -905,9 +909,9 @@ the compares: next section.
   its website's `server.py` does: the form's defaults (`careerday/index.html`), the seed as a string, `random`
   seeded twice (server.py's inverted spoiler flag), up to 25 attempts. 0.3-0.9 s a seed; the same seed gives the
   same patch on Python 3.12 and 3.14. Its modules import pandas and numpy, but the website's defaults never call
-  them: stub modules stand in (the patch is byte-identical with real pandas 3.1). `item_randomization` needs pandas
-  and is refused without it; options whose asar define differs from the prebuilt base (`progressive_rewards` off)
-  are refused until a base per option set exists. Their exes and asar are never run.
+  them: stub modules stand in (the patch is byte-identical with real pandas 3.1). `item_randomization` needed pandas
+  and options whose asar define differs from the prebuilt base were refused; both are offered since 2026-12-24 ("Seed
+  options" below). Their exes and asar are never run.
 - The generator writes `while ... endif` loops (job palettes): the kit's `snes_asm` now reads `while` (closed by
   `endwhile` or `endif`) and `!x #= expr` (test in `tests/test_snes_asm.py`).
 - A generated seed ports like the fixture seed: 252 chests, 57 reward slots, 1,939 events. In-game check:
