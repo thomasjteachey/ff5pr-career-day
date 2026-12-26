@@ -64,7 +64,7 @@
   "hints_flag": {
    "label": "Hints",
    "help": "Fifteen townspeople give hints to where rewards are.",
-   "port": "partly",
+   "port": "yes",
    "type": "bool"
   },
   "default_abilities": {
@@ -527,7 +527,7 @@
      "flag": "hints_flag"
     }
    ],
-   "port": "partly"
+   "port": "yes"
   },
   {
    "title": "Jobs",

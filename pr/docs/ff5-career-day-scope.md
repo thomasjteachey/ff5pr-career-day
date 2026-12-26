@@ -348,6 +348,8 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
   taken, and the remaster's has no one there. The port gives him an object of its own (`must_hear` in the kit's `ff5_events.py`: an NPC
   with a hint to tell whom no room of the map has an object for). A test finds a speaker for each of the fifteen.
 - A seed without hints has none in track.json, and Track has no Hints page.
+- In the game (2026-12-26, batch `cd-track-hints`): all fifteen talked to and on the page, one saved and loaded back alone, and a new game
+  of the same seed starts with none. So the Hints option lost its `partly` mark on the seed screen.
 
 ### Menus and comforts (2026-12-24)
 
