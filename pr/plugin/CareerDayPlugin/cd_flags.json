@@ -87,7 +87,7 @@
   },
   "fjf": {
    "label": "Four Job Mode",
-   "help": "Start with four jobs and never get more. The SNES menu also won't let you leave with a job unused; here that is up to you.",
+   "help": "Start with four jobs and never get more. With all four, the menu won't close while two characters have the same job.",
    "port": "partly",
    "type": "bool"
   },

@@ -58,7 +58,7 @@ OFFERED = [
     ("Jobs", "learning_abilities", "Random job abilities", "The abilities each job learns by level are shuffled among all jobs'.", "yes", {}),
     ("Jobs", "fjf_strict", "No random abilities", "No ability is placed in a chest, event or shop.", "yes", {}),
     ("Four Job Mode", "fjf", "Four Job Mode",
-     "Start with four jobs and never get more. The SNES menu also won't let you leave with a job unused; here that is up to you.",
+     "Start with four jobs and never get more. With all four, the menu won't close while two characters have the same job.",
      "partly", {}),
     ("Four Job Mode", "fjf_num_jobs", "Number of jobs", "Fewer than four: some characters share a job.", "yes",
      {"type": "int", "min": 1, "max": 4, **_FJF}),
@@ -217,6 +217,8 @@ def port_settings(o):
         settings["encounters"] = "every_step"
     if int(o["battle_speed"]) in BATTLE_SPEED:
         settings["battle_speed"] = BATTLE_SPEED[int(o["battle_speed"])]
+    if defines(o)["fourjoblock"]:
+        settings["jobs"] = "one_each"
     return {"combat": o["combat_rules"], "atb": o["atb"], "settings": settings}
 
 
