@@ -46,7 +46,7 @@ namespace CareerDay
                    $"generator {(err ?? Path.GetFileName(script))}{(CdSeeds.Gen.EmbeddedDir() != null ? " (in process)" : "")}; " +
                    $"seeds {CdSeeds.Lib.Count()}, active {CdSeeds.Lib.Describe(CdSeeds.Lib.Active)}; " +
                    $"started with {(CdSeeds.Started == "" ? "none" : CdSeeds.Started)}, installed {(CdSeeds.Installed == "" ? "none" : CdSeeds.Installed)}" +
-                   $"{(CdSeeds.RestartNeeded ? " (restart needed)" : "")}; event host: {SnesEventHost.State}; cdgen: {GenState()}";
+                   $"{(CdSeeds.RestartNeeded ? " (restart needed)" : "")}; save list {ModSaves.CurrentList()} ({ModSaves.CountSaves(ModSaves.CurrentList())} saves); event host: {SnesEventHost.State}; cdgen: {GenState()}";
         }
 
         static string Pad()

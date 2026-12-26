@@ -43,10 +43,16 @@ namespace CareerDay
             Root = () => Plugin.Data.Seeds, BaselineDir = () => Plugin.Data.Baseline,
             ModDir = () => MagiciteDir.FolderPath(Plugin.ModFolder),
             Parse = Parse,
-            // no live switching: a seed takes hold at the next start, so the library neither syncs files at start nor
+            // no live switching: a seed's port goes in whole (Install), so the library neither syncs files at start nor
             // brings a save's seed back on load (that would swap the port under a running game)
             ModOn = () => false,
             AfterApply = Install,
+            // each seed its own saves: a save's jobs, key items and checks only fit the seed it was made on. The list
+            // follows the port the game plays, not one waiting for a restart. Saves from before the lists (0.1.18 and
+            // older kept one for all seeds) go to the seed that was installed then.
+            SavesPerSeed = true,
+            Playing = () => Started,
+            UnrecordedSaves = () => Started != "" ? Started : Lib.Active?.Id,
         };
 
         // the seed whose port the game plays ("" none: started with it, or taken in live), and the one installed (the
