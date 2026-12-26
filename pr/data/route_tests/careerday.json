@@ -6,6 +6,8 @@
  "set": {"savesandbox": "C:/Projects/Gamedev/ff6-mod/pr/build/ff5_check/saves"},
  "minutes": 25,
  "start": ["titlesettle", "newgame", "until \\[snesev\\] start: New Game on map 1: 120 check logfile",
+           "until (naming: entered|unknown command) 120 check naming Butz every 2",
+           "until (naming: closed|unknown command) 40 check naming every 2 repeat press action",
            "until done: 120 check snesev status every 2 repeat press action",
            "until scene field; map 1;(?!.*title window) 90 every 2 repeat press action", "sleep 3",
            "snesev items", "cdbgm", "fixture vehicles", "state"],
