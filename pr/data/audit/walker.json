@@ -3110,6 +3110,21 @@
    "tools": "7dd9338f41cf93fe",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:0:175,142:37": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 1: tile (175,142) object 0 entity 61 -> SNES map 0 event 1001BB) it leaves what the SNES event 37 leaves (ends on PR map 189)",
+   "kind": "routed",
+   "content": "976a7cd01c5c",
+   "seen": [
+    "routed map 1: tile (175,142) object 0 entity 61 -> SNES map 0 event 1001BB",
+    "prflag +4:147",
+    "map 189 10 26",
+    "here 122 owned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:0:204,84:98": {
    "verdict": "harmless",
    "why": "in the game (routed map 1: step on (204,84) -> SNES map 0 event 100004) it leaves what the SNES event 98 leaves (ends on PR map 244)",
@@ -3181,6 +3196,70 @@
    ],
    "port": "web-12345",
    "tools": "7dd9338f41cf93fe",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:109:43,10:1442": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 237: tile (43,10) object 0 entity 5 -> SNES map 109 event 100172) it leaves what the SNES event 1442 leaves (ends on PR map 238)",
+   "kind": "routed",
+   "content": "90b78609f42f",
+   "seen": [
+    "routed map 237: tile (43,10) object 0 entity 5 -> SNES map 109 event 100172",
+    "map 238 4 9",
+    "script snes_event_vm_4",
+    "script snes_event_vm_5",
+    "here 110 owned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:113:44,48:530": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 241: tile (44,48) object 0 entity 15 -> SNES map 113 event 100076) it leaves what the SNES event 530 leaves (ends on PR map 242)",
+   "kind": "routed",
+   "content": "82820e3eb847",
+   "seen": [
+    "routed map 241: tile (44,48) object 0 entity 15 -> SNES map 113 event 100076",
+    "map 242 5 6",
+    "script snes_event_vm_6",
+    "script snes_event_vm_7",
+    "here 114 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:113:46,52:532": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 241: tile (46,52) object 0 entity 14 -> SNES map 113 event 100078) it leaves what the SNES event 532 leaves (ends on PR map 242)",
+   "kind": "routed",
+   "content": "dfcf7d5de905",
+   "seen": [
+    "routed map 241: tile (46,52) object 0 entity 14 -> SNES map 113 event 100078",
+    "map 242 7 10",
+    "script snes_event_vm_8",
+    "script snes_event_vm_9",
+    "here 114 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:113:48,48:531": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 241: tile (48,48) object 0 entity 16 -> SNES map 113 event 100077) it leaves what the SNES event 531 leaves (ends on PR map 242)",
+   "kind": "routed",
+   "content": "54292e9ce112",
+   "seen": [
+    "routed map 241: tile (48,48) object 0 entity 16 -> SNES map 113 event 100077",
+    "map 242 9 6",
+    "script snes_event_vm_10",
+    "script snes_event_vm_11",
+    "here 114 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:115:11,0:716": {
@@ -3405,6 +3484,26 @@
    ],
    "port": "web-12345",
    "tools": "217d6096fbee556f",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:121:18,52:100": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 246: tile (18,52) object 0 entity 2 -> SNES map 121 event 10003D) it leaves what the SNES event 100 leaves (ends on PR map 247)",
+   "kind": "routed",
+   "content": "d10bcb749d15",
+   "seen": [
+    "routed map 246: tile (18,52) object 0 entity 2 -> SNES map 121 event 10003D",
+    "bit +2A",
+    "bit +A4",
+    "bit +1FC",
+    "prflag +4:155",
+    "map 247 14 14",
+    "script snes_event_vm_12",
+    "script snes_event_vm_13",
+    "here 127 owned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:122:16,21:40": {
@@ -3862,6 +3961,46 @@
    "tools": "7dd9338f41cf93fe",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:145:21,28:111": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 104: tile (21,28) object 0 entity 21 -> SNES map 145 event 1000BF) it leaves what the SNES event 111 leaves (ends on PR map 103)",
+   "kind": "routed",
+   "content": "0e5333e49c94",
+   "seen": [
+    "routed map 104: tile (21,28) object 0 entity 21 -> SNES map 145 event 1000BF",
+    "bit +1DB",
+    "bit +1FE",
+    "bit -352",
+    "bit +354",
+    "bit -357",
+    "bit -358",
+    "bit -359",
+    "bit -35A",
+    "bit -35B",
+    "bit -35C",
+    "bit -35D",
+    "bit -35E",
+    "bit -35F"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:146:53,56:112": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 103: tile (53,56) object 0 entity 15 -> SNES map 146 event 1000C0) it leaves what the SNES event 112 leaves (ends on PR map 104)",
+   "kind": "routed",
+   "content": "5f4309f52fb6",
+   "seen": [
+    "routed map 103: tile (53,56) object 0 entity 15 -> SNES map 146 event 1000C0",
+    "map 104 6 8",
+    "script snes_event_vm_16",
+    "here 145 owned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:148:15,4:1822": {
    "verdict": "harmless",
    "why": "in the game (routed map 92: npc (15,4) object 0 entity 9000 -> SNES map 148 event 200396) it leaves what the SNES event 1822 leaves (nothing given)",
@@ -3910,6 +4049,26 @@
    "tools": "7a69efed078dd491",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:148:18,5:118": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 92: tile (18,5) object 0 entity 33 -> SNES map 148 event 1000DF) it leaves what the SNES event 118 leaves (ends on PR map 93)",
+   "kind": "routed",
+   "content": "03b003f21ec4",
+   "seen": [
+    "routed map 92: tile (18,5) object 0 entity 33 -> SNES map 148 event 1000DF",
+    "bit +36",
+    "bit -373",
+    "bit -374",
+    "bit -375",
+    "bit -376",
+    "map 93 5 7",
+    "script snes_event_vm_17",
+    "here 153 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:148:18,7:1810": {
    "verdict": "harmless",
    "why": "in the game (routed map 92: step on (18,7) -> SNES map 148 event 100281) it leaves what the SNES event 1810 leaves (nothing given)",
@@ -3938,6 +4097,40 @@
    ],
    "port": "web-12345",
    "tools": "7a69efed078dd491",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:152:45,48:105": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 88: npc (45,48) object 0 entity 19 -> SNES map 152 event 200288) it leaves what the SNES event 105 leaves (ends on PR map 101)",
+   "kind": "routed",
+   "content": "f1fce2eda1c0",
+   "seen": [
+    "routed map 88: npc (45,48) object 0 entity 19 -> SNES map 152 event 200288",
+    "bit +1FF",
+    "map 101 7 28",
+    "script snes_event_vm_3",
+    "script snes_event_vm_5",
+    "here 138 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6a62733e06264016",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:152:53,48:104": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 88: npc (53,48) object 0 entity 20 -> SNES map 152 event 200287) it leaves what the SNES event 104 leaves (ends on PR map 101)",
+   "kind": "routed",
+   "content": "2a01de27c92c",
+   "seen": [
+    "routed map 88: npc (53,48) object 0 entity 20 -> SNES map 152 event 200287",
+    "bit +1FF",
+    "map 101 7 28",
+    "script snes_event_vm_7",
+    "script snes_event_vm_9",
+    "here 138 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6a62733e06264016",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:156:12,17:76": {
@@ -4071,6 +4264,22 @@
    ],
    "port": "web-12345",
    "tools": "7a69efed078dd491",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:157:9,25:110": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 251: tile (9,25) object 0 entity 10 -> SNES map 157 event 1000DA) it leaves what the SNES event 110 leaves (ends on PR map 250)",
+   "kind": "routed",
+   "content": "f72525d5f452",
+   "seen": [
+    "routed map 251: tile (9,25) object 0 entity 10 -> SNES map 157 event 1000DA",
+    "prflag +4:156",
+    "map 250 17 11",
+    "script snes_event_vm_10",
+    "here 156 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:162:11,24:1111": {
@@ -4330,6 +4539,27 @@
    "tools": "7a69efed078dd491",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:168:58,51:121": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 283: npc (58,51) object 0 entity 1 -> SNES map 168 event 2001A0) it leaves what the SNES event 121 leaves (ends on PR map 273)",
+   "kind": "routed",
+   "content": "b9471b1b627d",
+   "seen": [
+    "routed map 283: npc (58,51) object 0 entity 1 -> SNES map 168 event 2001A0",
+    "bit +32",
+    "bit +33",
+    "bit +35",
+    "bit +351",
+    "bit -3A0",
+    "map 273 10 12",
+    "script snes_event_vm_11",
+    "script snes_event_vm_12",
+    "here 169 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:168:58,56:120": {
    "verdict": "harmless",
    "why": "in the game (routed map 283: tile (58,56) object 0 entity 7 -> SNES map 168 event 1000EF) it leaves what the SNES event 120 leaves (items 162x+1, 1707x+1; 1 fight(s))",
@@ -4475,6 +4705,26 @@
    "tools": "7dd9338f41cf93fe",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:17:11,14:1055": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, routed map 577: tile (11,14) object 0 entity 27 -> SNES map 17 event 1001CE) it leaves what the SNES event 1055 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "0eabed4066de",
+   "seen": [
+    "hidden",
+    "routed map 577: tile (11,14) object 0 entity 27 -> SNES map 17 event 1001CE",
+    "bit +1FE",
+    "bit +1FF",
+    "map 1 156 139",
+    "script snes_event_vm_13",
+    "script snes_event_vm_14",
+    "script snes_event_vm_15",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:17:11,24:1051": {
    "verdict": "harmless",
    "why": "in the game (hidden, routed map 577: tile (11,24) object 0 entity 19 -> SNES map 17 event 1001C8) it leaves what the SNES event 1051 leaves (gil +20; 1 fight(s))",
@@ -4515,6 +4765,26 @@
    "tools": "7dd9338f41cf93fe",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:17:12,14:1055": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, routed map 577: tile (12,14) object 0 entity 24 -> SNES map 17 event 1001CE) it leaves what the SNES event 1055 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "ba718d7b47c3",
+   "seen": [
+    "hidden",
+    "routed map 577: tile (12,14) object 0 entity 24 -> SNES map 17 event 1001CE",
+    "bit +1FE",
+    "bit +1FF",
+    "map 1 156 139",
+    "script snes_event_vm_16",
+    "script snes_event_vm_17",
+    "script snes_event_vm_18",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:17:12,24:1053": {
    "verdict": "harmless",
    "why": "in the game (hidden, routed map 577: tile (12,24) object 0 entity 14 -> SNES map 17 event 1001CA) it leaves what the SNES event 1053 leaves (gil +20; 1 fight(s))",
@@ -4552,6 +4822,26 @@
    ],
    "port": "web-12345",
    "tools": "7dd9338f41cf93fe",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:17:13,14:1055": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, routed map 577: tile (13,14) object 0 entity 28 -> SNES map 17 event 1001CE) it leaves what the SNES event 1055 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "4ccc82bb07dd",
+   "seen": [
+    "hidden",
+    "routed map 577: tile (13,14) object 0 entity 28 -> SNES map 17 event 1001CE",
+    "bit +1FE",
+    "bit +1FF",
+    "map 1 156 139",
+    "script snes_event_vm_19",
+    "script snes_event_vm_20",
+    "script snes_event_vm_21",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:17:13,24:1052": {
@@ -4637,6 +4927,21 @@
    "tools": "7a69efed078dd491",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:183:27,7:575": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 285: tile (27,7) object 0 entity 10 -> SNES map 183 event 100171) it leaves what the SNES event 575 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "e81b22112a69",
+   "seen": [
+    "routed map 285: tile (27,7) object 0 entity 10 -> SNES map 183 event 100171",
+    "map 1 84 175",
+    "script snes_event_vm_22",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:184:15,38:2": {
    "verdict": "harmless",
    "why": "in the game (routed map 123: npc (15,38) object 0 entity 9003 -> SNES map 184 event 200375) it leaves what the SNES event 2 leaves (nothing given)",
@@ -4648,6 +4953,63 @@
    ],
    "port": "web-12345",
    "tools": "7a69efed078dd491",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:184:23,42:127": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 123: tile (23,42) object 0 entity 208 -> SNES map 184 event 100001) it leaves what the SNES event 127 leaves (nothing given)",
+   "kind": "routed",
+   "content": "d4fcd815244b",
+   "seen": [
+    "routed map 123: tile (23,42) object 0 entity 208 -> SNES map 184 event 100001",
+    "bit +39",
+    "bit +3FD",
+    "script snes_event_vm_23",
+    "script snes_event_vm_24",
+    "script snes_event_vm_25",
+    "script snes_event_vm_27",
+    "here 184 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:184:24,42:127": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 123: tile (24,42) object 0 entity 209 -> SNES map 184 event 100001) it leaves what the SNES event 127 leaves (nothing given)",
+   "kind": "routed",
+   "content": "d9f1889116dc",
+   "seen": [
+    "routed map 123: tile (24,42) object 0 entity 209 -> SNES map 184 event 100001",
+    "bit +39",
+    "bit +3FD",
+    "script snes_event_vm_28",
+    "script snes_event_vm_29",
+    "script snes_event_vm_30",
+    "script snes_event_vm_32",
+    "here 184 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:184:25,42:127": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 123: tile (25,42) object 0 entity 210 -> SNES map 184 event 100001) it leaves what the SNES event 127 leaves (nothing given)",
+   "kind": "routed",
+   "content": "286042cb4d6b",
+   "seen": [
+    "routed map 123: tile (25,42) object 0 entity 210 -> SNES map 184 event 100001",
+    "bit +39",
+    "bit +3FD",
+    "script snes_event_vm_33",
+    "script snes_event_vm_34",
+    "script snes_event_vm_35",
+    "script snes_event_vm_37",
+    "here 184 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:184:34,30:2": {
@@ -4774,6 +5136,28 @@
    ],
    "port": "web-12345",
    "tools": "7a69efed078dd491",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:193:57,27:1718": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 292: tile (57,27) object 0 entity 12 -> SNES map 193 event 1002A3) it leaves what the SNES event 1718 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "d06fe2e36207",
+   "seen": [
+    "routed map 292: tile (57,27) object 0 entity 12 -> SNES map 193 event 1002A3",
+    "bit +8F",
+    "bit +1F9",
+    "bit +2DD",
+    "bit +2DE",
+    "prflag +2:183",
+    "map 19 206 200",
+    "script snes_event_vm_38",
+    "script snes_event_vm_39",
+    "script snes_event_vm_40",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:194:26,39:149": {
@@ -4937,6 +5321,23 @@
    "tools": "f41b59da7f8f6dc1",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:1:160,155:226": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 12: tile (160,155) object 0 entity 72 -> SNES map 1 event 1001D4) it leaves what the SNES event 226 leaves (ends on PR map 311)",
+   "kind": "routed",
+   "content": "1ea86baf3c7a",
+   "seen": [
+    "routed map 12: tile (160,155) object 0 entity 72 -> SNES map 1 event 1001D4",
+    "bit +19A",
+    "prflag +4:170",
+    "map 311 18 14",
+    "script snes_event_vm_41",
+    "here 225 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:1:178,163:741": {
    "verdict": "harmless",
    "why": "in the game (routed map 12: placed on (178,163) -> SNES map 1 event 100002) it leaves what the SNES event 741 leaves (ends on PR map 347)",
@@ -4968,6 +5369,21 @@
    "tools": "f41b59da7f8f6dc1",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:1:83,147:793": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 12: tile (83,147) object 0 entity 17 -> SNES map 1 event 10002C) it leaves what the SNES event 793 leaves (ends on PR map 161)",
+   "kind": "routed",
+   "content": "a04c83a8501a",
+   "seen": [
+    "routed map 12: tile (83,147) object 0 entity 17 -> SNES map 1 event 10002C",
+    "prflag +4:165",
+    "map 161 30 8",
+    "here 281 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:202:40,14:587": {
    "verdict": "harmless",
    "why": "in the game (routed map 133: npc (40,14) object 0 entity 3 -> SNES map 202 event 200213) it leaves what the SNES event 587 leaves (ability 321)",
@@ -4996,6 +5412,19 @@
    ],
    "port": "web-12345",
    "tools": "7a69efed078dd491",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:204:47,40:591": {
+   "verdict": "confirmed",
+   "why": "no SNES record to set it against; in the game (routed map 134: npc (47,40) object 0 entity 9000 -> SNES map 204 event 20020F): nothing",
+   "kind": "routed",
+   "content": "46fa441e661b",
+   "seen": [
+    "routed map 134: npc (47,40) object 0 entity 9000 -> SNES map 204 event 20020F",
+    "here 204 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:206:22,32:784": {
@@ -5162,6 +5591,24 @@
    "tools": "287766f527f84edf",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:210:28,23:162": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 296: tile (28,23) object 0 entity 15 -> SNES map 210 event 100055) it leaves what the SNES event 162 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "a1e75f53bf8c",
+   "seen": [
+    "routed map 296: tile (28,23) object 0 entity 15 -> SNES map 210 event 100055",
+    "bit +4A",
+    "bit +B1",
+    "bit +1FA",
+    "map 1 205 202",
+    "script snes_event_vm_42",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:210:30,10:154": {
    "verdict": "harmless",
    "why": "in the game (routed map 296: step on (30,10) -> SNES map 210 event 100072) it leaves what the SNES event 154 leaves (ends on PR map 250)",
@@ -5206,6 +5653,22 @@
    ],
    "port": "web-12345",
    "tools": "bea2ccca65d89e6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:218:23,28:210": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 305: tile (23,28) object 0 entity 24 -> SNES map 218 event 10006F) it leaves what the SNES event 210 leaves (ends on PR map 304)",
+   "kind": "routed",
+   "content": "e3019e7934bb",
+   "seen": [
+    "routed map 305: tile (23,28) object 0 entity 24 -> SNES map 218 event 10006F",
+    "bit +100",
+    "map 304 25 38",
+    "script snes_event_vm_43",
+    "here 217 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:21:50,41:53": {
@@ -5465,6 +5928,21 @@
    "tools": "bea2ccca65d89e6b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:22:13,15:419": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 195: tile (13,15) object 1 entity 100 -> SNES map 22 event 1001AE) it leaves what the SNES event 419 leaves (ends on PR map 196)",
+   "kind": "routed",
+   "content": "872009b657f7",
+   "seen": [
+    "routed map 195: tile (13,15) object 1 entity 100 -> SNES map 22 event 1001AE",
+    "map 196 7 15",
+    "script snes_event_vm_53",
+    "here 23 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:22:15,19:1322": {
    "verdict": "harmless",
    "why": "in the game (routed map 195: npc (15,19) object 0 entity 9005 -> SNES map 22 event 20003C) it leaves what the SNES event 1322 leaves (items 199x+1)",
@@ -5672,6 +6150,26 @@
    "tools": "bea2ccca65d89e6b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:252:45,46:222": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 146: npc (45,46) object 0 entity 6 -> SNES map 252 event 200291) it leaves what the SNES event 222 leaves (nothing given)",
+   "kind": "routed",
+   "content": "7e8413ef4cc8",
+   "seen": [
+    "routed map 146: npc (45,46) object 0 entity 6 -> SNES map 252 event 200291",
+    "bit +5B",
+    "prflag +4:162",
+    "script snes_event_vm_54",
+    "script snes_event_vm_55",
+    "script snes_event_vm_56",
+    "script snes_event_vm_58",
+    "script snes_event_vm_59",
+    "here 252 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:253:25,20:1105": {
    "verdict": "harmless",
    "why": "in the game (routed map 324: step on (25,20) -> SNES map 253 event 1000D6) it leaves what the SNES event 1105 leaves (ends on PR map 325)",
@@ -5738,6 +6236,21 @@
    ],
    "port": "web-12345",
    "tools": "bea2ccca65d89e6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:255:25,31:1306": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 401: tile (25,31) object 0 entity 38 -> SNES map 255 event 1001DB) it leaves what the SNES event 1306 leaves (nothing given)",
+   "kind": "routed",
+   "content": "2db2729013e6",
+   "seen": [
+    "routed map 401: tile (25,31) object 0 entity 38 -> SNES map 255 event 1001DB",
+    "script snes_event_vm_60",
+    "script snes_event_vm_61",
+    "here 255 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:255:25,39:1308": {
@@ -5892,6 +6405,25 @@
    "tools": "bea2ccca65d89e6b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:261:35,15:234": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 136: tile (35,15) object 0 entity 65 -> SNES map 261 event 1001C2) it leaves what the SNES event 234 leaves (ends on PR map 174)",
+   "kind": "routed",
+   "content": "4516ce0150b6",
+   "seen": [
+    "routed map 136: tile (35,15) object 0 entity 65 -> SNES map 261 event 1001C2",
+    "bit +5F",
+    "bit +469",
+    "bit +46B",
+    "map 174 14 15",
+    "script snes_event_vm_62",
+    "script snes_event_vm_63",
+    "here 270 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:261:36,16:1141": {
    "verdict": "harmless",
    "why": "in the game (routed map 136: step on (36,16) -> SNES map 261 event 1001C1) it leaves what the SNES event 1141 leaves (ends on PR map 174)",
@@ -5930,6 +6462,22 @@
    "tools": "bea2ccca65d89e6b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:261:38,13:1135": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 136: npc (38,13) object 0 entity 29 -> SNES map 261 event 2001DF) it leaves what the SNES event 1135 leaves (ends on PR map 139)",
+   "kind": "routed",
+   "content": "2cb51bb392f7",
+   "seen": [
+    "routed map 136: npc (38,13) object 0 entity 29 -> SNES map 261 event 2001DF",
+    "bit -3DF",
+    "map 139 7 11",
+    "script snes_event_vm_64",
+    "here 262 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:262:47,51:1137": {
    "verdict": "harmless",
    "why": "in the game (routed map 139: npc (47,51) object 0 entity 7 -> SNES map 262 event 2001DE) it leaves what the SNES event 1137 leaves (nothing given)",
@@ -5955,6 +6503,20 @@
    ],
    "port": "web-12345",
    "tools": "bea2ccca65d89e6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:265:19,51:187": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 167: tile (19,51) object 0 entity 153 -> SNES map 265 event 100084) it leaves what the SNES event 187 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "1194e409431e",
+   "seen": [
+    "routed map 167: tile (19,51) object 0 entity 153 -> SNES map 265 event 100084",
+    "map 12 85 176",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:265:20,36:241": {
@@ -5996,6 +6558,34 @@
    ],
    "port": "web-12345",
    "tools": "bea2ccca65d89e6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:265:20,51:187": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 167: tile (20,51) object 0 entity 154 -> SNES map 265 event 100084) it leaves what the SNES event 187 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "2815a43f6642",
+   "seen": [
+    "routed map 167: tile (20,51) object 0 entity 154 -> SNES map 265 event 100084",
+    "map 12 85 176",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:265:21,51:187": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 167: tile (21,51) object 0 entity 155 -> SNES map 265 event 100084) it leaves what the SNES event 187 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "d0049d13132c",
+   "seen": [
+    "routed map 167: tile (21,51) object 0 entity 155 -> SNES map 265 event 100084",
+    "map 12 85 176",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:265:25,26:3": {
@@ -6142,6 +6732,21 @@
    "tools": "217d6096fbee556f",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:27:19,29:1332": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 202: tile (19,29) object 0 entity 15 -> SNES map 27 event 1001ED) it leaves what the SNES event 1332 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "68820ee16713",
+   "seen": [
+    "routed map 202: tile (19,29) object 0 entity 15 -> SNES map 27 event 1001ED",
+    "prflag +2:183",
+    "map 19 182 52",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:280:8,6:201": {
    "verdict": "harmless",
    "why": "in the game (routed map 173: npc (8,6) object 0 entity 5 -> SNES map 280 event 20039F) it leaves what the SNES event 201 leaves (ends on PR map 18)",
@@ -6221,6 +6826,48 @@
    "tools": "bea2ccca65d89e6b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:281:29,7:794": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 161: tile (29,7) object 0 entity 98 -> SNES map 281 event 10002F) it leaves what the SNES event 794 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "9c6455c55001",
+   "seen": [
+    "routed map 161: tile (29,7) object 0 entity 98 -> SNES map 281 event 10002F",
+    "map 12 83 146",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:281:30,7:794": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 161: tile (30,7) object 0 entity 97 -> SNES map 281 event 10002F) it leaves what the SNES event 794 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "a1456b472337",
+   "seen": [
+    "routed map 161: tile (30,7) object 0 entity 97 -> SNES map 281 event 10002F",
+    "map 12 83 146",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:281:31,6:794": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 161: tile (31,6) object 0 entity 88 -> SNES map 281 event 10002F) it leaves what the SNES event 794 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "29cf6f407836",
+   "seen": [
+    "routed map 161: tile (31,6) object 0 entity 88 -> SNES map 281 event 10002F",
+    "map 12 83 146",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:281:36,38:242": {
    "verdict": "harmless",
    "why": "in the game (routed map 161: step on (36,38) -> SNES map 281 event 10023F) it leaves what the SNES event 242 leaves (nothing given)",
@@ -6232,6 +6879,20 @@
    ],
    "port": "web-12345",
    "tools": "bea2ccca65d89e6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:281:36,40:796": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 161: tile (36,40) object 0 entity 92 -> SNES map 281 event 100030) it leaves what the SNES event 796 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "75e4a3ea2548",
+   "seen": [
+    "routed map 161: tile (36,40) object 0 entity 92 -> SNES map 281 event 100030",
+    "map 12 83 148",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:281:41,19:1": {
@@ -6276,6 +6937,63 @@
    ],
    "port": "web-12345",
    "tools": "bea2ccca65d89e6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:287:0,61:1851": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, routed map 484: tile (0,61) object 0 entity 18 -> SNES map 287 event 100291) it leaves what the SNES event 1851 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "c09583f2bed3",
+   "seen": [
+    "hidden",
+    "routed map 484: tile (0,61) object 0 entity 18 -> SNES map 287 event 100291",
+    "bit +1FC",
+    "prflag +2:183",
+    "map 19 54 42",
+    "script snes_event_vm_65",
+    "script snes_event_vm_66",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:287:1,61:1851": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, routed map 484: tile (1,61) object 0 entity 19 -> SNES map 287 event 100291) it leaves what the SNES event 1851 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "a5b6202f84ae",
+   "seen": [
+    "hidden",
+    "routed map 484: tile (1,61) object 0 entity 19 -> SNES map 287 event 100291",
+    "bit +1FC",
+    "prflag +2:183",
+    "map 19 54 42",
+    "script snes_event_vm_67",
+    "script snes_event_vm_68",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:287:63,61:1851": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, routed map 484: tile (63,61) object 0 entity 17 -> SNES map 287 event 100291) it leaves what the SNES event 1851 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "4ec622437436",
+   "seen": [
+    "hidden",
+    "routed map 484: tile (63,61) object 0 entity 17 -> SNES map 287 event 100291",
+    "bit +1FC",
+    "prflag +2:183",
+    "map 19 54 42",
+    "script snes_event_vm_69",
+    "script snes_event_vm_70",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:289:8,11:1468": {
@@ -6599,6 +7317,37 @@
    "tools": "217d6096fbee556f",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:2:54,42:1850": {
+   "verdict": "harmless",
+   "why": "in the game (hidden, routed map 19: tile (54,42) object 0 entity 765 -> SNES map 2 event 100290) it leaves what the SNES event 1850 leaves (ends on PR map 484)",
+   "kind": "routed",
+   "content": "21463d685e1c",
+   "seen": [
+    "hidden",
+    "routed map 19: tile (54,42) object 0 entity 765 -> SNES map 2 event 100290",
+    "map 484 12 5",
+    "script snes_event_vm_71",
+    "here 287 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:2:83,147:793": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 19: tile (83,147) object 0 entity 91 -> SNES map 2 event 10002C) it leaves what the SNES event 793 leaves (ends on PR map 161)",
+   "kind": "routed",
+   "content": "fad2ed6831a4",
+   "seen": [
+    "routed map 19: tile (83,147) object 0 entity 91 -> SNES map 2 event 10002C",
+    "prflag +4:165",
+    "map 161 30 8",
+    "here 281 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:2:87,106:1842": {
    "verdict": "harmless",
    "why": "in the game (routed map 19: step on (87,106) -> SNES map 2 event 10028B) it leaves what the SNES event 1842 leaves (nothing given)",
@@ -6772,6 +7521,22 @@
    "tools": "7d477a765e329ace",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:310:48,47:832": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 346: tile (48,47) object 0 entity 3 -> SNES map 310 event 10014C) it leaves what the SNES event 832 leaves (ends on PR map 345)",
+   "kind": "routed",
+   "content": "7ea9b6b9a7d3",
+   "seen": [
+    "routed map 346: tile (48,47) object 0 entity 3 -> SNES map 310 event 10014C",
+    "bit +D",
+    "map 345 4 4",
+    "script snes_event_vm_72",
+    "here 321 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:310:48,50:1505": {
    "verdict": "harmless",
    "why": "in the game (routed map 346: npc (48,50) object 0 entity 22 -> SNES map 310 event 200012) it leaves what the SNES event 1505 leaves (nothing given)",
@@ -6917,6 +7682,54 @@
    "tools": "7d477a765e329ace",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:313:44,48:692": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 241: tile (44,48) object 0 entity 15 -> SNES map 313 event 10021C) it leaves what the SNES event 692 leaves (ends on PR map 242)",
+   "kind": "routed",
+   "content": "48acae794b65",
+   "seen": [
+    "routed map 241: tile (44,48) object 0 entity 15 -> SNES map 313 event 10021C",
+    "map 242 5 6",
+    "script snes_event_vm_73",
+    "script snes_event_vm_74",
+    "here 312 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:313:46,52:694": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 241: tile (46,52) object 0 entity 14 -> SNES map 313 event 10021E) it leaves what the SNES event 694 leaves (ends on PR map 242)",
+   "kind": "routed",
+   "content": "6fbf0aee6004",
+   "seen": [
+    "routed map 241: tile (46,52) object 0 entity 14 -> SNES map 313 event 10021E",
+    "map 242 7 10",
+    "script snes_event_vm_75",
+    "script snes_event_vm_76",
+    "here 312 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:313:48,48:693": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 241: tile (48,48) object 0 entity 16 -> SNES map 313 event 10021D) it leaves what the SNES event 693 leaves (ends on PR map 242)",
+   "kind": "routed",
+   "content": "091636eff091",
+   "seen": [
+    "routed map 241: tile (48,48) object 0 entity 16 -> SNES map 313 event 10021D",
+    "map 242 9 6",
+    "script snes_event_vm_77",
+    "script snes_event_vm_78",
+    "here 312 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:316:13,11:77": {
    "verdict": "harmless",
    "why": "in the game (routed map 321: tile (13,11) object 2 entity 6 -> SNES map 316 event 1002C0) it leaves what the SNES event 77 leaves (nothing given)",
@@ -6977,6 +7790,23 @@
    ],
    "port": "web-12345",
    "tools": "7d477a765e329ace",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:31:45,11:1860": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 209: tile (45,11) object 0 entity 26 -> SNES map 31 event 1000BB) it leaves what the SNES event 1860 leaves (ends on PR map 202)",
+   "kind": "routed",
+   "content": "b685a68f1e49",
+   "seen": [
+    "routed map 209: tile (45,11) object 0 entity 26 -> SNES map 31 event 1000BB",
+    "prflag +4:149",
+    "map 202 18 20",
+    "script snes_event_vm_79",
+    "script snes_event_vm_80",
+    "here 27 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:31:45,25:63": {
@@ -7111,6 +7941,22 @@
    ],
    "port": "web-12345",
    "tools": "7d477a765e329ace",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:322:48,47:832": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 346: tile (48,47) object 0 entity 3 -> SNES map 322 event 10014C) it leaves what the SNES event 832 leaves (ends on PR map 345)",
+   "kind": "routed",
+   "content": "1af8e3ee4d6b",
+   "seen": [
+    "routed map 346: tile (48,47) object 0 entity 3 -> SNES map 322 event 10014C",
+    "bit +D",
+    "map 345 4 4",
+    "script snes_event_vm_81",
+    "here 321 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:322:48,51:1545": {
@@ -7284,6 +8130,46 @@
    "tools": "7d477a765e329ace",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:326:13,25:740": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 347: npc (13,25) object 0 entity 9000 -> SNES map 326 event 2002F4) it leaves what the SNES event 740 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "8a504cf2f967",
+   "seen": [
+    "routed map 347: npc (13,25) object 0 entity 9000 -> SNES map 326 event 2002F4",
+    "map 12 178 163",
+    "script snes_event_vm_82",
+    "script snes_event_vm_83",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:326:13,32:257": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 347: npc (13,32) object 0 entity 39 -> SNES map 326 event 200300) it leaves what the SNES event 257 leaves (nothing given)",
+   "kind": "routed",
+   "content": "46f22608b406",
+   "seen": [
+    "routed map 347: npc (13,32) object 0 entity 39 -> SNES map 326 event 200300",
+    "bit +AA",
+    "bit -4F2",
+    "bit +4F5",
+    "bit +4F6",
+    "bit +4F7",
+    "bit +4F8",
+    "bit +4F9",
+    "bit +505",
+    "bit +506",
+    "bit +507",
+    "script snes_event_vm_84",
+    "here 326 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:326:13,38:790": {
    "verdict": "harmless",
    "why": "in the game (routed map 347: npc (13,38) object 0 entity 9004 -> SNES map 326 event 2002F9) it leaves what the SNES event 790 leaves (gil +1000; 1 fight(s))",
@@ -7346,6 +8232,21 @@
    "tools": "7d477a765e329ace",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:327:14,41:1269": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 349: tile (14,41) object 0 entity 1 -> SNES map 327 event 100151) it leaves what the SNES event 1269 leaves (ends on PR map 347)",
+   "kind": "routed",
+   "content": "1178a03e8c5b",
+   "seen": [
+    "routed map 349: tile (14,41) object 0 entity 1 -> SNES map 327 event 100151",
+    "map 347 17 22",
+    "script snes_event_vm_85",
+    "here 326 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:327:31,18:1209": {
    "verdict": "harmless",
    "why": "in the game (routed map 352: step on (31,18) -> SNES map 327 event 100153) it leaves what the SNES event 1209 leaves (ends on PR map 599)",
@@ -7367,6 +8268,23 @@
    ],
    "port": "web-12345",
    "tools": "687150c75cb0ce27",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:32:28,43:1106": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 30: npc (28,43) object 0 entity 26 -> SNES map 32 event 200078) it leaves what the SNES event 1106 leaves (ends on PR map 582)",
+   "kind": "routed",
+   "content": "cf986cce7b45",
+   "seen": [
+    "routed map 30: npc (28,43) object 0 entity 26 -> SNES map 32 event 200078",
+    "map 582 10 12",
+    "script snes_event_vm_86",
+    "script snes_event_vm_87",
+    "script snes_event_vm_88",
+    "here 289 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:32:30,49:71": {
@@ -7668,6 +8586,23 @@
    "tools": "7d477a765e329ace",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:345:40,27:810": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 370: tile (40,27) object 0 entity 29 -> SNES map 345 event 100124) it leaves what the SNES event 810 leaves (ends on PR map 371)",
+   "kind": "routed",
+   "content": "5379a8929b90",
+   "seen": [
+    "routed map 370: tile (40,27) object 0 entity 29 -> SNES map 345 event 100124",
+    "bit +101",
+    "bit +105",
+    "map 371 11 6",
+    "script snes_event_vm_89",
+    "here 345 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:345:45,33:811": {
    "verdict": "harmless",
    "why": "in the game (routed map 370: tile (45,33) object 0 entity 12 -> SNES map 345 event 100125) it leaves what the SNES event 811 leaves (ends on PR map 371)",
@@ -7700,6 +8635,54 @@
    ],
    "port": "web-12345",
    "tools": "7d477a765e329ace",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:348:10,29:824": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 375: tile (10,29) object 0 entity 5 -> SNES map 348 event 10012F) it leaves what the SNES event 824 leaves (ends on PR map 374)",
+   "kind": "routed",
+   "content": "0598484bdd42",
+   "seen": [
+    "routed map 375: tile (10,29) object 0 entity 5 -> SNES map 348 event 10012F",
+    "map 374 8 9",
+    "script snes_event_vm_90",
+    "script snes_event_vm_91",
+    "script snes_event_vm_92",
+    "here 348 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:348:11,19:266": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 375: tile (11,19) object 0 entity 1 -> SNES map 348 event 100128) it leaves what the SNES event 266 leaves (nothing given)",
+   "kind": "routed",
+   "content": "7fb5ef0d03a1",
+   "seen": [
+    "routed map 375: tile (11,19) object 0 entity 1 -> SNES map 348 event 100128",
+    "script snes_event_vm_10",
+    "here 348 owned"
+   ],
+   "port": "web-12345",
+   "tools": "6a62733e06264016",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:348:43,8:823": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 374: tile (43,8) object 0 entity 1 -> SNES map 348 event 10012E) it leaves what the SNES event 823 leaves (ends on PR map 375)",
+   "kind": "routed",
+   "content": "5c0a96189768",
+   "seen": [
+    "routed map 374: tile (43,8) object 0 entity 1 -> SNES map 348 event 10012E",
+    "map 375 12 37",
+    "script snes_event_vm_94",
+    "script snes_event_vm_95",
+    "script snes_event_vm_96",
+    "here 348 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:34:23,43:73": {
@@ -7781,6 +8764,40 @@
    ],
    "port": "web-12345",
    "tools": "7d477a765e329ace",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:359:48,48:275": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 383: tile (48,48) object 0 entity 27 -> SNES map 359 event 10013D) it leaves what the SNES event 275 leaves (ends on PR map 382)",
+   "kind": "routed",
+   "content": "011f59bcf115",
+   "seen": [
+    "routed map 383: tile (48,48) object 0 entity 27 -> SNES map 359 event 10013D",
+    "prflag +4:215",
+    "map 382 16 14",
+    "script snes_event_vm_97",
+    "script snes_event_vm_98",
+    "here 358 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:359:49,48:275": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 383: tile (49,48) object 0 entity 28 -> SNES map 359 event 10013D) it leaves what the SNES event 275 leaves (ends on PR map 382)",
+   "kind": "routed",
+   "content": "ed2ea03a920c",
+   "seen": [
+    "routed map 383: tile (49,48) object 0 entity 28 -> SNES map 359 event 10013D",
+    "prflag +4:215",
+    "map 382 16 14",
+    "script snes_event_vm_99",
+    "script snes_event_vm_100",
+    "here 358 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:359:54,44:276": {
@@ -7885,25 +8902,23 @@
    "date": "2026-12-24"
   },
   "snes/asked/trigger:361:56,51:1771": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 328: tile (56,51) object 0 entity 13 -> SNES map 361 event 10022E) against SNES event 1771: the SNES fights 0 time(s), the game 1",
+   "verdict": "harmless",
+   "why": "in the game (routed map 328: tile (56,51) object 0 entity 13 -> SNES map 361 event 10022E) it leaves what the SNES event 1771 leaves (gil +640)",
    "kind": "routed",
    "content": "320aeb753239",
    "seen": [
     "routed map 328: tile (56,51) object 0 entity 13 -> SNES map 361 event 10022E",
     "bit +106",
-    "gil 5640",
-    "battle",
-    "script sc_b_none",
+    "gil 640",
     "here 361 owned"
    ],
    "port": "web-12345",
-   "tools": "687150c75cb0ce27",
+   "tools": "2bc82ff7daec4eda",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:361:56,52:1770": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 328: tile (56,52) object 0 entity 12 -> SNES map 361 event 10022D) against SNES event 1770: the SNES fights 0 time(s), the game 1",
+   "verdict": "harmless",
+   "why": "in the game (routed map 328: tile (56,52) object 0 entity 12 -> SNES map 361 event 10022D) it leaves what the SNES event 1770 leaves (gil +5320; 1 fight(s))",
    "kind": "routed",
    "content": "7dfb3f66b682",
    "seen": [
@@ -7915,7 +8930,7 @@
     "here 361 owned"
    ],
    "port": "web-12345",
-   "tools": "687150c75cb0ce27",
+   "tools": "2bc82ff7daec4eda",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:361:56,53:1769": {
@@ -7949,8 +8964,8 @@
    "date": "2026-12-24"
   },
   "snes/asked/trigger:361:57,48:1775": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 328: tile (57,48) object 0 entity 17 -> SNES map 361 event 100232) against SNES event 1775: the SNES fights 0 time(s), the game 1",
+   "verdict": "harmless",
+   "why": "in the game (routed map 328: tile (57,48) object 0 entity 17 -> SNES map 361 event 100232) it leaves what the SNES event 1775 leaves (gil +15240; 1 fight(s))",
    "kind": "routed",
    "content": "0f9dbd00cb4e",
    "seen": [
@@ -7962,7 +8977,7 @@
     "here 361 owned"
    ],
    "port": "web-12345",
-   "tools": "687150c75cb0ce27",
+   "tools": "2bc82ff7daec4eda",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:361:57,53:1768": {
@@ -8026,20 +9041,18 @@
    "date": "2026-12-24"
   },
   "snes/asked/trigger:361:58,47:1777": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 328: tile (58,47) object 0 entity 19 -> SNES map 361 event 100234) against SNES event 1777: the SNES fights 0 time(s), the game 1",
+   "verdict": "harmless",
+   "why": "in the game (routed map 328: tile (58,47) object 0 entity 19 -> SNES map 361 event 100234) it leaves what the SNES event 1777 leaves (gil +40960)",
    "kind": "routed",
    "content": "0dbf88e9efa0",
    "seen": [
     "routed map 328: tile (58,47) object 0 entity 19 -> SNES map 361 event 100234",
     "bit +10C",
-    "gil 45960",
-    "battle",
-    "script sc_b_none",
+    "gil 40960",
     "here 361 owned"
    ],
    "port": "web-12345",
-   "tools": "687150c75cb0ce27",
+   "tools": "2bc82ff7daec4eda",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:363:32,9:273": {
@@ -8079,6 +9092,26 @@
    ],
    "port": "web-12345",
    "tools": "45ccdc57b5f05ac8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:363:37,13:269": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 377: tile (37,13) object 0 entity 41 -> SNES map 363 event 100139) it leaves what the SNES event 269 leaves (ends on PR map 383)",
+   "kind": "routed",
+   "content": "761bc399335e",
+   "seen": [
+    "placed the walk stopped at 36,13",
+    "routed map 377: tile (37,13) object 0 entity 41 -> SNES map 363 event 100139",
+    "bit +74",
+    "bit +1EC",
+    "bit +54D",
+    "map 383 47 48",
+    "script snes_event_vm_101",
+    "script snes_event_vm_102",
+    "here 359 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:363:38,4:276": {
@@ -8170,6 +9203,22 @@
    "tools": "45ccdc57b5f05ac8",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:370:10,8:199": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 407: tile (11,8) object 0 entity 4 -> SNES map 370 event 1001D2) it leaves what the SNES event 199 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "723d5d1bffc7",
+   "seen": [
+    "routed map 407: tile (11,8) object 0 entity 4 -> SNES map 370 event 1001D2",
+    "prflag +2:183",
+    "map 19 122 87",
+    "script snes_event_vm_103",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:370:11,31:223": {
    "verdict": "harmless",
    "why": "in the game (routed map 407: tile (11,31) object 0 entity 2 -> SNES map 370 event 1001D1) it leaves what the SNES event 223 leaves (spell 440, ability 174, ability 893; 1 fight(s); ends on PR map 19; held battle)",
@@ -8193,6 +9242,22 @@
    ],
    "port": "web-12345",
    "tools": "687150c75cb0ce27",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:370:11,8:199": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 407: tile (11,8) object 0 entity 4 -> SNES map 370 event 1001D2) it leaves what the SNES event 199 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "1e6c567a0668",
+   "seen": [
+    "routed map 407: tile (11,8) object 0 entity 4 -> SNES map 370 event 1001D2",
+    "prflag +2:183",
+    "map 19 122 87",
+    "script snes_event_vm_104",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:370:12,31:223": {
@@ -8220,6 +9285,22 @@
    "tools": "c4a4607ea385ccdd",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:370:12,8:199": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 407: tile (12,8) object 0 entity 5 -> SNES map 370 event 1001D2) it leaves what the SNES event 199 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "756655f27095",
+   "seen": [
+    "routed map 407: tile (12,8) object 0 entity 5 -> SNES map 370 event 1001D2",
+    "prflag +2:183",
+    "map 19 122 87",
+    "script snes_event_vm_105",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:370:13,31:223": {
    "verdict": "harmless",
    "why": "in the game (routed map 407: placed on (13,31) -> SNES map 370 event 1001D1) it leaves what the SNES event 223 leaves (items 262x+1; spell 440, ability 174, ability 892; 1 fight(s); ends on PR map 19; held battle)",
@@ -8243,6 +9324,38 @@
    ],
    "port": "web-12345",
    "tools": "1c0d0466f632600a",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:370:13,8:199": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 407: tile (13,8) object 0 entity 6 -> SNES map 370 event 1001D2) it leaves what the SNES event 199 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "7d64f2d4529d",
+   "seen": [
+    "routed map 407: tile (13,8) object 0 entity 6 -> SNES map 370 event 1001D2",
+    "prflag +2:183",
+    "map 19 122 87",
+    "script snes_event_vm_106",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:370:14,8:199": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 407: tile (13,8) object 0 entity 6 -> SNES map 370 event 1001D2) it leaves what the SNES event 199 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "7985ddcd64a8",
+   "seen": [
+    "routed map 407: tile (13,8) object 0 entity 6 -> SNES map 370 event 1001D2",
+    "prflag +2:183",
+    "map 19 122 87",
+    "script snes_event_vm_107",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:370:9,31:223": {
@@ -8818,6 +9931,19 @@
    "tools": "45ccdc57b5f05ac8",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:37:39,39:1606": {
+   "verdict": "confirmed",
+   "why": "no SNES record to set it against; in the game (routed map 37: npc (39,39) object 0 entity 31 -> SNES map 37 event 200283): nothing",
+   "kind": "routed",
+   "content": "2ca7d092a2c4",
+   "seen": [
+    "routed map 37: npc (39,39) object 0 entity 31 -> SNES map 37 event 200283",
+    "here 37 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:380:17,13:1468": {
    "verdict": "harmless",
    "why": "in the game (routed map 411: tile (17,13) object 0 entity 20 -> SNES map 380 event 100205) it leaves what the SNES event 1468 leaves (1 fight(s))",
@@ -9322,6 +10448,125 @@
    "tools": "53d04ae123d4a17b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:386:12,27:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (12,27) object 0 entity 67 -> SNES map 386 event 100201) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "b2e3ef9b3fc9",
+   "seen": [
+    "routed map 424: tile (12,27) object 0 entity 67 -> SNES map 386 event 100201",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_108",
+    "script snes_event_vm_109",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:12,28:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (12,28) object 0 entity 73 -> SNES map 386 event 100201) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "d9b305997b1d",
+   "seen": [
+    "routed map 424: tile (12,28) object 0 entity 73 -> SNES map 386 event 100201",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_110",
+    "script snes_event_vm_111",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:13,28:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (13,28) object 0 entity 68 -> SNES map 386 event 100201) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "5ccb44c32360",
+   "seen": [
+    "routed map 424: tile (13,28) object 0 entity 68 -> SNES map 386 event 100201",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_112",
+    "script snes_event_vm_113",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "1d863ba52c2435e4",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:13,30:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (13,30) object 0 entity 81 -> SNES map 386 event 100202) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "94a287a78a49",
+   "seen": [
+    "routed map 424: tile (13,30) object 0 entity 81 -> SNES map 386 event 100202",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_2",
+    "script snes_event_vm_3",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:14,27:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (14,27) object 0 entity 78 -> SNES map 386 event 100202) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "591191be2a6b",
+   "seen": [
+    "routed map 424: tile (14,27) object 0 entity 78 -> SNES map 386 event 100202",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_4",
+    "script snes_event_vm_5",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:14,28:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (14,28) object 0 entity 79 -> SNES map 386 event 100202) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "885cb4287038",
+   "seen": [
+    "routed map 424: tile (14,28) object 0 entity 79 -> SNES map 386 event 100202",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_6",
+    "script snes_event_vm_7",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:14,29:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (14,29) object 0 entity 80 -> SNES map 386 event 100202) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "95eb78a07afc",
+   "seen": [
+    "routed map 424: tile (14,29) object 0 entity 80 -> SNES map 386 event 100202",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_8",
+    "script snes_event_vm_9",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:386:14,32:1462": {
    "verdict": "harmless",
    "why": "in the game (routed map 424: step on (14,32) -> SNES map 386 event 100200) it leaves what the SNES event 1462 leaves (nothing given)",
@@ -9349,6 +10594,74 @@
    ],
    "port": "web-12345",
    "tools": "53d04ae123d4a17b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:15,28:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (16,27) object 0 entity 69 -> SNES map 386 event 100201) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "2eb3b7a0707b",
+   "seen": [
+    "routed map 424: tile (16,27) object 0 entity 69 -> SNES map 386 event 100201",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_10",
+    "script snes_event_vm_11",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:15,30:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (15,30) object 0 entity 82 -> SNES map 386 event 100202) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "f21bc6dac413",
+   "seen": [
+    "routed map 424: tile (15,30) object 0 entity 82 -> SNES map 386 event 100202",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_12",
+    "script snes_event_vm_13",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:16,27:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (16,27) object 0 entity 66 -> SNES map 386 event 100201) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "a54c416d8aed",
+   "seen": [
+    "routed map 424: tile (16,27) object 0 entity 66 -> SNES map 386 event 100201",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_14",
+    "script snes_event_vm_15",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:386:16,28:1465": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 424: tile (16,28) object 0 entity 74 -> SNES map 386 event 100201) it leaves what the SNES event 1465 leaves (ends on PR map 423)",
+   "kind": "routed",
+   "content": "c110fd764821",
+   "seen": [
+    "routed map 424: tile (16,28) object 0 entity 74 -> SNES map 386 event 100201",
+    "bit +1FC",
+    "map 423 16 14",
+    "script snes_event_vm_16",
+    "script snes_event_vm_17",
+    "here 385 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:386:21,24:1462": {
@@ -9488,6 +10801,53 @@
    "tools": "287766f527f84edf",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:387:38,13:1393": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 429: tile (38,13) object 0 entity 5 -> SNES map 387 event 100240) it leaves what the SNES event 1393 leaves (ends on PR map 430)",
+   "kind": "routed",
+   "content": "8c79c0800722",
+   "seen": [
+    "routed map 429: tile (38,13) object 0 entity 5 -> SNES map 387 event 100240",
+    "map 430 7 8",
+    "script snes_event_vm_18",
+    "script snes_event_vm_19",
+    "script snes_event_vm_20",
+    "here 387 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:387:54,16:1394": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 430: tile (54,16) object 0 entity 16 -> SNES map 387 event 100241) it leaves what the SNES event 1394 leaves (ends on PR map 429)",
+   "kind": "routed",
+   "content": "72e23bc0fd92",
+   "seen": [
+    "routed map 430: tile (54,16) object 0 entity 16 -> SNES map 387 event 100241",
+    "map 429 10 9",
+    "script snes_event_vm_21",
+    "script snes_event_vm_22",
+    "script snes_event_vm_23",
+    "here 387 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:38:58,39:1607": {
+   "verdict": "confirmed",
+   "why": "no SNES record to set it against; in the game (routed map 36: npc (58,39) object 0 entity 31 -> SNES map 38 event 200284): nothing",
+   "kind": "routed",
+   "content": "0f709a73d512",
+   "seen": [
+    "routed map 36: npc (58,39) object 0 entity 31 -> SNES map 38 event 200284",
+    "here 38 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:392:15,6:1401": {
    "verdict": "harmless",
    "why": "in the game (routed map 442: npc (15,6) object 0 entity 9000 -> SNES map 392 event 200243) it leaves what the SNES event 1401 leaves (items 52x+1; ability 893; 1 fight(s))",
@@ -9526,6 +10886,31 @@
    ],
    "port": "web-12345",
    "tools": "53d04ae123d4a17b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:393:45,4:1364": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6) it leaves what the SNES event 1364 leaves (items 60x-1, 61x-1, 77x-1, 178x-1, 213x-2; party -1 -2 -3 -4)",
+   "kind": "routed",
+   "content": "bf7cbfb514b0",
+   "seen": [
+    "routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6",
+    "bit +158",
+    "bit +163",
+    "item 60 -1",
+    "item 61 -1",
+    "item 77 -1",
+    "item 178 -1",
+    "item 213 -2",
+    "party -1",
+    "party -2",
+    "party -3",
+    "party -4",
+    "script snes_event_vm_23",
+    "script snes_event_vm_24"
+   ],
+   "port": "web-12345",
+   "tools": "2bc82ff7daec4eda",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:393:46,15:1355": {
@@ -9608,6 +10993,31 @@
    ],
    "port": "web-12345",
    "tools": "53d04ae123d4a17b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:393:49,4:1365": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: tile (49,4) object 0 entity 11 -> SNES map 393 event 1001F7) it leaves what the SNES event 1365 leaves (items 59x+2, 60x-1, 61x-1, 77x-1, 176x+1, 177x+1, 178x-1, 213x-1; party -1 -2 -3 -4)",
+   "kind": "routed",
+   "content": "d90499a687ac",
+   "seen": [
+    "routed map 443: tile (49,4) object 0 entity 11 -> SNES map 393 event 1001F7",
+    "bit +15C",
+    "bit +163",
+    "item 59 2",
+    "item 60 -1",
+    "item 61 -1",
+    "item 77 -1",
+    "item 176 1",
+    "item 177 1",
+    "item 178 -1",
+    "item 213 -1",
+    "party -1",
+    "party -2",
+    "party -3"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:394:19,41:1372": {
@@ -9697,6 +11107,39 @@
    ],
    "port": "web-12345",
    "tools": "217d6096fbee556f",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:3:57,65:566": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 18: tile (57,65) object 0 entity 64 -> SNES map 3 event 10002E) it leaves what the SNES event 566 leaves (ends on PR map 599)",
+   "kind": "routed",
+   "content": "dfaacb13cb58",
+   "seen": [
+    "routed map 18: tile (57,65) object 0 entity 64 -> SNES map 3 event 10002E",
+    "bit +C4",
+    "map 599 7 6",
+    "here 343 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:400:15,9:1386": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 444: tile (15,9) object 0 entity 1 -> SNES map 400 event 1001FA) it leaves what the SNES event 1386 leaves (ends on PR map 453)",
+   "kind": "routed",
+   "content": "898a23fb0f06",
+   "seen": [
+    "routed map 444: tile (15,9) object 0 entity 1 -> SNES map 400 event 1001FA",
+    "bit +16F",
+    "prflag +4:219",
+    "map 453 27 46",
+    "script snes_event_vm_26",
+    "script snes_event_vm_27",
+    "here 404 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:403:45,34:1372": {
@@ -9822,6 +11265,38 @@
    ],
    "port": "web-12345",
    "tools": "287766f527f84edf",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:40:8,20:78": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 210: tile (8,20) object 0 entity 43 -> SNES map 40 event 1000C7) it leaves what the SNES event 78 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "746aba5c9406",
+   "seen": [
+    "routed map 210: tile (8,20) object 0 entity 43 -> SNES map 40 event 1000C7",
+    "map 1 169 86",
+    "script snes_event_vm_28",
+    "script snes_event_vm_29",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:40:8,21:78": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 210: tile (8,20) object 0 entity 43 -> SNES map 40 event 1000C7) it leaves what the SNES event 78 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "0c67b37de476",
+   "seen": [
+    "routed map 210: tile (8,20) object 0 entity 43 -> SNES map 40 event 1000C7",
+    "map 1 169 86",
+    "script snes_event_vm_30",
+    "script snes_event_vm_31",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:413:45,34:1387": {
@@ -10009,6 +11484,22 @@
    "tools": "53d04ae123d4a17b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:430:43,10:719": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 237: tile (43,10) object 0 entity 5 -> SNES map 430 event 10021F) it leaves what the SNES event 719 leaves (ends on PR map 238)",
+   "kind": "routed",
+   "content": "7e0b7c00887d",
+   "seen": [
+    "routed map 237: tile (43,10) object 0 entity 5 -> SNES map 430 event 10021F",
+    "map 238 4 9",
+    "script snes_event_vm_32",
+    "script snes_event_vm_33",
+    "here 325 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:433:8,11:494": {
    "verdict": "harmless",
    "why": "in the game (routed map 494: npc (8,11) object 0 entity 5 -> SNES map 433 event 2000EB) it leaves what the SNES event 494 leaves (nothing given)",
@@ -10067,6 +11558,36 @@
    ],
    "port": "web-12345",
    "tools": "287766f527f84edf",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:43:22,16:836": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 211: tile (22,16) object 0 entity 98 -> SNES map 43 event 10014B) it leaves what the SNES event 836 leaves (ends on PR map 212)",
+   "kind": "routed",
+   "content": "41885de375da",
+   "seen": [
+    "routed map 211: tile (22,16) object 0 entity 98 -> SNES map 43 event 10014B",
+    "bit +1FC",
+    "map 212 2 8",
+    "here 44 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:43:34,46:847": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 211: tile (34,46) object 2 entity 9 -> SNES map 43 event 100155) it leaves what the SNES event 847 leaves (ends on PR map 224)",
+   "kind": "routed",
+   "content": "78d565f94652",
+   "seen": [
+    "routed map 211: tile (34,46) object 2 entity 9 -> SNES map 43 event 100155",
+    "bit +1FC",
+    "map 224 3 10",
+    "here 48 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:43:47,10:1189": {
@@ -10136,6 +11657,24 @@
    ],
    "port": "web-12345",
    "tools": "7dd9338f41cf93fe",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:466:20,30:1349": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 177: npc (20,30) object 0 entity 80 -> SNES map 466 event 20023B) it leaves what the SNES event 1349 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "82f9c6e19941",
+   "seen": [
+    "routed map 177: npc (20,30) object 0 entity 80 -> SNES map 466 event 20023B",
+    "bit -463",
+    "prflag +2:183",
+    "map 19 173 234",
+    "script snes_event_vm_36",
+    "script snes_event_vm_37",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:472:11,22:1849": {
@@ -10226,6 +11765,20 @@
    "tools": "096ac74478b1926b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:493:56,40:1655": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 551: tile (56,40) object 0 entity 26 -> SNES map 493 event 100263) it leaves what the SNES event 1655 leaves (ends on PR map 550)",
+   "kind": "routed",
+   "content": "7417a26b6f5a",
+   "seen": [
+    "routed map 551: tile (56,40) object 0 entity 26 -> SNES map 493 event 100263",
+    "map 550 3 3",
+    "here 492 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:493:57,34:1677": {
    "verdict": "harmless",
    "why": "in the game (routed map 551: npc (57,34) object 0 entity 27 -> SNES map 493 event 200385) it leaves what the SNES event 1677 leaves (1 fight(s); held battle)",
@@ -10244,6 +11797,22 @@
    ],
    "port": "web-12345",
    "tools": "096ac74478b1926b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:497:22,11:1686": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 553: tile (22,11) object 0 entity 35 -> SNES map 497 event 10026E) it leaves what the SNES event 1686 leaves (ends on PR map 565)",
+   "kind": "routed",
+   "content": "022e64a04d48",
+   "seen": [
+    "routed map 553: tile (22,11) object 0 entity 35 -> SNES map 497 event 10026E",
+    "bit +1FC",
+    "map 565 17 3",
+    "script snes_event_vm_38",
+    "here 505 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:497:22,30:1696": {
@@ -10563,6 +12132,39 @@
    "tools": "096ac74478b1926b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:505:53,10:1687": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 565: tile (53,10) object 0 entity 4 -> SNES map 505 event 10026F) it leaves what the SNES event 1687 leaves (ends on PR map 553)",
+   "kind": "routed",
+   "content": "25e3afeeaa19",
+   "seen": [
+    "routed map 565: tile (53,10) object 0 entity 4 -> SNES map 505 event 10026F",
+    "bit +1FC",
+    "prflag +4:129",
+    "map 553 22 11",
+    "script snes_event_vm_3",
+    "here 497 owned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:505:58,25:1688": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 565: tile (58,25) object 0 entity 6 -> SNES map 505 event 100270) it leaves what the SNES event 1688 leaves (ends on PR map 566)",
+   "kind": "routed",
+   "content": "7aa57d1cd61a",
+   "seen": [
+    "routed map 565: tile (58,25) object 0 entity 6 -> SNES map 505 event 100270",
+    "bit +1FC",
+    "map 566 12 21",
+    "script snes_event_vm_2",
+    "here 506 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "0b21e4a0d0ed5a3c",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:508:39,42:1700": {
    "verdict": "harmless",
    "why": "in the game (routed map 568: npc (39,42) object 0 entity 5 -> SNES map 508 event 200394) it leaves what the SNES event 1700 leaves (1 fight(s))",
@@ -10597,17 +12199,79 @@
    "tools": "096ac74478b1926b",
    "date": "2026-12-24"
   },
-  "snes/asked/trigger:509:30,18:1924": {
-   "verdict": "confirmed",
-   "why": "in the game (nothing said) no event of the mod's answered",
+  "snes/asked/trigger:508:45,34:1897": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 568: npc (45,34) object 0 entity 9000 -> SNES map 508 event 2001C9) it leaves what the SNES event 1897 leaves (ends on PR map 582)",
    "kind": "routed",
-   "content": "6d54cd3a0685",
+   "content": "a77746453b27",
    "seen": [
-    "stuck the party can't step on the cell (the room's own collision)",
+    "routed map 568: npc (45,34) object 0 entity 9000 -> SNES map 508 event 2001C9",
+    "map 582 10 12",
+    "script snes_event_vm_39",
+    "script snes_event_vm_40",
+    "script snes_event_vm_41",
+    "here 289 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:508:48,59:1693": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 568: tile (48,59) object 0 entity 2 -> SNES map 508 event 100275) it leaves what the SNES event 1693 leaves (ends on PR map 567)",
+   "kind": "routed",
+   "content": "af8ac97710ee",
+   "seen": [
+    "routed map 568: tile (48,59) object 0 entity 2 -> SNES map 508 event 100275",
+    "bit +1FC",
+    "map 567 21 4",
+    "script snes_event_vm_42",
+    "here 507 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:508:50,34:1925": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 568: tile (50,34) object 0 entity 3 -> SNES map 508 event 100276) it leaves what the SNES event 1925 leaves (ends on PR map 569)",
+   "kind": "routed",
+   "content": "ab275140d827",
+   "seen": [
+    "routed map 568: tile (50,34) object 0 entity 3 -> SNES map 508 event 100276",
+    "bit +1FC",
+    "map 569 30 50",
+    "script snes_event_vm_43",
+    "script snes_event_vm_44",
     "here 509 owned"
    ],
    "port": "web-12345",
-   "tools": "8e178bd63ecba073",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:509:30,18:1924": {
+   "verdict": "confirmed",
+   "why": "no SNES record to set it against; in the game (routed map 569: step on (30,18) -> SNES map 509 event 100180): items 59x+2, 176x+1, 177x+1, 213x+1; 1 fight(s); ends on PR map 409; held battle",
+   "kind": "routed",
+   "content": "6d54cd3a0685",
+   "seen": [
+    "routed map 569: step on (30,18) -> SNES map 509 event 100180",
+    "held battle",
+    "bit +105",
+    "bit -1F5",
+    "bit +1FE",
+    "prflag +2:183",
+    "prflag +4:136",
+    "prflag +4:137",
+    "prflag +4:144",
+    "prflag +4:145",
+    "prflag +4:148",
+    "prflag +4:152",
+    "prflag +4:163",
+    "prflag +4:164"
+   ],
+   "port": "web-12345",
+   "tools": "e8dc286bdf158999",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:509:30,20:1827": {
@@ -10635,6 +12299,22 @@
    "tools": "096ac74478b1926b",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:509:30,50:1695": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 569: tile (30,50) object 0 entity 26 -> SNES map 509 event 100277) it leaves what the SNES event 1695 leaves (ends on PR map 568)",
+   "kind": "routed",
+   "content": "8104d456af7b",
+   "seen": [
+    "routed map 569: tile (30,50) object 0 entity 26 -> SNES map 509 event 100277",
+    "bit +1FC",
+    "map 568 18 6",
+    "script snes_event_vm_45",
+    "here 508 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:50:50,16:181": {
    "verdict": "harmless",
    "why": "in the game (routed map 201: step on (50,16) -> SNES map 50 event 10011D) it leaves what the SNES event 181 leaves (nothing given)",
@@ -10648,6 +12328,83 @@
    ],
    "port": "web-12345",
    "tools": "217d6096fbee556f",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:510:0,16:746": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 656: npc (0,16) object 0 entity 9002 -> SNES map 510 event 2002D9) it leaves what the SNES event 746 leaves (ends on PR map 1)",
+   "kind": "routed",
+   "content": "a0696842a829",
+   "seen": [
+    "routed map 656: npc (0,16) object 0 entity 9002 -> SNES map 510 event 2002D9",
+    "map 1 184 133",
+    "script snes_event_vm_46",
+    "script snes_event_vm_47",
+    "script snes_event_vm_48",
+    "here 0 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:510:3,13:1077": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 656: npc (3,13) object 0 entity 9009 -> SNES map 510 event 2002DB) it leaves what the SNES event 1077 leaves (ends on PR map 568)",
+   "kind": "routed",
+   "content": "b718b99831e8",
+   "seen": [
+    "routed map 656: npc (3,13) object 0 entity 9009 -> SNES map 510 event 2002DB",
+    "bit +79",
+    "bit -C8",
+    "bit +CA",
+    "map 568 18 6",
+    "script snes_event_vm_49",
+    "script snes_event_vm_50",
+    "script snes_event_vm_51",
+    "here 508 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:510:3,16:745": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 656: npc (3,16) object 0 entity 9003 -> SNES map 510 event 2002D8) it leaves what the SNES event 745 leaves (ends on PR map 12)",
+   "kind": "routed",
+   "content": "415c153e532e",
+   "seen": [
+    "routed map 656: npc (3,16) object 0 entity 9003 -> SNES map 510 event 2002D8",
+    "bit -C8",
+    "bit +C9",
+    "map 12 76 111",
+    "script snes_event_vm_52",
+    "script snes_event_vm_53",
+    "script snes_event_vm_54",
+    "here 1 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:510:6,16:747": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 656: npc (6,16) object 0 entity 9008 -> SNES map 510 event 2002DA) it leaves what the SNES event 747 leaves (ends on PR map 19)",
+   "kind": "routed",
+   "content": "0b58e9f39760",
+   "seen": [
+    "routed map 656: npc (6,16) object 0 entity 9008 -> SNES map 510 event 2002DA",
+    "bit +79",
+    "bit -C8",
+    "bit +CA",
+    "prflag +2:183",
+    "map 19 147 82",
+    "script snes_event_vm_55",
+    "script snes_event_vm_56",
+    "script snes_event_vm_57",
+    "here 2 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:51:38,21:644": {
@@ -10798,6 +12555,31 @@
    "tools": "217d6096fbee556f",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:76:32,14:1447": {
+   "verdict": "confirmed",
+   "why": "no SNES record to set it against; in the game (routed map 73: step on (32,14) -> SNES map 76 event 100173): items 59x+2, 176x+1, 177x+1, 213x+1; ends on PR map 409",
+   "kind": "routed",
+   "content": "9c32bccd4e06",
+   "seen": [
+    "routed map 73: step on (32,14) -> SNES map 76 event 100173",
+    "bit +105",
+    "bit -1F5",
+    "bit +1FE",
+    "prflag +2:183",
+    "prflag +4:136",
+    "prflag +4:137",
+    "prflag +4:144",
+    "prflag +4:145",
+    "prflag +4:148",
+    "prflag +4:152",
+    "prflag +4:163",
+    "prflag +4:164",
+    "prflag +4:199"
+   ],
+   "port": "web-12345",
+   "tools": "9f31a274784c4315",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:76:35,14:1447": {
    "verdict": "confirmed",
    "why": "no SNES record to set it against; in the game (routed map 73: step on (35,14) -> SNES map 76 event 100173): items 59x+2, 176x+1, 177x+1, 213x+1; ends on PR map 409",
@@ -10821,6 +12603,22 @@
    ],
    "port": "web-12345",
    "tools": "bea2ccca65d89e6b",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:76:35,31:691": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 73: tile (35,31) object 0 entity 34 -> SNES map 76 event 100022) it leaves what the SNES event 691 leaves (ends on PR map 72)",
+   "kind": "routed",
+   "content": "de6a7f528eef",
+   "seen": [
+    "routed map 73: tile (35,31) object 0 entity 34 -> SNES map 76 event 100022",
+    "bit +101",
+    "map 72 12 5",
+    "script snes_event_vm_58",
+    "here 73 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:76:38,14:1448": {
@@ -10852,6 +12650,24 @@
    ],
    "port": "web-12345",
    "tools": "217d6096fbee556f",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:79:36,53:1494": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 81: npc (36,53) object 0 entity 12 -> SNES map 79 event 200105) it leaves what the SNES event 1494 leaves (nothing given)",
+   "kind": "routed",
+   "content": "a7bcce5c7915",
+   "seen": [
+    "routed map 81: npc (36,53) object 0 entity 12 -> SNES map 79 event 200105",
+    "bit +4C",
+    "script snes_event_vm_59",
+    "script snes_event_vm_60",
+    "script snes_event_vm_61",
+    "script snes_event_vm_62",
+    "here 79 owned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:83:12,37:102": {
@@ -10964,6 +12780,34 @@
    "tools": "217d6096fbee556f",
    "date": "2026-12-24"
   },
+  "snes/asked/trigger:97:44,40:695": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 55: tile (44,40) object 0 entity 19 -> SNES map 97 event 100028) it leaves what the SNES event 695 leaves (ends on PR map 56)",
+   "kind": "routed",
+   "content": "56d29676131d",
+   "seen": [
+    "routed map 55: tile (44,40) object 0 entity 19 -> SNES map 97 event 100028",
+    "map 56 14 18",
+    "here 98 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:97:45,40:695": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 55: tile (45,40) object 0 entity 20 -> SNES map 97 event 100028) it leaves what the SNES event 695 leaves (ends on PR map 56)",
+   "kind": "routed",
+   "content": "deeca8c99d65",
+   "seen": [
+    "routed map 55: tile (45,40) object 0 entity 20 -> SNES map 97 event 100028",
+    "map 56 14 18",
+    "here 98 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
+   "date": "2026-12-24"
+  },
   "snes/asked/trigger:97:45,51:696": {
    "verdict": "harmless",
    "why": "in the game (routed map 55: tile (45,51) object 0 entity 5 -> SNES map 97 event 100029) it leaves what the SNES event 696 leaves (ends on PR map 54)",
@@ -10979,6 +12823,20 @@
    ],
    "port": "web-12345",
    "tools": "7dd9338f41cf93fe",
+   "date": "2026-12-24"
+  },
+  "snes/asked/trigger:97:46,40:695": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 55: tile (46,40) object 0 entity 21 -> SNES map 97 event 100028) it leaves what the SNES event 695 leaves (ends on PR map 56)",
+   "kind": "routed",
+   "content": "8596685f257b",
+   "seen": [
+    "routed map 55: tile (46,40) object 0 entity 21 -> SNES map 97 event 100028",
+    "map 56 14 18",
+    "here 98 unowned"
+   ],
+   "port": "web-12345",
+   "tools": "52b21c7d2f3853c8",
    "date": "2026-12-24"
   },
   "snes/asked/trigger:99:20,49:1": {
