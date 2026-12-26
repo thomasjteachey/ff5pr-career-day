@@ -314,6 +314,11 @@ byte, `careerday_base.sfc` has none).
 | **Town and dungeon speed** (C0123E): everyone runs with B | The remaster's own: the dash button, or Default Speed |
 | **Encounter switch** (C0CAB2), **walk speeds hidden in the config** (C2FBE9), **L+R+Select ends a battle** (C116E6) | The remaster's own switch; no such list there; combat stays the remaster's |
 
+Checked in the game on 2026-12-25 (seed 12345): Optimal and Keep after a job change, an ability change (Equip Swords set, then
+removed), each choice's help line, L/R in the magic, equipment, job, ability and status menus, paging in the item and ability
+lists; speeds on foot 1.2 -> 2.4 (Default Speed on Run: the button walks), chocobos and the wind drake 1.8 -> 3.6 (0.9 held),
+the ship 2.4 -> 4.8 (1.2 held), the airship 4 -> 8 (1 held). Not checked: the submarine, a scene's own moves, the shop lists.
+
 ## Test bed (built 2026-12-10)
 
 Built by `tools/ff5_careerday_base.py` with our own IPS code (`snes_patch`, run isolated);
