@@ -4,8 +4,10 @@
  "game": "ff5",
  "name": "cd-route",
  "set": {"savesandbox": "C:/Projects/Gamedev/ff6-mod/pr/build/ff5_check/saves"},
- "minutes": 20,
+ "minutes": 25,
  "start": ["titlesettle", "newgame", "until \\[snesev\\] start: New Game on map 1: 120 check logfile",
+           "until (naming: entered|unknown command) 120 check naming Butz every 2",
+           "until (naming: closed|unknown command) 40 check naming every 2 repeat press action",
            "until done: 120 check snesev status every 2 repeat press action",
            "until scene field; map 1;(?!.*title window) 90 every 2 repeat press action", "sleep 3",
            "snesev items", "cdbgm", "fixture vehicles", "state"],
@@ -21,6 +23,10 @@
   {"id": "world-3", "about": "the warp area's world 3 star", "from": "warp-area", "do": "talk e9008", "answer": [0], "map": 19},
   {"id": "trench", "about": "a VM warp (the package's own warp to SNES map 414, the Trench: event 1238) to a key item lock's room", "do": ["snesev run event:1238 414"], "map": 462, "snes_map": 414},
   {"id": "lock-closed", "about": "the Trench page lock (SNES map 414, cell 19,46: Career Day's own condition list for the trigger) without key item bit 1BA: the blocking event 244", "do": ["snesev bit 1BA 0", "snesev talk e7", "until entry [0-9A-F]+ case 0 -> event 244\\b 30 check logfile"], "map": 462, "pass": ["talk e7: routed \\(map 462: tile \\(19,46\\)"]},
-  {"id": "lock-open", "about": "the same lock with the key item's bit set (and the page already taken, bit 0A1, so the page scene and its boss don't start): the lock lets the party through (case 2, no event); without the page bit the key item's case runs the page event 1474 and its boss fight (not in this test: that fight doesn't end headless, harness-gaps 18)", "do": ["snesev bit 1BA 1", "snesev bit 0A1 1", "snesev talk e7", "until entry [0-9A-F]+ case 2 -> event 0\\b 30 check logfile"], "map": 462, "pass": ["talk e7: routed \\(map 462: tile \\(19,46\\)"]}
+  {"id": "lock-open", "about": "the same lock with the key item's bit set (and the page already taken, bit 0A1, so the page scene and its boss don't start): the lock lets the party through (case 2, no event); without the page bit the key item's case runs the page event 1474 and its boss fight (not in this test: that fight doesn't end headless, harness-gaps 18)", "do": ["snesev bit 1BA 1", "snesev bit 0A1 1", "snesev talk e7", "until entry [0-9A-F]+ case 2 -> event 0\\b 30 check logfile"], "map": 462, "pass": ["talk e7: routed \\(map 462: tile \\(19,46\\)"]},
+  {"id": "step-reward", "about": "a real footstep (`snesev walk`, not `snesev talk`, which starts the event by hand) onto a reward cell of SNES map 85: the mod's event gives its slot's reward and sets the flag that the cell is done", "do": ["snesev walk base", "snesev walk start step-reward 78 1 85 e5 set=-268 face=0 secs=60", "until walk (done|error) step-reward\\b 120 check snesev walk status every 1"], "map": 78, "snes_map": 85, "pass": ["walk done step-reward \\| routed map 78: tile \\(49,29\\).*bit \\+2;.*bit \\+10C;.*(item |spell |ability |taught |job |gil |bit \\+)"]},
+  {"id": "step-lock", "about": "a footstep onto the Trench page lock without key item bit 1BA: the blocking event 244", "do": ["snesev walk base", "snesev walk start step-lock 462 1 414 e7 set=-442,-161 secs=60", "until walk (done|error) step-lock\\b 120 check snesev walk status every 1"], "map": 462, "snes_map": 414, "pass": ["entry [0-9A-F]+ case 0 -> event 244\\b", "walk done step-lock \\| routed map 462: tile \\(19,46\\)(?!.*; battle)"]},
+  {"id": "step-fight", "about": "the same footstep with the key item's bit: the page's guardian is fought and the page taken (bit 0A1)", "do": ["snesev walk base", "snesev walk start step-fight 462 1 414 e7 set=+442,-161 secs=90", "until walk (done|error) step-fight\\b 150 check snesev walk status every 1"], "map": 462, "snes_map": 414, "pass": ["walk done step-fight \\| routed map 462: tile \\(19,46\\).*bit \\+A1;.*; battle"]},
+  {"id": "step-warp", "about": "a footstep onto a cell that only warps, on the map of the last fight (SNES map 509 to 508)", "do": ["snesev walk base", "snesev walk start step-warp 569 1 509 e26 secs=60", "until walk (done|error) step-warp\\b 120 check snesev walk status every 1"], "map": 568, "snes_map": 508, "pass": ["walk done step-warp \\| routed map 569: tile \\(30,50\\).*; map 568 "]}
  ]
 }
