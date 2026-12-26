@@ -1044,3 +1044,19 @@ shipped) or SamuraiGoroh (thanked for documentation only).
   patcher, or a seed the user makes on the site.
 - Player releases: keep the MIT notice and credit (permission above).
 - Void Divergence, the other FF V mod on the list, may be a fixed patch: a simpler first yardstick.
+
+## Left from the architecture review (2026-12-26)
+
+The review itself is ffpr-kit#198 and ff5pr-career-day#43. These four change what a game or a port does, so each waits
+for its own check:
+
+- **FF IV's NPC switches.** The shared router (`SnesEventRouter.Shown`) takes FF VI's first NPC switch, 0x300, when a game
+  names none. FF IV's switches lie below it, so by the constants every FF IV NPC reads as "always shown" (read, not seen
+  in the game). The first switch belongs in each game's event dialect. Needs an FF IV check in the game.
+- **Who is in the party.** `PartyState` answers by status id, `SnesEventRunner.Host.PartyCharacters` by character id (FF VI
+  only). One of them should go. Needs an FF VI check in the game.
+- **The ability shop's number.** `ff5_mod_code.ABILITY_SHOP = 0xC0` is Career Day's own number in a kit file of FF V's. The
+  mod should hand it in. That changes a recorded fact's key, so do it with the next rebuild of both `cd_base*.bin`.
+- **One script-command writer.** `port_ff5.script_op` and `snes_event_common.pr_op` do the same job, but one writes `0` and
+  the other `0.0`. Merging them changes port files, so do it with a port version bump. `ai_compile.mn` and
+  `port_merchants.op` (FF VI) are further copies.
