@@ -993,6 +993,22 @@ window), the name check, vehicles, submarine, clock, sword award, rift cell and 
 - **Left:** EC uses the Pixel Remaster's job stats (the combat rule); two warps of event 208 have no arrival in the remaster;
   the moogle suit's slot on SNES map 262 is unanswered.
 
+### The last fight and the ending (2026-12-26)
+
+Kit side: the `cd-last-fight` branch (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/BattleForms.cs`, `Ff5/EndingCards.cs`, `PartyStandIns.cs`).
+
+- **Which party:** the last fight (event 1924, SNES formation 495) is the remaster's party 504: Exdeath, then Neo Exdeath
+  (party 608) by its own battle script. Up to 0.1.18 the port took party 496.
+- **Forms that come later:** an SNES formation can hide monsters until another one falls. The port had put them all on the
+  field at once, and party 478 then never ended. Each form is a party of its own now, brought in by a battle script
+  (`KIT:next_form`); the portal boss (events 1468/1447, party 492: monsters 381, 382, 383) is one of these.
+- **The ending's end:** `B6 F0` (the credits) goes over to the remaster's own `sc_e_0162_47`: the staff roll, four closing
+  pictures, the clear save, the title. Before, the event ended with the party standing on a map.
+- **The closing pictures** take Krile, Faris, Lenna and Bartz one by one, each with a battle and a record card. Most games end
+  with Galuf still in the party; the ending's "Krile joins" then finds no free place, and the first picture never came up. Galuf stands in for her, in the battle and on the card.
+- **Testing:** `snesev walk start last 569 1 509 c30,18 secs=5400 fight=own` steps on the fight's cell and leaves the
+  monsters their own HP (other walks set them to 1 HP). `keepalive fit` keeps the test's party on its feet.
+
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
 The player picks Career Day's options on a seed screen in the game and the seed is made there, as in
