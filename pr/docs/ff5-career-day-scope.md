@@ -365,10 +365,11 @@ seed's as ever. `port/room.json` is what the plugin plays by: each place's check
 - places a story bit closes for good (`GONE` in cd_room.py: the Tower of Walse, Castle Karnak, the Fire-Powered Ship, the Wind
   Shrine, Moore's forest, Fork Tower) are sent when it is set, their own items given by the plugin.
 
-**A chest whose script gives the reward** (a job, an ability, a progressive reward, another player's thing) holds content 0.
-Up to 0.1.19 its flag was never set: `TreasureBox` with the game's own line looks up the content's name, fails on 0, and
-stops before the flag. Such a chest could be opened again on the next visit, and Track never counted it. Found here because
-its check never reached the server. Since port version 16 the script opens it without the game's line (operand 2 = 1).
+**A chest whose script gives the reward** (a job, an ability, a progressive reward, another player's thing) held content 0
+up to 0.1.19, and its flag was never set: the game fails on a chest without a content, twice (its own line, then adding
+the item), before it comes to the flag. Such a chest could be opened again on the next visit, and Track never counted it.
+Found here because its check never reached the server. Since port version 16 it holds 0 gil and opens without the game's
+line (`TreasureBox` operand 2 = 1); its script says what it gave.
 
 **Items** go in with the port's own commands (`Events/PortGift.cs`), only while the party stands free in the field. How many
 came is kept with the save, so an older save gets the later ones again. **The goal**: Exdeath (either world's) is the ending's

@@ -18,6 +18,7 @@ import cd_basedata  # noqa: E402
 import cd_options  # noqa: E402
 import cd_room  # noqa: E402
 import cd_seed  # noqa: E402
+import pr_chests as PC  # noqa: E402
 from prkit import data  # noqa: E402
 
 SOURCE = unittest.skipUnless(os.path.isfile(os.path.join(cd_seed.GENERATOR, "tables", "arch_id.csv")),
@@ -194,18 +195,20 @@ class Ported(unittest.TestCase):
         self.assertNotIn("by_plugin", self.at(CHESTS[0]))
 
     def test_a_chest_with_nothing_of_its_own_stays_open(self):
-        """Another player's item, an ability, a job: content 0, which the game can't name. TreasureBox with its line
-        would fail before the chest's flag is set."""
+        """Another player's item, an ability, a job: the chest's script gives it. The game fails on a chest without a
+        content, and on its line for one, before it sets the chest's flag: it holds 0 gil and opens without the line."""
         found = 0
-        for path in glob.glob(os.path.join(self.port, "**", "sc_prkit_*.json"), recursive=True):
+        for path in glob.glob(os.path.join(self.port, "**", "sc_prkit_chest_*.json"), recursive=True):
             with open(path, encoding="utf-8") as f:
                 ops = json.load(f)["Mnemonics"]
-            at = next((i for i, m in enumerate(ops) if m["mnemonic"] == "TreasureBox"), None)
-            if at is None:
-                continue
+            with open(os.path.join(os.path.dirname(path), "entity_default.json"), encoding="utf-8") as f:
+                chest = PC.entity_props(json.load(f), int(path[:-len(".json")].rsplit("_", 1)[1]), PC.is_chest)
+            at = next(i for i, m in enumerate(ops) if m["mnemonic"] == "TreasureBox")
             own_line = ops[at + 1]["mnemonic"] == "Tag"
             found += own_line
             self.assertEqual(ops[at]["operands"]["iValues"][2], 1 if own_line else 0, path)
+            self.assertEqual((chest["content_id"], chest["content_num"]) == (1, 0), own_line, path)
+            self.assertNotEqual(chest["content_id"], 0, path)
         self.assertGreater(found, 0)
 
     def test_the_port_made_again_is_the_same(self):
