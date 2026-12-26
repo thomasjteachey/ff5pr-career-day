@@ -19,7 +19,11 @@ its saves.
 
 **Track**, in the field menu, follows the seed you are playing: what you have taken, the key items and the locks they open,
 the worlds, and every check by its place. A check goes by the name of its spot ("Wing Raptor", "Fire Crystal 2") and tells
-its reward only once you have taken it. A "?" is a check of a save made before Track kept a record of what was taken.
+its reward only once you have taken it. Until then it says whether you can reach it: "in reach", or what it still needs
+("needs Submarine Key and 1 more", "World 3 is shut"; the line below the list has the whole of it). **In Reach** lists only
+what you can get now. Track goes by the rules Career Day's generator places key items with; they don't cover the spots that
+never hold one (most townspeople's gifts and songs), and those say "no rule". A "?" is a check of a save made before Track
+kept a record of what was taken.
 
 ## How it works
 

@@ -316,6 +316,23 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
 - **For other readers** (`PrKit/Events/PortChecks.cs`): `Name`, `Taken`, `MayShowReward` are separate; `PortTrack.CheckTaken` fires as
   a check is taken.
 
+### Track says which checks are in reach (2026-12-26, port version 14)
+
+- **Whose rules.** The generator only places key items at 38 boss slots, and its `rewards.json` says what each takes, with a column per
+  world lock. `tools/cd_track.py` reads that table for the seed's lock: the column without a lock is what the place takes, the rest is
+  what its world takes. A slot the same event gives goes by the boss's rule (13 more).
+- **What we add,** each with its reason in `cd_checks.json` and a test: crystals that lie past a boss with a rule ("behind", 19), and
+  the twelve sealed weapons ("shares": the event code gives three picks for each Tablet laid down).
+- **28 of 110 slots have no rule** (songs, townspeople's gifts, hidden rooms). Track says "no rule" and in which worlds the place is,
+  and "needs ..." only when all of those are shut. Nothing is guessed from the map.
+- **Worlds.** Open is the story bit itself (0x2D8 World 2, 0x2DA World 3), which the opening clears by the seed's lock, Adamantite sets
+  and beating Exdeath in World 2 sets. With "End on Exdeath 1" and a lock, World 3 "stays shut".
+- **Key items** count by their own story bit (it stays when a Tablet is used up; it is all "Start with key items" sets) or by the item
+  itself. Tablets given at the start count as held, and the slots that give them are no checks.
+- **Places.** A check's place now follows the events a trigger calls, not only the trigger's own: 35 of 110 had none ("Elsewhere"), now
+  all have one. Three are named by hand ("places"), where the remaster's room belongs to another area.
+- **For other readers:** `PortChecks.WayTo(check)` answers Open, Blocked (with what is missing) or Unknown.
+
 ### Menus and comforts (2026-12-24)
 
 What the SNES mod adds outside its events and battles, and where the port has it. "Website" = one of the three
