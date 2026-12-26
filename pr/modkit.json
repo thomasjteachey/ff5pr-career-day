@@ -32,6 +32,10 @@
           [
             "plugin/CareerDayPlugin/cd_flags.json",
             "cd_flags.json"
+          ],
+          [
+            "plugin/CareerDayPlugin/cd_run.json",
+            "cd_run.json"
           ]
         ],
         "dirs": [

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using PrKit.Seeds;
 
 namespace CareerDay
@@ -29,6 +30,11 @@ namespace CareerDay
             if (presetName == "Website defaults" && Defs.Presets.TryGetValue(presetName, out var flags))
                 values.Parse(flags);
         }
+
+        // the seed of the day / week, and what the run tools say (CdRun)
+        protected override IEnumerable<Row> MoreMainRows() => CdRun.Races.Rows(CdRun.OnTitle, Gen.Running);
+        internal void MakeRace(string seed, string flags) => MakeSeed(seed, flags);
+        internal void Note(string text, float seconds = 6) => Say(text, seconds);
 
         // ExtraArgs: the port goes into the seed's own folder (cd_seed.py --port-sub)
         public override (string Name, string Value)[] ExtraArgs() => new[] { ("port-sub", "port"), ("name", Plugin.ModFolder) };
