@@ -7,15 +7,5 @@
  "upstream_modules": [
   "conductor"
  ],
- "known": [
-  {
-   "rule": "mod-names-mod",
-   "reason": "The bundle leaves other mods' tools out by name. Next: the kit's list of mods.",
-   "where": {
-    "pr/tools/cd_bundle.py -> bc": 1,
-    "pr/tools/cd_bundle.py -> bnw": 1,
-    "pr/tools/cd_bundle.py -> wc": 2
-   }
-  }
- ]
+ "known": []
 }

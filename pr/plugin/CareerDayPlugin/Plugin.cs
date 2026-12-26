@@ -101,27 +101,9 @@ namespace CareerDay
         // the Track pages: the kit's (Progress, Key Items, Worlds, Checks), then the seed in play
         internal static void OpenTrack()
         {
-            var pages = new System.Collections.Generic.List<SeedScreen.ListPage>();
-            foreach (var p in PrKit.Events.PortTrack.Pages())
-            {
-                var rows = p.Rows;
-                pages.Add(new SeedScreen.ListPage { Title = p.Title, Rows = () => rows().ConvertAll(r =>
-                    new SeedScreen.Row { Label = r.Label, Value = r.Value, Help = r.Help, Header = r.Header, Disabled = r.Dim }) });
-            }
-            pages.Add(new SeedScreen.ListPage { Title = "Seed", Rows = SeedRows });
+            var pages = TrackPages.Port();
+            pages.Add(TrackPages.Seed(CdSeeds.Lib));
             Screen.ShowPages("Career Day: Track", pages);
-        }
-
-        static System.Collections.Generic.List<SeedScreen.Row> SeedRows()
-        {
-            var s = CdSeeds.Lib.Active;
-            var rows = new System.Collections.Generic.List<SeedScreen.Row>();
-            if (s == null) { rows.Add(new SeedScreen.Row { Label = "No seed", Disabled = true }); return rows; }
-            rows.Add(new SeedScreen.Row { Label = "Seed", Value = s.SeedText });
-            rows.Add(new SeedScreen.Row { Label = "Hash", Value = s.Hash ?? "" });
-            rows.Add(new SeedScreen.Row { Label = "Options", Value = s.Flags ?? "", Help = s.Flags ?? "" });
-            rows.Add(new SeedScreen.Row { Label = "Made", Value = s.Created ?? "" });
-            return rows;
         }
     }
 
