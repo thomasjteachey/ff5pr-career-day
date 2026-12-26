@@ -132,15 +132,38 @@ class Seeds(unittest.TestCase):
         # every line of the seed's that is a hint belongs to one, and says the same as its first
         port = os.path.join(self.work.name, "12345", "port")
         with open(os.path.join(port, "event_vm.json"), encoding="utf-8") as f:
-            dialog = json.load(f)["dialog"]
+            pkg = json.load(f)
         story = {}
         for folder, _dirs, files in os.walk(os.path.join(port, "message")):
             if "story_mes_en.txt" in files:
                 with open(os.path.join(folder, "story_mes_en.txt"), encoding="utf-8-sig") as f:
                     story = dict(x.rstrip("\r\n").split("\t", 1) for x in f if "\t" in x)
-        said = {int(n): " ".join((d.get("text") or story.get(d.get("key")) or "").split()) for n, d in dialog.items()}
+        said = {int(n): " ".join((d.get("text") or story.get(d.get("key")) or "").split()) for n, d in pkg["dialog"].items()}
         by_line = {n: h["text"] for h in hints for n in h["lines"]}
         self.assertEqual({n: t for n, t in said.items() if t.startswith("They say that ")}, by_line)
+        # so does every message of the remaster's own that got one (the rooms its people and scripts still speak in)
+        self.assertEqual({k: " ".join(t.split()) for k, t in story.items() if t.startswith("They say that ")},
+                         {k: h["text"] for h in hints for k in h["keys"]})
+        # each can be heard: from such a message, or from somebody the port answers in a room that has them
+        with open(os.path.join(port, "event_dialect.json"), encoding="utf-8") as f:
+            speakers = self.speakers(pkg, json.load(f))
+        self.assertEqual([(h["who"], h["place_text"]) for h in hints if not h["keys"] and not set(h["lines"]) & speakers], [])
+
+    @staticmethod
+    def speakers(pkg, dialect):
+        """the lines of the people the port answers in its rooms: those of their own lists, and of the events they start"""
+        import base64
+        import ff5_events as EV
+        code, lines = base64.b64decode(pkg["code"]), set()
+        for m in pkg["owned"]:
+            for t in (t for room in pkg["maps"].get(str(m), {}).get("rooms", ()) for t in room.get("triggers", ()) if t[0] == "npc"):
+                entry = pkg["entries"].get(str(t[3]), {})
+                lines.update(entry.get("npc_list", ()))
+                for event in {e for _conds, e in entry.get("cases", ()) if e > 0}:
+                    for pos, op, _n in EV.walk(code, pkg["events"][event], dialect):
+                        if dialect["ops"].get(f"{op:02X}", {}).get("prim") == "message":
+                            lines.add(int.from_bytes(code[pos + 1:pos + 3], "little") & 0x7FFF)
+        return lines
 
     def test_every_check_has_a_place_and_most_a_rule(self):
         t = self.tracks[0]
