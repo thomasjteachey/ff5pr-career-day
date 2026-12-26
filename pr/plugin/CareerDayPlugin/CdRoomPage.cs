@@ -26,6 +26,15 @@ namespace CareerDay
 
         bool Joining => join.Running || making != null;
 
+        // the harness: the screen open at this page -> its rows
+        internal string OpenRoomPage()
+        {
+            Show(true);
+            page = PageCount - 1;
+            cursor = 1;
+            return string.Join("; ", RoomRows().Select(r => $"{(r.Header ? "# " : r.Disabled ? "- " : "")}{r.Label}{(string.IsNullOrEmpty(r.Value) ? "" : ": " + r.Value)}"));
+        }
+
         List<Row> RoomRows()
         {
             bool title = TitleScene(), idle = title && !Joining && !Gen.Running;

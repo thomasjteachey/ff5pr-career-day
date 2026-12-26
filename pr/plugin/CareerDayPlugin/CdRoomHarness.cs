@@ -10,7 +10,8 @@ namespace CareerDay
     // Harness command for the multiworld (headless test runs): the room's server runs in the game's own process (kit
     // ApTestServer), only on this computer, so a test needs no Archipelago and no network.
     //   cdroom                          the room, the session and the server
-    //   cdroom serve FILE [PASSWORD]    a server of one slot's file (tests/ap_slot.py writes one), at a free port
+    //   cdroom serve FILE [PASSWORD]    a server of one slot's file (tools/ap_slot.py writes one), at a free port;
+    //                                   FILE sample[:OPTION...]: a made-up slot, written now (sample:goal=2:lock=0:four)
     //   cdroom join [PASSWORD]          as the page's "Join this server": the slot's seed is made, installed, connected (`cdroom` reports)
     //   cdroom send ITEM [PLAYER]       an item for us (its number or its name) from a player of that name
     //   cdroom drop | stop | back       every connection lost; the server gone; the server there again at its port
@@ -18,6 +19,7 @@ namespace CareerDay
     //   cdroom places [WORD]            the places taken, closed or not told of; with a word, those whose line has it
     //   cdroom give ITEM                the item's own commands, with no server
     //   cdroom connect | disconnect     as the page's row
+    //   cdroom page | close             the screen open at its Archipelago page, with its rows; closed
     //   cdroom forget                   the test's kept checks
     static class CdRoomHarness
     {
@@ -25,8 +27,8 @@ namespace CareerDay
         static string password = "";
 
         internal static void Register() =>
-            Harness.Register("cdroom", Run, "cdroom [serve FILE [PASSWORD] | join [PASSWORD] | send ITEM [PLAYER] | drop | stop | back | heard LOCATION | places [WORD] | give ITEM | " +
-                "connect | disconnect | forget]: an Archipelago room, with its server in this process");
+            Harness.Register("cdroom", Run, "cdroom [serve FILE|sample[:goal=2][:lock=0][:four] [PASSWORD] | join [PASSWORD] | send ITEM [PLAYER] | drop | stop | back | heard LOCATION | places [WORD] | give ITEM | " +
+                "connect | disconnect | page | close | forget]: an Archipelago room, with its server in this process");
 
         static ApTestServer.Slot Me => server?.Slots[0];
 
@@ -39,6 +41,8 @@ namespace CareerDay
                 case "serve":
                     if (a.Length < 2) return "error: cdroom serve FILE [PASSWORD]";
                     var file = Path.IsPathRooted(a[1]) ? a[1] : Path.Combine(Game.BepInExDir, a[1]);
+                    if (a[1].Split(':')[0] == "sample" && Sample(file = Path.Combine(Game.BepInExDir, "cdroom_sample.json"), a[1]) is { } wrong)
+                        return "error: " + wrong;
                     if (!File.Exists(file)) return "error: no file " + file;
                     server?.Stop();
                     server = ApTestServer.Of(File.ReadAllText(file));
@@ -71,9 +75,22 @@ namespace CareerDay
                     return $"cdroom: {CdRoom.NameOf(thing)}: {PortGift.Read(thing.Gift)?.Give() ?? "given"}";
                 case "connect": CdRoom.Connect(); return Status();
                 case "disconnect": CdRoom.Room.Disconnect(); return Status();
+                case "page": return "cdroom page: " + Plugin.Screen.OpenRoomPage();
+                case "close": Plugin.Screen.Show(false); return "cdroom: closed";
                 case "forget": CdRoom.ForgetTestFiles(); return "cdroom: forgotten";
                 default: return "error: cdroom what?";
             }
+        }
+
+        // a made-up slot by the bundle's tools/ap_slot.py -> an error or null
+        static string Sample(string file, string options)
+        {
+            var (_, script, error) = CdSeeds.Gen.Resolve();
+            if (error != null) return error;
+            var args = options.Split(':').Skip(1).SelectMany(o => ("--" + o).Split('=')).Prepend(file).ToList();
+            var said = "";
+            var code = CdSeeds.Gen.RunScript(Path.Combine(Path.GetDirectoryName(script), "ap_slot.py"), args, 60000, l => said = l ?? said, out error);
+            return code == 0 ? null : error ?? $"ap_slot.py: exit {code}: {said}";
         }
 
         static string Status() =>

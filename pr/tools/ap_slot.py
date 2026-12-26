@@ -1,7 +1,8 @@
 """A made-up slot of an Archipelago room, as the plugin writes one for tools/cd_seed.py --ap (kit PrKit/Multiworld ApSlot):
 every place of the world, filled from Career Day's own item list and with two other players' things. No server, no ROM.
+It ships in the bundle, for the harness only: `cdroom serve sample` plays one in the game on any test machine.
 
-    python tests/ap_slot.py OUT.json [--four] [--lock 0|1|2] [--goal 0|1|2] [--trapped] [--seed N]
+    python tools/ap_slot.py OUT.json [--four] [--lock 0|1|2] [--goal 0|1|2] [--trapped] [--seed N]
 """
 import argparse
 import csv
@@ -11,10 +12,10 @@ import random
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+sys.path.insert(0, HERE)
 import cd_room as R  # noqa: E402
+from cd_seed import GENERATOR  # noqa: E402
 
-GENERATOR = os.path.join(HERE, "..", "..", "mods", "career-day", "source", "bigbridge-web", "careerdayapi")
 PLAYERS = {1: ("Bob", "A Link to the Past"), 2: ("Lenna", R.GAME), 3: ("Zoë<3", "Celeste 64")}
 ME = 2
 THINGS = {1: ("Hookshot", "Bombos", "Progressive Sword"), 3: ("Dash Refills", "Strawberry")}

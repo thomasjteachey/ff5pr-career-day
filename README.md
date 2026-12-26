@@ -21,6 +21,34 @@ its saves.
 the worlds, and every check by its place. A check goes by the name of its spot ("Wing Raptor", "Fire Crystal 2") and tells
 its reward only once you have taken it. A "?" is a check of a save made before Track kept a record of what was taken.
 
+## Archipelago (multiworld)
+
+Career Day can be your game in an [Archipelago](https://archipelago.gg) multiworld: your checks hold other players' things,
+and theirs hold yours. The multiworld side is a community world, **Final Fantasy V Career Day**
+([junglechief87/arch_ffvcd](https://github.com/junglechief87/arch_ffvcd), written for the SNES game). This mod plays its
+rooms and is no part of it; tested against version 83.3.
+
+1. **Settings.** Make your YAML for *Final Fantasy V Career Day* with that world's template and give it to the host.
+2. **The room.** The host installs the world in Archipelago, generates the multiworld and opens its room. Generating asks
+   the *host* for the SNES ROMs the world names; you need none, and no patch file either: the mod asks the room itself.
+3. **Join.** At the title screen choose **Career Day**, then the **Archipelago** page (the last one). Choose **Join from
+   room link**, paste the link of the room's page (Ctrl+V; Steam + X opens the Steam Deck's keyboard) and confirm. If
+   the room has more than one Career Day player, pick yours on **Room slot**. If it has a password, type it on
+   **Password** first. Your seed is made (a minute or two), installed and connected; start a **New Game**.
+   A server without a room page: fill in **Server**, **Port** and **Slot name**, then **Join this server**.
+4. **Play.** A check with another player's thing says whose it is. What they find for you comes when you stand in the
+   field, never in a battle, a scene or a menu. **Track > Archipelago**, in the field menu, shows the connection and
+   what came and went.
+
+The room decides what lies where, the starting jobs, the world lock, trapped chests and the goal. The screen's other
+options (experience, battle speed, names, combat rules and so on) are yours: set them before you join.
+
+- **The connection** comes back by itself. Checks taken while it is away are kept and sent later, and so are your items.
+- **Older saves** are safe: what came after the save is given again, once.
+- **Places the story closes** (the Tower of Walse, Castle Karnak and others) are sent when they close, so nobody waits for them.
+- **Later sessions** connect when you load or start a game on that seed. The room's port may change; the mod looks it up
+  by the link. The password is never saved: type it again after a restart.
+
 ## How it works
 
 - `pr/plugin/CareerDayPlugin`: the BepInEx plugin (the in-game seed screen, the generator runner, the seed
