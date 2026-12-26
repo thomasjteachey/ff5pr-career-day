@@ -1,0 +1,21 @@
+{
+ "_doc": [
+  "The breaches of the levels shared -> game -> mod that the kit's tools/layer_check.py found here when it was added, by reason.",
+  "The rule: the kit's pr/docs/layers.md. This list may only shrink: fix one, then run the check with --update."
+ ],
+ "mod": "cd",
+ "upstream_modules": [
+  "conductor"
+ ],
+ "known": [
+  {
+   "rule": "mod-names-mod",
+   "reason": "The bundle leaves other mods' tools out by name. Next: the kit's list of mods.",
+   "where": {
+    "pr/tools/cd_bundle.py -> bc": 1,
+    "pr/tools/cd_bundle.py -> bnw": 1,
+    "pr/tools/cd_bundle.py -> wc": 2
+   }
+  }
+ ]
+}

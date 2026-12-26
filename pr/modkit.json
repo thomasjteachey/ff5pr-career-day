@@ -68,7 +68,7 @@
           "tools/cd_bundle.py"
         ]
       ],
-      "readme_note": "A preview (a Pre-release: expect rough edges). Making a seed: on the title screen, choose \"Career Day\",\npick its options, type a seed or keep the random one, then \"Generate and play this seed\". Quit and start the game\nagain, then start a New Game. A seed is made in the game by Career Day's own generator (bundled Python, no SNES ROM\nneeded; the game's own files are read from your copy of the game on the first start)."
+      "readme_note": "A preview (a Pre-release: expect rough edges). Making a seed: on the title screen, choose \"Career Day\",\npick its options, type a seed or keep the random one, then \"Generate and play this seed\". Then start\na New Game. Each seed has its own list of saves. A seed is made in the game by Career Day's own generator (bundled Python, no SNES ROM\nneeded; the game's own files are read from your copy of the game on the first start)."
     }
   }
 }

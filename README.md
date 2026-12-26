@@ -13,8 +13,9 @@ Download `CareerDay-PR.zip` from the [releases](../../releases) and follow its R
 bleeding edge) and Magicite first, then extract the zip into the FINAL FANTASY V PR folder. Steam Deck / Linux:
 add `WINEDLLOVERRIDES="winhttp=n,b" %command%` to the game's launch options.
 
-On the title screen choose **Career Day**, pick options, make a seed, then restart the game once (the seed's data
-loads at start) and start a New Game: it begins where Career Day's own intro puts the party.
+On the title screen choose **Career Day**, pick options, make a seed and start a New Game: it begins where Career
+Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
+its saves.
 
 ## How it works
 
@@ -39,6 +40,7 @@ python pr/tools/cd_basedata.py assemble-website JP_ROM ASAR
 python pr/tools/cd_seed.py --seed 12345 --out pr/build/website-seeds/12345
 python pr/tools/cd_seed.py --seed 777 --out pr/build/website-seeds/777
 python pr/tools/cd_seed.py --seed 4242 --out pr/build/website-seeds/4242
+# adds seeds of its own for the options that make the porter read more
 python pr/tools/cd_basedata.py build pr/build/website-seeds/12345/cd_seed.asm pr/build/website-seeds/777/cd_seed.asm pr/build/website-seeds/4242/cd_seed.asm --profile website
 ```
 
@@ -46,6 +48,10 @@ The porter takes Career Day's own maps, warp flags and chest rewards from the co
 `cd_basedata.py build` scans with the kit's known-patch catalogue plus Career Day's own entries
 (`pr/data/snes_patches_careerday.json`). If the scan misses any of them, the build stops, and so does
 `cd_bundle.py` for a data file built without them.
+
+What another mod could use belongs in the kit. This repository holds only what is Career Day's own, and never uses another
+mod's code: see the kit's [three levels](https://github.com/thomasjteachey/ffpr-kit/blob/main/pr/docs/layers.md). CI checks it, and so
+does `python kit/pr/tools/layer_check.py --repo . --base origin/main`.
 
 ## Credits and license
 
