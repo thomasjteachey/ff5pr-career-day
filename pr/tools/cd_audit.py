@@ -178,7 +178,7 @@ PROFILE.party = party_ff5
 def walk(argv):
     """python -B tools/cd_audit.py walk [--only NAME ...] [--machine laptop+cd] [--workshop PR] [--limit N] [--dry]
                                         [--event N ...] [--trigger M:X,Y ...] [--recheck]
-                                        [--starts [STATE ...]] [--logs FILE ...] [--dll FILE]
+                                        [--starts [STATE ...]] [--logs FILE ...] [--blind] [--dll FILE]
 
     Plays every candidate that has no evidence yet, port by port, on a test machine (the maintainer's workshop: its
     tools/remote_batch.py runs the batch, its Extra Options FF V build hosts the port), and writes what the game did
@@ -206,11 +206,14 @@ def walk(argv):
                          "name; with --event only those scenes)")
     ap.add_argument("--logs", nargs="+", default=[], metavar="FILE",
                     help="with --starts: judge the run logs of the same cases again, nothing is played")
+    ap.add_argument("--blind", action="store_true",
+                    help="with --starts: the game without a graphics device, several times as fast on a shared machine")
     ap.add_argument("--dll", help="the host build to use (one this command made before), not built again")
     a = ap.parse_args(argv)
     if a.starts is not None:
         walker.play_starts(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only,
-                           per_launch=a.per_launch, dry=a.dry, names=a.starts, events=a.event, dll=a.dll, logs=a.logs)
+                           per_launch=a.per_launch, dry=a.dry, names=a.starts, events=a.event, dll=a.dll, logs=a.logs,
+                           blind=a.blind)
         return 0
     triggers = []
     for t in a.trigger:

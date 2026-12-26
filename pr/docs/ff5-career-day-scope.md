@@ -795,9 +795,11 @@ figure (B1, 124 commands in seed 12345's events) stays the remaster's own.
 - **Party changes (B7, 101 in owned events).** `B7 c`: bit 7 removes, bits 0-2 the character (bit 3 is the character
   byte's female flag, ORed in by the handler). All 101 port, as the kit's SysCall `KIT:member +ID` / `-ID`
   (`PrKit/Ff5/PartyPlaces.cs`), which does what the SNES does: Galuf and Krile are one record, so "Krile joins" puts her
-  in his place with all he had; who comes back takes their old place; nobody is healed. Up to 0.1.20 they were the
-  remaster's own calls (`パーティ加入：<name>`), which hold Galuf and Krile for two members: after the Guardian Tree a
-  party of four had no place for Krile, Galuf stayed, and the Fork Tower could not split the party.
+  in his place with all he had; who comes back takes their old place; nobody is healed. When the one who walks for the
+  party (the player's own pick) leaves, the first one there stands in until they are back: with nobody there the game
+  takes no script any more. Up to 0.1.20 party changes were the remaster's own calls (`パーティ加入：<name>`), which hold
+  Galuf and Krile for two members: after the Guardian Tree a party of four had no place for Krile, Galuf stayed, and the
+  Fork Tower could not split the party; with Faris asleep at Tule, Krile took Faris's place and Faris never came back.
 - **Reward lines (DF, 99 in the package).** Career Day's DF rewrites itself as `C8 02 00` (or `04 00` after a spell)
   showing `Obtained "(ITEM_N)"!` for the reward its DE just gave. The port gives it the PR's own line: `Tag ITEM_N`
   with the reward's name key (its content row's `mes_id_name`; a job's `MSG_JOB_NAME`; a new key item's
