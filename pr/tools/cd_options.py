@@ -116,7 +116,7 @@ NOT_OFFERED = {
     "red_color": "the remaster has no window color setting",
     "green_color": "the remaster has no window color setting",
     "blue_color": "the remaster has no window color setting",
-    "extra_patches": "patches to the SNES menus (L/R, Optimum, re-equip after a job change), which the remaster replaces",
+    "extra_patches": "always on: the remaster has L/R in every menu, the plugin the patches' Optimum and re-equip (CdComfort.cs)",
 }
 
 
