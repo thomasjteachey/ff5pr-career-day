@@ -160,7 +160,10 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 9: event gil rewards are the SNES amounts (kit ff5_events: opcode AF gives ten times its operand; kit #144).
 # 10: a new game starts with the SNES's gil: the remaster's own 500 (INIT_GIL) is cleared, the opening grants its 500
 #     (kit snes_port.set_start, ff5_events.NEW_GAME_GIL). Before, a new game had 1000.
-PORT_VERSION = "10"
+# 11: event battles fight the mod's own enemy groups (nearly every boss was another); the remaster's scenes, rewards
+#     and people a mod cut are gone from its scripts; every reachable trigger, map, song, sound, line, event command
+#     and start item is ported (kit PR 181).
+PORT_VERSION = "11"
 
 
 def line_texts(profile):
