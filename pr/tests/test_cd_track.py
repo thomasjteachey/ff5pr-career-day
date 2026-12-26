@@ -96,13 +96,13 @@ class Seeds(unittest.TestCase):
             with open(os.path.join(out, "port", "track.json"), encoding="utf-8") as f:
                 return json.load(f)
         with ThreadPoolExecutor(2) as pool:
-            cls.tracks = list(pool.map(port, (12345, 777)))
+            cls.tracks = list(pool.map(port, (12345, 777)))         # the second without hints (run_seed)
 
     @staticmethod
     def run_seed(n, out):
         import subprocess
         subprocess.run([sys.executable, os.path.join(PR, "tools", "cd_seed.py"), "--seed", str(n), "--out", out,
-                        "--port-sub", "port"], check=True, capture_output=True, cwd=PR)
+                        "--port-sub", "port", *(["--set", "hints_flag=false"] if n == 777 else [])], check=True, capture_output=True, cwd=PR)
 
     @classmethod
     def tearDownClass(cls):
@@ -119,6 +119,28 @@ class Seeds(unittest.TestCase):
         for t in self.tracks:
             self.assertEqual([c["slot"] for c in t["checks"] if not c["name"]], [])
             self.assertEqual(len(t["copies"]), 3)
+
+    def test_the_hints(self):
+        """the fifteen people of the generator's list, each hint by every line that says it; none in a seed without hints"""
+        import csv
+        hints = self.tracks[0]["hints"]
+        self.assertEqual(self.tracks[1]["hints"], [])
+        with open(os.path.join(cd_seed.GENERATOR, "tables", "hint_npc.csv"), encoding="utf-8-sig", newline="") as f:
+            self.assertEqual(len(hints), len(list(csv.DictReader(f))))
+        self.assertEqual([h["who"] for h in hints if not h["place_text"] or not h["who"]], [])
+        self.assertEqual(len({(h["who"], h["place_text"]) for h in hints}), 15)      # told apart by who and where
+        # every line of the seed's that is a hint belongs to one, and says the same as its first
+        port = os.path.join(self.work.name, "12345", "port")
+        with open(os.path.join(port, "event_vm.json"), encoding="utf-8") as f:
+            dialog = json.load(f)["dialog"]
+        story = {}
+        for folder, _dirs, files in os.walk(os.path.join(port, "message")):
+            if "story_mes_en.txt" in files:
+                with open(os.path.join(folder, "story_mes_en.txt"), encoding="utf-8-sig") as f:
+                    story = dict(x.rstrip("\r\n").split("\t", 1) for x in f if "\t" in x)
+        said = {int(n): " ".join((d.get("text") or story.get(d.get("key")) or "").split()) for n, d in dialog.items()}
+        by_line = {n: h["text"] for h in hints for n in h["lines"]}
+        self.assertEqual({n: t for n, t in said.items() if t.startswith("They say that ")}, by_line)
 
     def test_every_check_has_a_place_and_most_a_rule(self):
         t = self.tracks[0]

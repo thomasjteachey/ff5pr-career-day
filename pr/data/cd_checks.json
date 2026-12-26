@@ -19,7 +19,11 @@
   "sets the three story bits 256-258, and a pick clears one), so n Tablets are good for 3n of them.",
   "places: a SNES map to name a check's place by, where its own room's area in the remaster is another's: Tycoon's",
   "chancellor stands on a map of the World Map's area, Big Bridge's far end on one of Karnak Castle's, and Melusine's",
-  "event has a second trigger in the Guardian Tree."
+  "event has a second trigger in the Guardian Tree.",
+  "hints: the fifteen people the generator gives a hint to (its tables/hint_npc.csv, in that order), by the dialogue lines",
+  "that say it (two lines where the person has two, or stands in two rooms) and the SNES map they are on. The first line's",
+  "number names the hint in a save, so it must stay. \"opening\" is how every hint of the generator's begins: a line that",
+  "doesn't is the base's own, in a seed without hints."
  ],
  "names": {
   "1": "Wind Crystal 1",
@@ -203,5 +207,119 @@
   "36": 84,
   "112": 315,
   "122": 386
+ },
+ "hints": {
+  "opening": "They say that ",
+  "people": [
+   {
+    "lines": [
+     543
+    ],
+    "who": "The chancellor",
+    "map": 76
+   },
+   {
+    "lines": [
+     262,
+     1868
+    ],
+    "who": "Zok",
+    "map": 39
+   },
+   {
+    "lines": [
+     553
+    ],
+    "who": "A scholar",
+    "map": 151
+   },
+   {
+    "lines": [
+     2080
+    ],
+    "who": "Ghido",
+    "map": 169
+   },
+   {
+    "lines": [
+     423
+    ],
+    "who": "A scholar",
+    "map": 102
+   },
+   {
+    "lines": [
+     1353
+    ],
+    "who": "A woman in the library",
+    "map": 305
+   },
+   {
+    "lines": [
+     1241,
+     1242,
+     2034
+    ],
+    "who": "Kelger",
+    "map": 283
+   },
+   {
+    "lines": [
+     31
+    ],
+    "who": "A wizard in purple",
+    "map": 267
+   },
+   {
+    "lines": [
+     1102
+    ],
+    "who": "A wizard in the pub",
+    "map": 248
+   },
+   {
+    "lines": [
+     2005,
+     2006
+    ],
+    "who": "A wizard in the pub",
+    "map": 355
+   },
+   {
+    "lines": [
+     1820
+    ],
+    "who": "The bartender",
+    "map": 473
+   },
+   {
+    "lines": [
+     1821
+    ],
+    "who": "A guest at the bar",
+    "map": 473
+   },
+   {
+    "lines": [
+     2145
+    ],
+    "who": "A dwarf in the storeroom",
+    "map": 317
+   },
+   {
+    "lines": [
+     2146
+    ],
+    "who": "Another dwarf in the storeroom",
+    "map": 317
+   },
+   {
+    "lines": [
+     2147
+    ],
+    "who": "A dwarf in the hall",
+    "map": 278
+   }
+  ]
  }
 }

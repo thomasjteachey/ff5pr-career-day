@@ -333,6 +333,15 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
   all have one. Three are named by hand ("places"), where the remaster's room belongs to another area.
 - **For other readers:** `PortChecks.WayTo(check)` answers Open, Blocked (with what is missing) or Unknown.
 
+### Track keeps the hints heard (2026-12-26, port version 15)
+
+- **The hints.** With Hints on the generator writes fifteen lines over those of the people in its `hint_npc.csv`. `cd_checks.json` "hints"
+  lists them by dialogue line (two of them have two such lines, one has three), with who they are and their SNES map; the porter adds what
+  this seed has each say (track.json "hints"). A test compares them with every line of a seed that begins as a hint does.
+- **Heard** means the event VM showed one of those lines (`SnesEventVm.Said`). The hint's number goes into the same sidecar as the checks
+  taken ("heard"), so it is saved, loaded and dropped with that seed's own saves. Until then the page tells only how many there are.
+- A seed without hints has none in track.json, and Track has no Hints page.
+
 ### Menus and comforts (2026-12-24)
 
 What the SNES mod adds outside its events and battles, and where the port has it. "Website" = one of the three

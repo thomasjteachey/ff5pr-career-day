@@ -167,7 +167,8 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 13: Track names each check without telling its reward, and knows a taken one by its event (kit write_track "name", "marks").
 # 14: Track says which checks are in reach and what the others need (kit write_track "needs", "worlds", "shares"), places
 #     every check, and names a random ability once it is taken.
-PORT_VERSION = "14"
+# 15: Track keeps the hints the player has heard (kit write_track "hints").
+PORT_VERSION = "15"
 
 
 def line_texts(profile):

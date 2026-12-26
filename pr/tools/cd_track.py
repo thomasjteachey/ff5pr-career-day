@@ -66,7 +66,7 @@ def rules(options=None, generator=None):
     if o["end_on_exdeath1"] and opens[3]:
         worlds[3] = {"open": worlds[3]["open"], "never": END_HERE}
     return {"checks": checks, "behind": _numbered(d["behind"]), "shares": d["shares"], "worlds": worlds,
-            "places": _numbered(d["places"])}
+            "places": _numbered(d["places"]), "hints": d["hints"]}
 
 
 def tell(port, options=None):

@@ -23,7 +23,8 @@ its reward only once you have taken it. Until then it says whether you can reach
 ("needs Submarine Key and 1 more", "World 3 is shut"; the line below the list has the whole of it). **In Reach** lists only
 what you can get now. Track goes by the rules Career Day's generator places key items with; they don't cover the spots that
 never hold one (most townspeople's gifts and songs), and those say "no rule". A "?" is a check of a save made before Track
-kept a record of what was taken.
+kept a record of what was taken. **Hints**, in a seed that has them, keeps what the fifteen hint-givers have told you so far,
+with who said it and where.
 
 ## How it works
 
