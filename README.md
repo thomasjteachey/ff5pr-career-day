@@ -17,6 +17,17 @@ On the title screen choose **Career Day**, pick options, make a seed and start a
 Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
 its saves.
 
+## How it works
+
+- `pr/plugin/CareerDayPlugin`: the BepInEx plugin (the in-game seed screen, the generator runner, the seed
+  library; the kit's SNES event VM, monster AI and battle hosts run the seed's port). `CdRun.cs` says what counts in a run and
+  how a seed ends; `cd_run.json` lists the bosses and practice mode's places.
+- `pr/tools`: the generator, run in the game with a bundled Python: Career Day's own code (the
+  `mods/career-day/source` submodule, untouched) makes a seed's patch, and the kit's FF V porter turns it into
+  Pixel Remaster data with no ROM (`cd_basedata.py`: the bytes the porter reads, made once from the ROMs by the
+  maintainer and shipped in the player zip only).
+- `kit/`: the [modding kit](https://github.com/thomasjteachey/ffpr-kit) this mod builds on (a submodule).
+
 ## Racing and practice
 
 All of this is in the field menu's **Track**, and its settings are in `BepInEx/config/prmod.cd.cfg`.
@@ -41,17 +52,6 @@ All of this is in the field menu's **Track**, and its settings are in `BepInEx/c
 - **Soft reset**: hold L1+R1+Start+Select, or F8, for half a second to go back to the title screen.
 - **Seed of the day and of the week**, on the Career Day screen's first page: the website's options as a race seed, the same
   for everyone who makes it. Compare the hash.
-
-## How it works
-
-- `pr/plugin/CareerDayPlugin`: the BepInEx plugin (the in-game seed screen, the generator runner, the seed
-  library; the kit's SNES event VM, monster AI and battle hosts run the seed's port). `CdRun.cs` says what counts in a run and
-  how a seed ends; `cd_run.json` lists the bosses and practice mode's places.
-- `pr/tools`: the generator, run in the game with a bundled Python: Career Day's own code (the
-  `mods/career-day/source` submodule, untouched) makes a seed's patch, and the kit's FF V porter turns it into
-  Pixel Remaster data with no ROM (`cd_basedata.py`: the bytes the porter reads, made once from the ROMs by the
-  maintainer and shipped in the player zip only).
-- `kit/`: the [modding kit](https://github.com/thomasjteachey/ffpr-kit) this mod builds on (a submodule).
 
 ## Build
 
