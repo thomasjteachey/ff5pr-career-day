@@ -168,7 +168,9 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 14: Track says which checks are in reach and what the others need (kit write_track "needs", "worlds", "shares"), places
 #     every check, and names a random ability once it is taken.
 # 15: Track keeps the hints the player has heard (kit write_track "hints").
-PORT_VERSION = "15"
+# 16: a chest that gives a job, an ability, a progressive reward or another player's thing stays open once opened
+#     (kit port_ff5.chest_scripts, own_line); a gil reward is the game's own GetItem.
+PORT_VERSION = "16"
 
 
 def line_texts(profile):
