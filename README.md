@@ -17,6 +17,10 @@ On the title screen choose **Career Day**, pick options, make a seed and start a
 Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
 its saves.
 
+**Track**, in the field menu, follows the seed you are playing: what you have taken, the key items and the locks they open,
+the worlds, and every check by its place. A check goes by the name of its spot ("Wing Raptor", "Fire Crystal 2") and tells
+its reward only once you have taken it. A "?" is a check of a save made before Track kept a record of what was taken.
+
 ## How it works
 
 - `pr/plugin/CareerDayPlugin`: the BepInEx plugin (the in-game seed screen, the generator runner, the seed
