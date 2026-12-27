@@ -1169,6 +1169,8 @@ still to be played: `docs/event-fights.md`. What it found:
   which the game's own boxes don't use. It has its room's now.
 - **A boss that changes form paid for each form.** The remaster counts the form a boss left; its own have 0 EXP, a seed's
   have theirs. ArchaeAvis paid five times over, with five drops, and Gilgamesh twice (kit `PrKit/Ff5/FormRewards.cs`).
+- **Bosses who raise each other paid for every fall.** Triton, Nereid and Phobos were beaten ten times in one fight and paid 66,670 EXP
+  for 20,001. On the SNES each pays once, as whoever lies there at the end; so they do now (the same file).
 - **The scene that never went on.** After a won fight the screen could stay dark for good, when the event faded in while the
   game still did (events 42 and 1303: the first fight at the Tycoon Meteorite was one).
 - **Nothing happened until the party stepped off and on again.** FF V looks at the cell the party rests on, not only at a step

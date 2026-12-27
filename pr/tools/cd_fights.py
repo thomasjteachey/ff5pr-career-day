@@ -8,7 +8,7 @@
     --only     the audit's seeds to play (cd_audit.py's SEEDS), else all: the first --whole of them in full (1), a later
                one only the battles no earlier seed had
     --beside   seeds played before: only the battles they don't have
-    --fight    only these: event:1310, event:1310:second, box:Map_30181_4:e5, party:97 (cd_audit.py seeds makes the seeds;
+    --fight    only these: event:1310, event:1310:second, box:Map_30181_4:e5, box (cd_audit.py seeds makes the seeds;
                --dry lists nothing but writes the batch and the cases)
     --flee     the party runs from each battle it may run from
     --lose     the party (level 1, no gear, no commands) falls: a launch per battle, so name them with --fight
