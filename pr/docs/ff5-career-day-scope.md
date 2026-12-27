@@ -800,6 +800,12 @@ figure (B1, 124 commands in seed 12345's events) stays the remaster's own.
   takes no script any more. Up to 0.1.20 party changes were the remaster's own calls (`パーティ加入：<name>`), which hold
   Galuf and Krile for two members: after the Guardian Tree a party of four had no place for Krile, Galuf stayed, and the
   Fork Tower could not split the party; with Faris asleep at Tule, Krile took Faris's place and Faris never came back.
+- **Who walks in a scene.** The SNES's party figure is Bartz in a scene (`B1 02`); the player of the remaster picks who
+  walks, and to its scripts "the party" and that character's own figure are one: with Lenna walking, a scene that sent
+  Lenna aside took the party with her and left it on the wrong cell, or off the map (events 59, 63, 96, 116, 181, 781,
+  1381). In an event that plays the walker's own figure or changes the party, the first member walks, and the player's
+  pick again when it is over (`PartyPlaces.Scene`). Whoever takes over inside a script is put where the last one stood
+  (`PartyPlaces.Stand`): the remaster places only the figures of those who were there when it began.
 - **Reward lines (DF, 99 in the package).** Career Day's DF rewrites itself as `C8 02 00` (or `04 00` after a spell)
   showing `Obtained "(ITEM_N)"!` for the reward its DE just gave. The port gives it the PR's own line: `Tag ITEM_N`
   with the reward's name key (its content row's `mes_id_name`; a job's `MSG_JOB_NAME`; a new key item's
