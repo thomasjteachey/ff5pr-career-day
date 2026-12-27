@@ -72,7 +72,7 @@ class LeftBehind(unittest.TestCase):
         self.assertEqual({e for e, r in self.audit(list(spots), {p for at in spots.values() for p in at}) if r == rule}, set(spots))
 
     def test_a_party_change(self):
-        self.broken((0xB7,), lambda ops: "クルル" in ops, "left-party")
+        self.broken((0xB7,), lambda ops: any(f"KIT:member {way}5" in ops for way in "+-"), "left-party")    # Krile
 
     def test_a_vehicle_boarded(self):
         self.broken((0xE0, 0xE1, 0xE3), lambda ops: "乗り物に乗る" in ops, "left-riding")
