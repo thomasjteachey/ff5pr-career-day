@@ -1177,6 +1177,9 @@ still to be played: `docs/event-fights.md`. What it found:
 - **Nothing happened until the party stepped off and on again.** FF V looks at the cell the party rests on, not only at a step
   onto it. So Ramuh's fight never began after "yes", and a ward behind a beaten boss or a scene in several parts waited for a step
   (about 60 cells). The router now looks once an event is over (dialect `cell_after_event`).
+- **A lost fight's event went on.** After a battle the port waited 1800 frames for the field, then played the rest of the
+  event as if the fight had been won, behind the Game Over menu or the title: whoever stayed there that long (30 s at 60 frames
+  a second) got a New Game that hung before the hero's name. The event ends with its game now, by "Load" and by "Return to Title".
 - **The two-cell hop.** Action 06 makes a person's next step two cells long (measured on the SNES in the fourteen events that use
   it). The port walked one cell, so after the jump pads of the Ship Graveyard and a dozen other scenes the party stood in the wrong cell
   (dialect action `leap`).
