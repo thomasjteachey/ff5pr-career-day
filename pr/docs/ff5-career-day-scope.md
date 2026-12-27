@@ -1159,8 +1159,10 @@ still to be played: `docs/event-fights.md`. What it found:
 
 - **The last battle in the middle of the Pyramid.** Career Day has no snakes and no mummies in the Pyramid of Moore, and gave the
   snakes' battle number to its last battle. The remaster's own snakes still came out of the walls there, two of them a
-  second after the party came in, and whoever they touched fought Exdeath and Neo Exdeath. The snakes, the mummies and
-  others who wait outside a room for a scene of the remaster's stay away now (kit `NativeScripts.left_behind`).
+  second after the party came in, and whoever they touched fought Exdeath and Neo Exdeath. The snakes, the mummies, the
+  Machine Heads and others who wait outside a room for a scene of the remaster's stay away now (kit `NativeScripts.left_behind`).
+- **Three monsters missing on Xezat's Fleet.** On the SNES five Gobbledygooks stand on deck once the attack has begun, and four
+  of them fight. In the port one did: the others waited for a scene of the remaster's own. They stand in their places now.
 - **Boss data the port lost.** Every seed gives 70 to 80 bosses another attack count; the port kept vanilla's. The rebuilt
   bosses (Omega, Shinryu, Exdeath, the portal boss) also have elements, immunities, a kind and starting statuses of their own.
 - **Later forms.** The remaster keeps a row of its own for each later stage of a boss (Necrophobe, Tonberry, Metamorph,
