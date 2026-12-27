@@ -41,6 +41,7 @@ except ImportError:
 import ff5_basedata as FB  # noqa: E402
 import snes_basedata as BD  # noqa: E402
 import cd_options  # noqa: E402
+import cd_track  # noqa: E402
 from cd_seed import LEGACY_BASE, WEBSITE_BASE, saved  # noqa: E402
 
 # where the port finds FF V's tables and text and how the text is encoded: an asset table (kit snes_rip RipList.table)
@@ -53,7 +54,6 @@ ZEROED = "__zeroed_text__"      # facts entry: {record: digest} of the text reco
 # Career Day's lines this port tells itself, by base: in our own words (it changed what they mean but left most of
 # RPGe's wording), or as another vanilla line
 LINES = os.path.join(PR, "data", "cd_dialogue.json")
-CHECKS = os.path.join(PR, "data", "cd_checks.json")
 # Career Day's own entries for the kit's known-patch catalogue (kit tools/patch_catalog.py): registered with the kit's
 # catalogue whenever a port reads the ROMs (_roms), so the porter's scan knows Career Day's code
 CATALOG = os.path.join(PR, "data", "snes_patches_careerday.json")
@@ -165,20 +165,18 @@ def _roms(profile=LEGACY_BASE, rom=None):
 #     and start item is ported (kit PR 181).
 # 12: a magic shop asks Career Day's prices, and Four Job Mode keeps the menu open while two share a job.
 # 13: Track names each check without telling its reward, and knows a taken one by its event (kit write_track "name", "marks").
-PORT_VERSION = "13"
+# 14: Track says which checks are in reach and what the others need (kit write_track "needs", "worlds", "shares"), places
+#     every check, and names a random ability once it is taken.
+# 15: Track keeps the hints the player has heard (kit write_track "hints").
+# 16: a chest that gives a job, an ability, a progressive reward or another player's thing stays open once opened
+#     (kit port_ff5.chest_scripts, own_line); a gil reward is the game's own GetItem.
+PORT_VERSION = "16"
 
 
 def line_texts(profile):
     """{line id: our words, or the vanilla line's id it says}: data/cd_dialogue.json's lines of a base."""
     with open(LINES, encoding="utf-8") as f:
         return json.load(f)["lines"].get(profile, {})
-
-
-def checks():
-    """data/cd_checks.json: ({reward slot: the Track menu's name for it}, [events that hand out another slot's reward])"""
-    with open(CHECKS, encoding="utf-8") as f:
-        d = json.load(f)
-    return {int(n): t for n, t in d["names"].items()}, tuple(d["copies"])
 
 
 def not_ours(profile):
@@ -200,19 +198,24 @@ def declared(ids):
     return [{"id": i, "data": by_id[i]["pr"]["data"]} for i in ids]
 
 
-def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options=None, done=None):
+def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options=None, done=None, room=None):
+    import cd_room
     import port_ff5 as PF
     if os.path.isdir(out):
         shutil.rmtree(out)
     ask = cd_options.port_settings(options or {})
     p = PF.Port(mod, name, van, out=out, combat=ask["combat"], atb=ask["atb"],
-                declared=declared(cd_options.patches(options or {})))
+                declared=declared(cd_options.patches(options or {})), others=cd_room.others(room) if room else None)
     p.combat_settings = ask["settings"]
     p.cleared_lines = tuple(cleared_dialogue)
     p.line_texts = line_texts(profile)
-    p.check_names, p.check_copies = checks()
+    cd_track.tell(p, options)
     p.log = lambda *a, **k: None
+    if room:
+        cd_room.before_port(room, p)
     p.run()
+    if room:
+        cd_room.write_room(room, out)
     if done:
         done(p)
     with open(os.path.join(out, "cd_port_version.txt"), "w", encoding="ascii") as f:
@@ -333,9 +336,10 @@ def verify(profile):
                          f"--profile {profile} (a line that changes what RPGe's means: data/cd_dialogue.json)")
 
 
-def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None, done=None):
+def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None, done=None, room=None):
     """A seed's port with no ROM: the data file's images and facts, the seed's patch on its base image. options: the
-    seed's (cd_seed.json's). done(port): called with the porter once it ran."""
+    seed's (cd_seed.json's). done(port): called with the porter once it ran. room: the multiworld slot it is a seed of
+    (cd_room.Room)."""
     import snes_asm
     import snes_rip as R
     path, assets = _data_paths(profile)
@@ -354,7 +358,7 @@ def port_romfree(seed, name, out, *, profile=LEGACY_BASE, options=None, done=Non
             # a line the seed deleted (its terminator over the line) reads as unchanged on the base: it shows blank
             cleared = [int(k.split(":")[1]) for k in BD.blanked(records, kept, patch.written(), FB.shown)
                        if k.startswith("dlg_en:")]
-            return _port(mod, name, images["vanilla"], out, cleared, profile, options, done)
+            return _port(mod, name, images["vanilla"], out, cleared, profile, options, done, room)
     finally:
         BD.off()
         R.set_assets("ff5", None)

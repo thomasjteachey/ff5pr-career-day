@@ -316,6 +316,74 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
 - **For other readers** (`PrKit/Events/PortChecks.cs`): `Name`, `Taken`, `MayShowReward` are separate; `PortTrack.CheckTaken` fires as
   a check is taken.
 
+### Track says which checks are in reach (2026-12-26, port version 14)
+
+- **Whose rules.** The generator only places key items at 38 boss slots, and its `rewards.json` says what each takes, with a column per
+  world lock. `tools/cd_track.py` reads that table for the seed's lock: the column without a lock is what the place takes, the rest is
+  what its world takes. A slot the same event gives goes by the boss's rule (13 more).
+- **What we add,** each with its reason in `cd_checks.json` and a test: crystals that lie past a boss with a rule ("behind", 19), and
+  the twelve sealed weapons ("shares": the event code gives three picks for each Tablet laid down).
+- **28 of 110 slots have no rule** (songs, townspeople's gifts, hidden rooms). Track says "no rule" and in which worlds the place is,
+  and "needs ..." only when all of those are shut. Nothing is guessed from the map.
+- **Worlds.** Open is the story bit itself (0x2D8 World 2, 0x2DA World 3), which the opening clears by the seed's lock, Adamantite sets
+  and beating Exdeath in World 2 sets. With "End on Exdeath 1" and a lock, World 3 "stays shut".
+- **Key items** count by their own story bit (it stays when a Tablet is used up; it is all "Start with key items" sets) or by the item
+  itself. Tablets given at the start count as held, and the slots that give them are no checks.
+- **Places.** A check's place now follows the events a trigger calls, not only the trigger's own: 35 of 110 had none ("Elsewhere"), now
+  all have one. Three are named by hand ("places"), where the remaster's room belongs to another area.
+- **For other readers:** `PortChecks.WayTo(check)` answers Open, Blocked (with what is missing) or Unknown.
+
+### Track keeps the hints heard (2026-12-26, port version 15)
+
+- **The hints.** With Hints on the generator writes fifteen lines over those of the people in its `hint_npc.csv`. `cd_checks.json` "hints"
+  lists them by dialogue line (two of them have two such lines, one has three), with who they are and their SNES map; the porter adds what
+  this seed has each say (track.json "hints"). A test compares them with every line of a seed that begins as a hint does.
+- **Heard** means the player was shown one of those lines: by the event VM (`SnesEventVm.Said`), or by the remaster's own people and
+  scripts. The mod didn't change some rooms, so their people stay the remaster's, and the port puts the mod's line on their message. Seven
+  of the fifteen speak that way: Walse, Surgate, Regole, Moore, the two in the Phantom Village's pub, and Kelger in one scene. track.json
+  names those messages ("keys"), and `PortTrack` listens where the game shows one. The first in-game run missed exactly these.
+- The hint's number goes into the same sidecar as the checks taken ("heard"), so it is saved, loaded and dropped with that seed's own
+  saves. Until then the page tells only how many there are.
+- **All fifteen can be heard.** Tycoon's chancellor had nobody to stand for him: he comes to the SNES throne room (map 76) once his gift is
+  taken, and the remaster's has no one there. The port gives him an object of its own (`must_hear` in the kit's `ff5_events.py`: an NPC
+  with a hint to tell whom no room of the map has an object for). A test finds a speaker for each of the fifteen.
+- A seed without hints has none in track.json, and Track has no Hints page.
+- In the game (2026-12-26, batch `cd-track-hints`): all fifteen talked to and on the page, one saved and loaded back alone, and a new game
+  of the same seed starts with none. So the Hints option lost its `partly` mark on the seed screen.
+
+### Archipelago (2026-12-26)
+
+The multiworld's world is a community one for the SNES game (junglechief87/arch_ffvcd 83.3, game name `Final Fantasy V
+Career Day`). It has no license, so nothing of it is here: `tools/cd_room.py` was written from what a room's server says
+and from the numbers a generated room holds. A location is 342000000 + the SNES address of the reward it stands for (366:
+108 reward slots, 251 chests, and the seven bosses of the Rift that Career Day itself gives nothing for); an item is
+352000000 + a number of the world's own list (506, all with a command here).
+
+**A room's seed has no patch file.** The client joins, asks the server what every place holds (`LocationScouts`) and writes
+the answer to a file; `cd_seed.py --ap FILE` runs Career Day's own generator with its items dealt by that file instead of
+by chance, and the options the room decides (four jobs, world lock, trapped chests, goal). The rest of the pipeline is a
+seed's as ever. `port/room.json` is what the plugin plays by: each place's check, each item's script commands.
+
+**Checks** are the ones Track keeps (`Events/PortTrack.cs`), so a place needs no list of its own. Three kinds need help:
+
+- another player's thing in a reward slot or chest: the port shows a line with its name and gives nothing;
+- the Rift's seven bosses have no reward to replace: the plugin watches their story bit, and gives or sends;
+- places a story bit closes for good (`GONE` in cd_room.py: the Tower of Walse, Castle Karnak, the Fire-Powered Ship, the Wind
+  Shrine, Moore's forest, Fork Tower) are sent when it is set, their own items given by the plugin.
+
+**A chest whose script gives the reward** (a job, an ability, a progressive reward, another player's thing) held content 0
+up to 0.1.19, and its flag was never set: the game fails on a chest without a content, twice (its own line, then adding
+the item), before it comes to the flag. Such a chest could be opened again on the next visit, and Track never counted it.
+Found here because its check never reached the server. Since port version 16 it holds 0 gil and opens without the game's
+line (`TreasureBox` operand 2 = 1); its script says what it gave.
+
+**Items** go in with the port's own commands (`Events/PortGift.cs`), only while the party stands free in the field. How many
+came is kept with the save, so an older save gets the later ones again. **The goal**: Exdeath (either world's) is the ending's
+start in event 1749; the eight pianos are bits 188-18F.
+
+`cdroom` in the harness runs a room's server in the game's own process, on this computer only; `cdroom serve sample` has the
+bundle's `tools/ap_slot.py` make up a slot, so the check needs no Archipelago and no file. Batch: `cd-archipelago`.
+
 ### Menus and comforts (2026-12-24)
 
 What the SNES mod adds outside its events and battles, and where the port has it. "Website" = one of the three
