@@ -1022,7 +1022,8 @@ Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/Bat
 ### Every event fight (2026-12-26)
 
 `python -B tools/cd_fights.py` plays every battle of a seed in the game to its own end (kit `docs/port-audit.md`, "The
-fight runner"); `--data` compares the bosses' data with the seed's ROM without the game. What it found:
+fight runner"); `--data` compares the bosses' data with the seed's ROM without the game. Each fight and its result, and what is
+still to be played: `docs/event-fights.md`. What it found:
 
 - **Boss data the port lost.** Every seed gives 70 to 80 bosses another attack count; the port kept vanilla's. The rebuilt
   bosses (Omega, Shinryu, Exdeath, the portal boss) also have elements, immunities, a kind and starting statuses of their own.
