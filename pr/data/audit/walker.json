@@ -16651,45 +16651,29 @@
    "date": "2026-12-26"
   },
   "start/krile/event:1781": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 164: tile (9,40) object 0 entity 4 -> SNES map 284 event 1002A4) against SNES event 1781: flag(s) the port's triggers go by, changed on the SNES and not in the game: +009",
+   "verdict": "harmless",
+   "why": "in the game (routed map 164: tile (9,40) object 0 entity 4 -> SNES map 284 event 1002A4) it leaves what the SNES event 1781 leaves (items 2x+8)",
    "kind": "start",
    "content": "5e36a2251830",
    "seen": [
-    "placed the walk stopped at 1,7",
-    "routed map 164: tile (9,40) object 0 entity 4 -> SNES map 284 event 1002A4",
-    "bit +8",
-    "bit -4B3",
-    "item 2 8",
     "members 1,2,5,4",
-    "cell 2,7",
-    "script snes_event_vm_238",
-    "script snes_event_vm_239",
-    "here 284 owned"
+    "cell 2,7"
    ],
    "port": "web-12345",
-   "tools": "55521ac248965e97",
+   "tools": "25925dd72fc10515",
    "date": "2026-12-26"
   },
   "start/krile/event:1782": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 164: tile (9,40) object 0 entity 4 -> SNES map 284 event 1002A4) against SNES event 1782: flag(s) the port's triggers go by, changed on the SNES and not in the game: +00A",
+   "verdict": "harmless",
+   "why": "in the game (routed map 164: tile (9,40) object 0 entity 4 -> SNES map 284 event 1002A4) it leaves what the SNES event 1782 leaves (items 2x+8)",
    "kind": "start",
    "content": "527fa07c86b2",
    "seen": [
-    "placed the walk stopped at 1,7",
-    "routed map 164: tile (9,40) object 0 entity 4 -> SNES map 284 event 1002A4",
-    "bit +8",
-    "bit -4B3",
-    "item 2 8",
     "members 1,2,5,4",
-    "cell 2,7",
-    "script snes_event_vm_240",
-    "script snes_event_vm_241",
-    "here 284 owned"
+    "cell 2,7"
    ],
    "port": "web-12345",
-   "tools": "55521ac248965e97",
+   "tools": "25925dd72fc10515",
    "date": "2026-12-26"
   },
   "start/krile/event:181": {
@@ -16706,30 +16690,17 @@
    "date": "2026-12-26"
   },
   "start/krile/event:1864": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C) against SNES event 1864: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 spell(s), the game 0",
+   "verdict": "harmless",
+   "why": "in the game (routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C) it leaves what the SNES event 1864 leaves (items 1700x+1; spell 426, ability 160, ability 339; 1 fight(s); ends on PR map 19; held battle)",
    "kind": "start",
    "content": "0557f33317a2",
    "seen": [
-    "routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C",
-    "held battle",
-    "bit +1B1",
-    "bit +1F2",
-    "prflag +2:183",
-    "item 1700 1",
-    "ability +894",
     "members 1,2,5,4",
     "cell 206,202",
-    "map 19 206 202",
-    "battle",
-    "script snes_event_vm_242",
-    "script sc_b_none",
-    "script snes_event_vm_243",
-    "script snes_event_vm_244",
-    "here 2 owned"
+    "map 19 206 202"
    ],
    "port": "web-12345",
-   "tools": "55521ac248965e97",
+   "tools": "25925dd72fc10515",
    "date": "2026-12-26"
   },
   "start/krile/event:190": {
@@ -16747,26 +16718,17 @@
    "date": "2026-12-26"
   },
   "start/krile/event:191": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 409: step on (12,26) -> SNES map 364 event 1001C5) against SNES event 191: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES gives 1 spell(s), the game 0",
+   "verdict": "harmless",
+   "why": "in the game (routed map 409: step on (12,26) -> SNES map 364 event 1001C5) it leaves what the SNES event 191 leaves (spell 372, spell 407, ability 106, ability 141, ability 892, ability 893; 1 fight(s); ends on PR map 19; held battle)",
    "kind": "start",
    "content": "a5904b1b3f98",
    "seen": [
-    "routed map 409: step on (12,26) -> SNES map 364 event 1001C5",
-    "held battle",
-    "prflag +2:183",
     "members 1,2,5,4",
     "cell 58,121",
-    "map 19 58 121",
-    "battle",
-    "script snes_event_vm_41",
-    "script sc_b_0285",
-    "script snes_event_vm_42",
-    "script snes_event_vm_43",
-    "here 2 owned"
+    "map 19 58 121"
    ],
    "port": "web-12345",
-   "tools": "55521ac248965e97",
+   "tools": "25925dd72fc10515",
    "date": "2026-12-26"
   },
   "start/krile/event:223": {
@@ -17998,7 +17960,7 @@
   },
   "start/trio/event:1090": {
    "verdict": "harmless",
-   "why": "in the game (routed map 384: tile (17,22) object 0 entity 8 -> SNES map 360 event 1000D1) it leaves what the SNES event 1090 leaves (items 27x+1, 59x+2, 176x+1, 177x+1, 213x+1; spell 676, ability 410; party +5 -3; 1 fight(s); ends on PR map 12; held battle)",
+   "why": "in the game (routed map 384: tile (17,22) object 0 entity 8 -> SNES map 360 event 1000D1) it leaves what the SNES event 1090 leaves (items 27x+1, 59x+2, 176x+1, 177x+1, 213x+1; spell 676, ability 339, ability 410; party +5 -3; 1 fight(s); ends on PR map 12; held battle)",
    "kind": "start",
    "content": "a15c2290a738",
    "seen": [
@@ -18007,73 +17969,47 @@
     "map 12 46 135"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:116": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 250: step on (15,26) -> SNES map 156 event 1000DD) against SNES event 116: the party ends at 20,19, from the New Game's party at 17,18",
+   "verdict": "harmless",
+   "why": "in the game (routed map 250: step on (15,26) -> SNES map 156 event 1000DD) it leaves what the SNES event 116 leaves (nothing given)",
    "kind": "start",
    "content": "4b2d544cddea",
    "seen": [
-    "routed map 250: step on (15,26) -> SNES map 156 event 1000DD",
-    "bit +32",
-    "bit +351",
-    "chest +901",
     "members 1,2,3",
-    "cell 20,19",
-    "script snes_event_vm_21",
-    "here 156 owned"
+    "cell 17,18"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:119": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 210: step on (53,34) -> SNES map 40 event 1002C9) against SNES event 119: stuck the VM's event, running at 001245: 29 instructions, 25 PR scripts, a PR script plays 28384 frames, waits: core 0 main at 1: Flash [255,255,255,255]; the SNES gives 1 spell(s), the game 0; the SNES ends on map 43, the game stays in its room",
+   "verdict": "harmless",
+   "why": "in the game (routed map 210: step on (53,34) -> SNES map 40 event 1002C9) it leaves what the SNES event 119 leaves (gil +523; spell 391, ability 125; 1 fight(s); ends on PR map 211)",
    "kind": "start",
    "content": "2ecbfd210f14",
    "seen": [
-    "routed map 210: step on (53,34) -> SNES map 40 event 1002C9",
-    "stuck the VM's event, running at 001245: 29 instructions, 25 PR scripts, a PR script plays 28384 frames, waits: core 0 main at 1: Flash [255,255,255,255]",
-    "bit +122",
-    "gil 523",
     "members 1,2,3",
-    "cell 58,33",
-    "battle",
-    "script snes_event_vm_22",
-    "script snes_event_vm_23",
-    "script snes_event_vm_24",
-    "script sc_b_timer_01",
-    "script snes_event_vm_25",
-    "here 40 owned"
+    "cell 11,25",
+    "map 211 11 25"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:120": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 283: tile (58,56) object 0 entity 7 -> SNES map 168 event 1000EF) against SNES event 120: stuck the VM's event, running at 001288: 34 instructions, 27 PR scripts, a PR script plays 29971 frames, waits: core 0 main at 1: Flash [255,255,255,255]",
+   "verdict": "harmless",
+   "why": "in the game (routed map 283: tile (58,56) object 0 entity 7 -> SNES map 168 event 1000EF) it leaves what the SNES event 120 leaves (items 162x+1, 1707x+1; 1 fight(s))",
    "kind": "start",
    "content": "157351deead5",
    "seen": [
-    "routed map 283: tile (58,56) object 0 entity 7 -> SNES map 168 event 1000EF",
-    "stuck the VM's event, running at 001288: 34 instructions, 27 PR scripts, a PR script plays 29971 frames, waits: core 0 main at 1: Flash [255,255,255,255]",
-    "bit +12A",
-    "bit +1C1",
-    "item 162 1",
     "members 1,2,3",
-    "cell 5,9",
-    "battle",
-    "script snes_event_vm_26",
-    "script sc_b_none",
-    "script snes_event_vm_27",
-    "here 168 owned"
+    "cell 5,10"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:1225": {
@@ -18315,33 +18251,16 @@
    "date": "2026-12-26"
   },
   "start/trio/event:1381": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 444: placed on (19,41) -> SNES map 394 event 1001F8) against SNES event 1381: the party ends at 86,-32, from the New Game's party at 19,45",
+   "verdict": "harmless",
+   "why": "in the game (routed map 444: placed on (19,41) -> SNES map 394 event 1001F8) it leaves what the SNES event 1381 leaves (items 59x+2, 60x-1, 61x+1, 77x-1, 176x+1, 177x+1, 178x+1; party +4 +5 -1 -2 -3)",
    "kind": "start",
    "content": "bf89672c41e4",
    "seen": [
-    "placed the walk stopped at 18,45",
-    "routed map 444: placed on (19,41) -> SNES map 394 event 1001F8",
-    "item 59 2",
-    "item 60 -1",
-    "item 61 1",
-    "item 77 -1",
-    "item 176 1",
-    "item 177 1",
-    "item 178 1",
-    "party +4",
-    "party +5",
-    "party -1",
-    "party -2",
-    "party -3",
     "members 5,4",
-    "cell 86,-32",
-    "up 1",
-    "script snes_event_vm_182",
-    "here 394 owned"
+    "cell 19,46"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:1382": {
@@ -18559,22 +18478,30 @@
    "date": "2026-12-26"
   },
   "start/trio/event:181": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 201: step on (50,16) -> SNES map 50 event 10011D) against SNES event 181: the party ends at 11,8, from the New Game's party at 7,6",
+   "verdict": "harmless",
+   "why": "in the game (routed map 201: step on (50,16) -> SNES map 50 event 10011D) it leaves what the SNES event 181 leaves (nothing given)",
    "kind": "start",
    "content": "478a614dbb21",
    "seen": [
-    "routed map 201: step on (50,16) -> SNES map 50 event 10011D",
     "members 1,2,3",
-    "cell 11,8",
-    "up 1",
-    "script snes_event_vm_32",
-    "script snes_event_vm_33",
-    "script snes_event_vm_34",
-    "here 50 owned"
+    "cell 7,6"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
+   "date": "2026-12-26"
+  },
+  "start/trio/event:1864": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C) it leaves what the SNES event 1864 leaves (items 59x+2, 61x+1, 176x+1, 177x+1, 178x+1, 213x+2, 1700x+1; spell 426, ability 160; party +4 +5 -3; 1 fight(s); ends on PR map 19; held battle)",
+   "kind": "start",
+   "content": "53bf52a0d497",
+   "seen": [
+    "members 1,2,5,4",
+    "cell 206,202",
+    "map 19 206 202"
+   ],
+   "port": "web-12345",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:190": {
@@ -18949,20 +18876,16 @@
    "date": "2026-12-26"
   },
   "start/trio/event:59": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 197: tile (38,51) object 0 entity 11 -> SNES map 23 event 1000CB) against SNES event 59: the party ends at 11,8, from the New Game's party at 8,6",
+   "verdict": "harmless",
+   "why": "in the game (routed map 197: tile (38,51) object 0 entity 11 -> SNES map 23 event 1000CB) it leaves what the SNES event 59 leaves (nothing given)",
    "kind": "start",
    "content": "77f6cd09e88c",
    "seen": [
-    "routed map 197: tile (38,51) object 0 entity 11 -> SNES map 23 event 1000CB",
-    "bit +124",
     "members 1,2,3",
-    "cell 11,8",
-    "script snes_event_vm_6",
-    "here 23 owned"
+    "cell 8,6"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:594": {
@@ -19044,35 +18967,16 @@
    "date": "2026-12-26"
   },
   "start/trio/event:63": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 209: tile (45,25) object 0 entity 6 -> SNES map 31 event 1000BA) against SNES event 63: the party ends at 13,17, from the New Game's party at 13,15",
+   "verdict": "harmless",
+   "why": "in the game (routed map 209: tile (45,25) object 0 entity 6 -> SNES map 31 event 1000BA) it leaves what the SNES event 63 leaves (items 34x+1, 172x+1; spell 368, spell 422, spell 653, ability 102, ability 156, ability 387, ability 914)",
    "kind": "start",
    "content": "50f74fa87ba0",
    "seen": [
-    "routed map 209: tile (45,25) object 0 entity 6 -> SNES map 31 event 1000BA",
-    "bit +17",
-    "bit +1DC",
-    "bit -24B",
-    "bit -24C",
-    "bit -24D",
-    "bit -24E",
-    "bit +27E",
-    "item 34 1",
-    "item 172 1",
-    "spell +368",
-    "spell +422",
-    "spell +653",
-    "ability +102",
-    "ability +156",
-    "ability +387",
-    "taught +914",
     "members 1,2,3",
-    "cell 13,17",
-    "script snes_event_vm_8",
-    "here 31 owned"
+    "cell 13,15"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:640": {
@@ -19161,20 +19065,16 @@
    "date": "2026-12-26"
   },
   "start/trio/event:781": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 287: step on (35,37) -> SNES map 206 event 100109) against SNES event 781: the party ends at 0,0, from the New Game's party at 35,37",
+   "verdict": "harmless",
+   "why": "in the game (routed map 287: step on (35,37) -> SNES map 206 event 100109) it leaves what the SNES event 781 leaves (nothing given)",
    "kind": "start",
    "content": "24dec1bb64bf",
    "seen": [
-    "routed map 287: step on (35,37) -> SNES map 206 event 100109",
-    "bit +AB",
     "members 1,2,3",
-    "cell 0,0",
-    "script snes_event_vm_131",
-    "here 206 owned"
+    "cell 35,37"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:825": {
@@ -19204,60 +19104,29 @@
    "date": "2026-12-26"
   },
   "start/trio/event:90": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 232: tile (31,12) object 0 entity 1 -> SNES map 61 event 100042) against SNES event 90: stuck the VM's event, running at 000D0E: 50 instructions, 16 PR scripts, a PR script plays 27353 frames, waits: core 0 main at 4: Flash [255,255,255,255]",
+   "verdict": "harmless",
+   "why": "in the game (routed map 232: tile (31,12) object 0 entity 1 -> SNES map 61 event 100042) it leaves what the SNES event 90 leaves (items 234x+1; spell 364, spell 400, ability 98, ability 134, ability 892, ability 943; 1 fight(s); held battle)",
    "kind": "start",
    "content": "28d5b0727269",
    "seen": [
-    "routed map 232: tile (31,12) object 0 entity 1 -> SNES map 61 event 100042",
-    "stuck the VM's event, running at 000D0E: 50 instructions, 16 PR scripts, a PR script plays 27353 frames, waits: core 0 main at 4: Flash [255,255,255,255]",
-    "bit +23",
-    "bit -298",
-    "item 234 1",
-    "spell +364",
-    "spell +400",
-    "ability +98",
-    "ability +134",
-    "ability +892",
     "members 1,2,3",
-    "cell 31,12",
-    "battle",
-    "script snes_event_vm_15",
-    "script sc_b_none",
-    "script snes_event_vm_16",
-    "here 61 owned"
+    "cell 31,12"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/trio/event:96": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 243: step on (8,15) -> SNES map 115 event 10003B) against SNES event 96: stuck the VM's event, running at 000E66: 358 instructions, 18 PR scripts, a PR script plays 26993 frames, waits: core 0 main at 1: Flash [255,255,255,255]; the SNES gives content [166], the game nothing; the party ends at 12,18, from the New Game's party at 12,16",
+   "verdict": "harmless",
+   "why": "in the game (routed map 243: step on (8,15) -> SNES map 115 event 10003B) it leaves what the SNES event 96 leaves (items 147x+1, 166x+1; ability 893; 1 fight(s); held battle)",
    "kind": "start",
    "content": "ceb396dc8c0e",
    "seen": [
-    "routed map 243: step on (8,15) -> SNES map 115 event 10003B",
-    "stuck the VM's event, running at 000E66: 358 instructions, 18 PR scripts, a PR script plays 26993 frames, waits: core 0 main at 1: Flash [255,255,255,255]",
-    "bit +27",
-    "bit +1DD",
-    "bit -2DF",
-    "bit -2E0",
-    "bit +2E1",
-    "bit -2E7",
-    "bit -2E8",
-    "item 147 1",
-    "ability +893",
     "members 1,2,3",
-    "cell 12,18",
-    "battle",
-    "script snes_event_vm_17",
-    "script sc_b_none",
-    "script snes_event_vm_18",
-    "here 115 owned"
+    "cell 12,16"
    ],
    "port": "web-12345",
-   "tools": "5f66900093171b3d",
+   "tools": "4d65a92569359a8e",
    "date": "2026-12-26"
   },
   "start/walks-2/event:1357": {
