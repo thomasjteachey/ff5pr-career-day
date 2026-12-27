@@ -29,7 +29,7 @@ PR = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import kitpath  # noqa: E402  (the kit's tools: the repository's kit/ submodule)
 import cd_basedata  # noqa: E402
-from audit import compare, gate, lint, native, rewards, rooms, walker  # noqa: E402
+from audit import compare, gate, lint, native, party_ff5, rewards, rooms, walker  # noqa: E402
 from audit.model import Port, finding  # noqa: E402
 
 # The seed set: the website's defaults three times over (most players' seeds), each option the in-game screen offers
@@ -172,11 +172,13 @@ PROFILE = gate.Profile(
 EVIDENCE = os.path.join(PR, "data", "audit", "walker.json")
 PROFILE.after = walker.after(EVIDENCE)
 PROFILE.port_name = PORT_NAME
+PROFILE.party = party_ff5
 
 
 def walk(argv):
     """python -B tools/cd_audit.py walk [--only NAME ...] [--machine laptop+cd] [--workshop PR] [--limit N] [--dry]
-                                        [--event N ...] [--trigger M:X,Y ...] [--recheck]
+                                        [--event N[:A,A] ...] [--trigger M:X,Y ...] [--recheck]
+                                        [--starts [STATE ...]] [--logs FILE ...] [--blind] [--dll FILE]
 
     Plays every candidate that has no evidence yet, port by port, on a test machine (the maintainer's workshop: its
     tools/remote_batch.py runs the batch, its Extra Options FF V build hosts the port), and writes what the game did
@@ -190,15 +192,31 @@ def walk(argv):
     ap.add_argument("--limit", type=int)
     ap.add_argument("--per-launch", type=int, default=150)
     ap.add_argument("--dry", action="store_true", help="write the batches, run nothing")
-    ap.add_argument("--event", nargs="+", type=int, default=[], metavar="N",
-                    help="SNES events to play as well, finding or not, set against the SNES's record")
+    ap.add_argument("--event", nargs="+", type=walker.event_play, default=[], metavar="N[:A,A]",
+                    help="SNES events to play as well, finding or not, set against the SNES's record; :A,A what the party "
+                         "answers the event's questions (0 yes, 1 no)")
     ap.add_argument("--trigger", nargs="+", default=[], metavar="M:X,Y",
                     help="triggers to play as well, by SNES map and cell (any the router answers, through an object "
                          "or by cell); @FILE reads a JSON list of [map, x, y]")
     ap.add_argument("--recheck", action="store_true",
                     help="play the remaster's scripts the walker saw running and the audit no longer lists again, "
                          "instead: what is quiet now leaves walker.json")
+    ap.add_argument("--starts", nargs="*", metavar="STATE",
+                    help="instead: the scenes that can depend on who is in the party, from the start states a player can "
+                         "arrive in (kit audit/party_ff5.plays: full, krile, trio, tower, chain; all of them without a "
+                         "name; with --event only those scenes)")
+    ap.add_argument("--logs", nargs="+", default=[], metavar="FILE",
+                    help="with --starts: judge the run logs of the same cases again, nothing is played")
+    ap.add_argument("--blind", action="store_true",
+                    help="the game without a graphics device, several times as fast on a shared machine (nothing here is "
+                         "judged by a picture)")
+    ap.add_argument("--dll", help="the host build to use (one this command made before), not built again")
     a = ap.parse_args(argv)
+    if a.starts is not None:
+        walker.play_starts(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only,
+                           per_launch=a.per_launch, dry=a.dry, names=a.starts, events=[p.event for p in a.event], dll=a.dll, logs=a.logs,
+                           blind=a.blind)
+        return 0
     triggers = []
     for t in a.trigger:
         if t.startswith("@"):
@@ -208,7 +226,8 @@ def walk(argv):
             m, _, xy = t.partition(":")
             triggers.append((int(m), *(int(v) for v in xy.split(","))))
     stats = walker.walk(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only, limit=a.limit,
-                        per_launch=a.per_launch, dry=a.dry, events=a.event, triggers=triggers, recheck=a.recheck)
+                        per_launch=a.per_launch, dry=a.dry, events=a.event, triggers=triggers, recheck=a.recheck, dll=a.dll,
+                        blind=a.blind)
     for s in stats:
         print(s)
     return 0

@@ -64,7 +64,7 @@
   "hints_flag": {
    "label": "Hints",
    "help": "Fifteen townspeople give hints to where rewards are.",
-   "port": "partly",
+   "port": "yes",
    "type": "bool"
   },
   "default_abilities": {
@@ -87,7 +87,7 @@
   },
   "fjf": {
    "label": "Four Job Mode",
-   "help": "Start with four jobs and never get more. The SNES menu also won't let you leave with a job unused; here that is up to you.",
+   "help": "Start with four jobs and never get more. With all four, the menu won't close while two characters have the same job.",
    "port": "partly",
    "type": "bool"
   },
@@ -527,7 +527,7 @@
      "flag": "hints_flag"
     }
    ],
-   "port": "partly"
+   "port": "yes"
   },
   {
    "title": "Jobs",

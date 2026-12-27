@@ -4,6 +4,7 @@ generator never reads one (docs/ff5-career-day-scope.md, "Goal: seeds made in th
 
     python -I -B tools/cd_seed.py --seed 12345 [--set key=value ...] --out DIR [--port DIR] [--generator DIR]
     python -I -B tools/cd_seed.py --options                  # the options and the website's defaults
+    python -I -B tools/cd_seed.py --seed NAME --ap FILE --out DIR --port-sub port      # a multiworld slot's seed (tools/cd_room.py)
 
 --port DIR: the seed ported to a Magicite folder with no ROM (tools/cd_basedata.py: data/cd_base.bin), as the
 in-game generator does. In a generator bundle (tools/cd_bundle.py) Career Day's generator is the bundle's careerday/
@@ -35,6 +36,7 @@ import types
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cd_options  # noqa: E402
+import cd_room  # noqa: E402
 from cd_options import DEFAULTS, defines, flags_string  # noqa: E402
 
 PR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))      # pr/, or the bundle's generator/
@@ -103,9 +105,10 @@ def _reward(real):
     return reward
 
 
-def generate(seed, o, generator=GENERATOR, base=WEBSITE_BASE):
+def generate(seed, o, generator=GENERATOR, base=WEBSITE_BASE, room=None):
     """-> (patch text, spoiler text, info); runs the generator as server.py does, in this process. base: the shipped data
-    the seed is ported on (LEGACY_BASE only to exercise seeds of an older Career Day)"""
+    the seed is ported on (LEGACY_BASE only to exercise seeds of an older Career Day). room: a multiworld slot's placements
+    (cd_room.Room) in place of the generator's own"""
     seed = str(seed).strip()
     stubbed = _stub_missing()
     d = defines(o)
@@ -118,6 +121,7 @@ def generate(seed, o, generator=GENERATOR, base=WEBSITE_BASE):
         sys.path.insert(0, generator)
         import conductor
         conductor.Reward = _reward(conductor.Reward)
+        maker = cd_room.seed_class(conductor, room) if room else conductor.Conductor
         rng = random                              # the module, as server.py: their modules also draw from it
         saved = rng.getstate()
         rng.seed(seed)
@@ -127,7 +131,7 @@ def generate(seed, o, generator=GENERATOR, base=WEBSITE_BASE):
         out = io.StringIO()
         for attempt in range(1, ATTEMPTS + 1):
             with contextlib.redirect_stdout(out):
-                ok, (spoiler, patch) = conductor.Conductor(rng, cfg).randomize()
+                ok, (spoiler, patch) = maker(rng, cfg).randomize()
             if ok:
                 break
         else:
@@ -181,12 +185,12 @@ def saved_base(patch_path):
     return base
 
 
-def port_patch(patch_path, name, out, base, options=None):
+def port_patch(patch_path, name, out, base, options=None, generator=GENERATOR):
     if BUNDLED:
         from prkit import games
         games.set_vanilla("ff5", os.path.join(PR, "vanilla"))
     import cd_basedata
-    cd_basedata.port_romfree(patch_path, name, out, profile=base, options=options)
+    cd_basedata.port_romfree(patch_path, name, out, profile=base, options=options, room=cd_room.beside(patch_path, generator))
 
 
 def main(argv=None):
@@ -199,6 +203,7 @@ def main(argv=None):
     ap.add_argument("--port", metavar="DIR", help="also port the seed (ROM-free) to this Magicite folder")
     ap.add_argument("--port-sub", metavar="NAME", help="... to OUT/NAME (the plugin: its seed folder's port)")
     ap.add_argument("--name", default="CareerDay", help="the port's mod name")
+    ap.add_argument("--ap", metavar="FILE", help="what an Archipelago room placed for a slot (the plugin asks the room's server)")
     ap.add_argument("--existing-patch", metavar="ASM", help="port a saved seed again without generating it")
     ap.add_argument("--options", action="store_true")
     a = ap.parse_args(argv)
@@ -209,23 +214,29 @@ def main(argv=None):
     if a.existing_patch:
         if not a.port:
             ap.error("--existing-patch needs --port")
-        port_patch(a.existing_patch, a.name, a.port, saved_base(a.existing_patch), saved(a.existing_patch).get("options"))
+        port_patch(a.existing_patch, a.name, a.port, saved_base(a.existing_patch), saved(a.existing_patch).get("options"), a.generator)
         return 0
     if not a.seed or not a.out:
         ap.error("--seed and --out are needed")
     if a.flags is not None and a.set:
         ap.error("--flags or --set, not both")
     o = options_from_flags(a.flags) if a.flags is not None else options_from(a.set)
+    room = cd_room.load(a.ap, a.generator) if a.ap else None
+    if room:
+        o = room.options(o)
     t0 = time.time()
-    patch, spoiler, info = generate(a.seed, o, a.generator)
+    patch, spoiler, info = generate(a.seed, o, a.generator, room=room)
     if a.port_sub:
         a.port = os.path.join(a.out, a.port_sub)
     path = write_seed(a.out, patch, spoiler, info, a.generator)
+    if room:
+        cd_room.save(a.ap, a.out)
+        info["archipelago"] = {"seed": room.seed, "slot": room.slot, "goal": room.goal}
     print(f"[cd] seed {info['seed']}: attempt {info['attempts']}, {info['seconds']} s, patch {len(patch)} chars, "
           f"sha256 {info['sha256'][:12]}" + (f" (stubs: {', '.join(info['stubbed'])})" if info["stubbed"] else ""))
     if a.port:
         t = time.time()
-        port_patch(path, a.name, a.port, info["base"], o)
+        port_patch(path, a.name, a.port, info["base"], o, a.generator)
         print(f"[cd] ported (no ROM) in {time.time() - t:.1f} s -> {a.port}")
         info["port"] = os.path.relpath(a.port, a.out) if a.port_sub else a.port
     # the kit's seed library reads these (SeedLibrary.ReadCommon); written last: a seed folder with it is finished

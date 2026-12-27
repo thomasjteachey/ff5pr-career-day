@@ -42,7 +42,7 @@ import gen_bundle as GB  # noqa: E402
 # gen_bundle searches the calling mod's tool directory before the shared kit's.
 GB.HERE = HERE
 OUT = os.path.join(PR, "build", "CareerDay")
-ENTRY_TOOLS = ["cd_seed", "cd_gamedata", "cd_basedata", "port_ff5"]
+ENTRY_TOOLS = ["cd_seed", "cd_gamedata", "cd_basedata", "port_ff5", "ap_slot"]
 GEN_SKIP_FILES = ["server.py", "boss_testing.py", "log_analyzer.py", "ram_watch_util_supplement.py", "convert_script.py",
                   "*backup*.py", "*.exe", "*.sfc", "*.smc", "*.log"]
 GEN_DIRS = ["tables", "portal_boss_ai"]

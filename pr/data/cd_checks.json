@@ -1,0 +1,325 @@
+{
+ "about": [
+  "The Track menu's name for each of Career Day's reward slots (its number in the reward table: slot n is read at",
+  "$C0FAB0 + 2n). It is shown before the check is taken, so it says where or what gives the reward and never the reward:",
+  "a name here is the same in every seed. A boss's name is the original game's boss there; \"second reward\" is the slot the",
+  "original game used for the spell or crystal after the same fight. No two are alike (tests/test_cd_track.py).",
+  "copies: Career Day's events that hand out another check's reward: Exdeath's in his castle, after the fight in the",
+  "second world, offers three of the seed's key items (exdeathcastle2_keyitems.asm, events 0x388, 0x325 and 0x3C2; the seed",
+  "writes which slots). Choosing one takes no check.",
+  "",
+  "What it takes to reach a check comes from the generator's own table (tools/cd_track.py reads its rewards.json: what",
+  "its logic asks for each boss's key item; the slots the same event gives go with it). The rest here is what that table",
+  "doesn't say but the event code does:",
+  "worlds: the story bit that is set while a world can be entered (open_world/starting_flags.asm clears $02D8 and $02DA by",
+  "the seed's world lock; Adamantite sets the first, exdeathcastle2_boss_w3.asm the second), and what opens it besides key items.",
+  "behind: crystals that lie past a boss with a rule: the Wind Shrine's past Wing Raptor's floor, Karnak's by the castle",
+  "Sergeant leaves, Ronka's past Archeoaevis, Walse Tower's in Garula's room.",
+  "shares: the twelve sealed weapons. Each Tablet laid down gives three picks (events 1545-1548 take one of the four, 1506",
+  "sets the three story bits 256-258, and a pick clears one), so n Tablets are good for 3n of them.",
+  "places: a SNES map to name a check's place by, where its own room's area in the remaster is another's: Tycoon's",
+  "chancellor stands on a map of the World Map's area, Big Bridge's far end on one of Karnak Castle's, and Melusine's",
+  "event has a second trigger in the Guardian Tree.",
+  "hints: the fifteen people the generator gives a hint to (its tables/hint_npc.csv, in that order), by the dialogue lines",
+  "that say it (two lines where the person has two, or stands in two rooms) and the SNES map they are on. The first line's",
+  "number names the hint in a save, so it must stay. \"opening\" is how every hint of the generator's begins: a line that",
+  "doesn't is the base's own, in a seed without hints."
+ ],
+ "names": {
+  "1": "Wind Crystal 1",
+  "2": "Wind Crystal 2",
+  "3": "Wind Crystal 3",
+  "4": "Wind Crystal 4",
+  "5": "Wind Crystal 5",
+  "6": "Wind Crystal 6",
+  "7": "Fire Crystal 1",
+  "8": "Fire Crystal 2",
+  "9": "Fire Crystal 3",
+  "10": "Black Chocobo 1",
+  "11": "Black Chocobo 2",
+  "12": "Earth Crystal 1",
+  "13": "Earth Crystal 2",
+  "14": "Earth Crystal 3",
+  "15": "Earth Crystal 4",
+  "16": "Leviathan, second reward",
+  "17": "Titan, second reward",
+  "18": "Carbuncle, second reward",
+  "19": "Syldra's spirit",
+  "20": "Odin, second reward",
+  "21": "Top of Phoenix Tower",
+  "22": "Bahamut, second reward",
+  "23": "Crescent minstrel 1",
+  "24": "Song teacher in Lix",
+  "25": "Song teacher in Istory",
+  "26": "Song teacher in Quelb",
+  "27": "Song teacher in Surgate",
+  "28": "Song teacher in the Library",
+  "29": "Crescent minstrel 2",
+  "30": "Crescent minstrel 3",
+  "31": "Omniscient, second reward",
+  "32": "Minotaur, second reward",
+  "33": "Triton, Nereid and Phobos, second reward",
+  "34": "Gift at the Wind Shrine",
+  "35": "Gift at the Pirates' Hideout",
+  "36": "Gift from Tycoon's chancellor",
+  "37": "Magissa and Forza, second reward",
+  "38": "Gift in Quelb",
+  "39": "Gift from a girl in Regole",
+  "40": "Gift in the Phantom Village",
+  "41": "Sealed weapon 1",
+  "42": "Sealed weapon 2",
+  "43": "Sealed weapon 3",
+  "44": "Sealed weapon 4",
+  "45": "Sealed weapon 5",
+  "46": "Sealed weapon 6",
+  "47": "Sealed weapon 7",
+  "48": "Sealed weapon 8",
+  "49": "Sealed weapon 9",
+  "50": "Sealed weapon 10",
+  "51": "Sealed weapon 11",
+  "52": "Sealed weapon 12",
+  "53": "Shiva, second reward",
+  "54": "Ifrit, second reward",
+  "55": "Water Crystal 1",
+  "56": "Water Crystal 2",
+  "57": "Water Crystal 3",
+  "58": "Water Crystal 4",
+  "59": "Water Crystal 5",
+  "60": "Moore's old man, one choice",
+  "61": "Moore's old man, the other choice",
+  "62": "Castle Tycoon hidden room 1",
+  "63": "Castle Tycoon hidden room 2",
+  "64": "Gogo, second reward",
+  "65": "Top of the Pyramid",
+  "66": "Istory's frog",
+  "67": "Forest of Moore chest",
+  "68": "Lone Wolf's barrel in Carwen",
+  "69": "Lone Wolf's chest",
+  "70": "Castle of Bal's moat",
+  "71": "Behind the shop in Bal",
+  "72": "Top of Istory Falls",
+  "96": "Byblos",
+  "97": "Wing Raptor",
+  "98": "Karlabos",
+  "99": "Siren",
+  "100": "Magissa and Forza",
+  "101": "Garula",
+  "102": "Liquid Flame",
+  "103": "Sergeant and Iron Claw",
+  "104": "Sandworm",
+  "105": "Adamantoise",
+  "106": "Soul Cannon",
+  "107": "Archeoaevis",
+  "108": "Chimera Brain",
+  "109": "Purobolos",
+  "110": "Titan",
+  "111": "Gilgamesh 1",
+  "112": "Gilgamesh 2",
+  "113": "Tyrannosaur",
+  "114": "Abductor",
+  "115": "Dragon Pod",
+  "116": "Gilgamesh 3 and Enkidu",
+  "117": "Atomos",
+  "118": "The four crystals",
+  "119": "Carbuncle",
+  "120": "Gilgamesh 4",
+  "121": "Antlion",
+  "122": "Melusine",
+  "123": "Odin",
+  "124": "Triton, Nereid and Phobos",
+  "125": "Omniscient",
+  "126": "Minotaur",
+  "127": "Leviathan",
+  "128": "Wendigo",
+  "129": "Gogo",
+  "130": "Bahamut",
+  "131": "Ifrit",
+  "132": "Shiva",
+  "133": "Cray Claw",
+  "144": "Tablet to start with 1",
+  "145": "Tablet to start with 2",
+  "146": "Tablet to start with 3",
+  "147": "Tablet to start with 4"
+ },
+ "copies": [
+  805,
+  904,
+  962
+ ],
+ "worlds": {
+  "2": {
+   "open": 1240
+  },
+  "3": {
+   "open": 1242,
+   "then": "beat Exdeath in World 2"
+  }
+ },
+ "behind": {
+  "1": 97,
+  "2": 97,
+  "3": 97,
+  "4": 97,
+  "5": 97,
+  "6": 97,
+  "7": 103,
+  "8": 103,
+  "9": 103,
+  "12": 107,
+  "13": 107,
+  "14": 107,
+  "15": 107,
+  "34": 97,
+  "55": 101,
+  "56": 101,
+  "57": 101,
+  "58": 101,
+  "59": 101
+ },
+ "shares": [
+  {
+   "slots": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "items": [
+    26,
+    27,
+    28,
+    29
+   ],
+   "each": 3,
+   "first": "a Tablet",
+   "next": "another Tablet"
+  }
+ ],
+ "places": {
+  "36": 84,
+  "112": 315,
+  "122": 386
+ },
+ "hints": {
+  "opening": "They say that ",
+  "people": [
+   {
+    "lines": [
+     543
+    ],
+    "who": "The chancellor",
+    "map": 76
+   },
+   {
+    "lines": [
+     262,
+     1868
+    ],
+    "who": "Zok",
+    "map": 39
+   },
+   {
+    "lines": [
+     553
+    ],
+    "who": "A scholar",
+    "map": 151
+   },
+   {
+    "lines": [
+     2080
+    ],
+    "who": "Ghido",
+    "map": 169
+   },
+   {
+    "lines": [
+     423
+    ],
+    "who": "A scholar",
+    "map": 102
+   },
+   {
+    "lines": [
+     1353
+    ],
+    "who": "A woman in the library",
+    "map": 305
+   },
+   {
+    "lines": [
+     1241,
+     1242,
+     2034
+    ],
+    "who": "Kelger",
+    "map": 283
+   },
+   {
+    "lines": [
+     31
+    ],
+    "who": "A wizard in purple",
+    "map": 267
+   },
+   {
+    "lines": [
+     1102
+    ],
+    "who": "A wizard in the pub",
+    "map": 248
+   },
+   {
+    "lines": [
+     2005,
+     2006
+    ],
+    "who": "A wizard in the pub",
+    "map": 355
+   },
+   {
+    "lines": [
+     1820
+    ],
+    "who": "The bartender",
+    "map": 473
+   },
+   {
+    "lines": [
+     1821
+    ],
+    "who": "A guest at the bar",
+    "map": 473
+   },
+   {
+    "lines": [
+     2145
+    ],
+    "who": "A dwarf in the storeroom",
+    "map": 317
+   },
+   {
+    "lines": [
+     2146
+    ],
+    "who": "Another dwarf in the storeroom",
+    "map": 317
+   },
+   {
+    "lines": [
+     2147
+    ],
+    "who": "A dwarf in the hall",
+    "map": 278
+   }
+  ]
+ }
+}

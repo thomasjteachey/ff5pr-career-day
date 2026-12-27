@@ -17,15 +17,79 @@ On the title screen choose **Career Day**, pick options, make a seed and start a
 Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
 its saves.
 
+**Track**, in the field menu, follows the seed you are playing: what you have taken, the key items and the locks they open,
+the worlds, and every check by its place. A check goes by the name of its spot ("Wing Raptor", "Fire Crystal 2") and tells
+its reward only once you have taken it. Until then it says whether you can reach it: "in reach", or what it still needs
+("needs Submarine Key and 1 more", "World 3 is shut"; the line below the list has the whole of it). **In Reach** lists only
+what you can get now. Track goes by the rules Career Day's generator places key items with; they don't cover the spots that
+never hold one (most townspeople's gifts and songs), and those say "no rule". A "?" is a check of a save made before Track
+kept a record of what was taken. **Hints**, in a seed that has them, keeps what the fifteen hint-givers have told you so far,
+with who said it and where.
+
+## Archipelago (multiworld)
+
+Career Day can be your game in an [Archipelago](https://archipelago.gg) multiworld: your checks hold other players' things,
+and theirs hold yours. The multiworld side is a community world, **Final Fantasy V Career Day**
+([junglechief87/arch_ffvcd](https://github.com/junglechief87/arch_ffvcd), written for the SNES game). This mod plays its
+rooms and is no part of it; tested against version 83.3.
+
+1. **Settings.** Make your YAML for *Final Fantasy V Career Day* with that world's template and give it to the host.
+2. **The room.** The host installs the world in Archipelago, generates the multiworld and opens its room. Generating asks
+   the *host* for the SNES ROMs the world names; you need none, and no patch file either: the mod asks the room itself.
+3. **Join.** At the title screen choose **Career Day**, then the **Archipelago** page (the last one). Choose **Join from
+   room link**, paste the link of the room's page (Ctrl+V; Steam + X opens the Steam Deck's keyboard) and confirm. If
+   the room has more than one Career Day player, pick yours on **Room slot**. If it has a password, type it on
+   **Password** first. Your seed is made (a minute or two), installed and connected; start a **New Game**.
+   A server without a room page: fill in **Server**, **Port** and **Slot name**, then **Join this server**.
+4. **Play.** A check with another player's thing says whose it is. What they find for you comes when you stand in the
+   field, never in a battle, a scene or a menu. **Track > Archipelago**, in the field menu, shows the connection and
+   what came and went.
+
+The room decides what lies where, the starting jobs, the world lock, trapped chests and the goal. The screen's other
+options (experience, battle speed, names, combat rules and so on) are yours: set them before you join.
+
+- **The connection** comes back by itself. Checks taken while it is away are kept and sent later, and so are your items.
+- **Older saves** are safe: what came after the save is given again, once.
+- **Places the story closes** (the Tower of Walse, Castle Karnak and others) are sent when they close, so nobody waits for them.
+- **Later sessions** connect when you load or start a game on that seed. The room's port may change; the mod looks it up
+  by the link. The password is never saved: type it again after a restart.
+- **A practice run** (Track > Practice) still sends its checks, but never reports the goal.
+
 ## How it works
 
 - `pr/plugin/CareerDayPlugin`: the BepInEx plugin (the in-game seed screen, the generator runner, the seed
-  library; the kit's SNES event VM, monster AI and battle hosts run the seed's port).
+  library; the kit's SNES event VM, monster AI and battle hosts run the seed's port). `CdRun.cs` says what counts in a run and
+  how a seed ends; `cd_run.json` lists the bosses and practice mode's places.
 - `pr/tools`: the generator, run in the game with a bundled Python: Career Day's own code (the
   `mods/career-day/source` submodule, untouched) makes a seed's patch, and the kit's FF V porter turns it into
   Pixel Remaster data with no ROM (`cd_basedata.py`: the bytes the porter reads, made once from the ROMs by the
   maintainer and shipped in the player zip only).
 - `kit/`: the [modding kit](https://github.com/thomasjteachey/ffpr-kit) this mod builds on (a submodule).
+
+## Racing and practice
+
+All of this is in the field menu's **Track**, and its settings are in `BepInEx/config/prmod.cd.cfg`.
+
+- **Timer**: the run's load-free time (map and save loads don't count, so a PC and a Steam Deck race on equal terms). It
+  starts at a New Game, carries on across saves and restarts, and stops at the win that ends the game: Neo Exdeath, the portal
+  boss, or the first Exdeath in a seed made to end there. It splits on key items, bosses or checks, as you choose, and can
+  stand in the screen's corner.
+- **LiveSplit**: with its TCP server on (right-click > Control > Start TCP Server) the mod starts its timer at a New Game,
+  splits for you and sets its Game Time to the load-free time.
+- **Race a friend**: finish a seed and send your friend the file from `BepInEx/CareerDay/races`
+  (`career-day_<seed>_<time>.run.json`: the seed and your times, no rewards). They make the same seed with the same options,
+  put the file in their own `races` folder (or leave it in Downloads or on the Desktop) and pick it on this page. The timer in
+  the corner then shows how far ahead or behind they are at each split, and the summary compares the whole run. A file from
+  another seed, other options or another hash is refused with the reason.
+- **Summary**: bosses, key items, jobs and checks in the order done, battles and party KOs, Copy for Discord, and a
+  `run_summary.txt` in the seed's folder.
+- **Spoilers**: the seed's spoiler log, once the run is over. A seed made with **Race seed** has none.
+- **Practice**: warps to towns and dungeons and boss refights. It marks the run as practice.
+- **Tracker** for a stream: `BepInEx/CareerDay/tracker.json`, and with the web server on, `http://127.0.0.1:16840/tracker.json`
+  plus an overlay page for OBS at `/`. It lists key items, checks, bosses and jobs, and never what an untaken check holds.
+- **Soft reset**: hold L1+R1+Start+Select, or F8, for half a second to go back to the title screen.
+- **Seed of the day and of the week**, on the Career Day screen's first page: the website's options as a race seed, the same
+  for everyone who makes it. Compare the hash.
 
 ## Build
 
