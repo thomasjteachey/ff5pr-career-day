@@ -12888,7 +12888,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain10/event:1360": {
@@ -12901,7 +12901,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain10/event:1362": {
@@ -12914,7 +12914,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain10/event:1364": {
@@ -12927,7 +12927,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain10/event:1385": {
@@ -12940,67 +12940,35 @@
     "cell 19,46"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain10/event:1864": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C) against SNES event 1864: the SNES party is [1, 2, 5, 4] at the end, the game's [5, 1, 2, 4]",
+   "verdict": "harmless",
+   "why": "in the game (routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C) it leaves what the SNES event 1864 leaves (items 213x+1, 1700x+1; spell 426, ability 339; party +5; 1 fight(s); ends on PR map 19; held battle)",
    "kind": "start",
    "content": "92915ec8f8d3",
    "seen": [
-    "routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C",
-    "held battle",
-    "bit +1B1",
-    "bit +1F2",
-    "prflag +2:183",
-    "item 213 1",
-    "item 1700 1",
-    "spell +426",
-    "party +5",
-    "members 5,1,2,4",
+    "members 1,2,5,4",
     "cell 206,202",
-    "map 19 206 202",
-    "battle",
-    "script snes_event_vm_173",
-    "script sc_b_none",
-    "script snes_event_vm_174",
-    "script snes_event_vm_175",
-    "here 2 owned"
+    "map 19 206 202"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain11/event:1356": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) against SNES event 1356: the SNES party is [1, 2, 5, 4] at the end, the game's [2, 1, 5, 4]",
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) it leaves what the SNES event 1356 leaves (items 60x+1, 213x+2; party +2 +5; ends on PR map 19)",
    "kind": "start",
    "content": "b13fde6db167",
    "seen": [
-    "routed map 443: step on (47,14) -> SNES map 393 event 1001F5",
-    "bit -156",
-    "bit -158",
-    "bit -15B",
-    "bit -15E",
-    "bit -160",
-    "bit -161",
-    "bit -162",
-    "bit -163",
-    "prflag +2:183",
-    "item 60 1",
-    "item 213 2",
-    "party +2",
-    "party +5",
-    "members 2,1,5,4",
+    "members 1,2,5,4",
     "cell 206,201",
-    "map 19 206 201",
-    "script snes_event_vm_188",
-    "script snes_event_vm_189",
-    "here 2 owned"
+    "map 19 206 201"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain11/event:1357": {
@@ -13013,7 +12981,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain11/event:1360": {
@@ -13026,7 +12994,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain11/event:1363": {
@@ -13039,7 +13007,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain11/event:1364": {
@@ -13052,7 +13020,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain11/event:1377": {
@@ -13065,7 +13033,7 @@
     "cell 19,46"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain12/event:1356": {
@@ -14135,38 +14103,17 @@
    "date": "2026-12-26"
   },
   "start/chain6/event:1356": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) against SNES event 1356: the SNES party is [1, 2, 5, 4] at the end, the game's [5, 1, 2, 4]",
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) it leaves what the SNES event 1356 leaves (items 60x+1, 61x+1, 77x+1, 178x+1, 213x+3; party +1 +2 +4; ends on PR map 19)",
    "kind": "start",
    "content": "d4f438cfbed1",
    "seen": [
-    "routed map 443: step on (47,14) -> SNES map 393 event 1001F5",
-    "bit -156",
-    "bit -157",
-    "bit -158",
-    "bit -15E",
-    "bit -160",
-    "bit -161",
-    "bit -162",
-    "bit -163",
-    "prflag +2:183",
-    "item 60 1",
-    "item 61 1",
-    "item 77 1",
-    "item 178 1",
-    "item 213 3",
-    "party +1",
-    "party +2",
-    "party +4",
-    "members 5,1,2,4",
+    "members 1,2,5,4",
     "cell 206,201",
-    "map 19 206 201",
-    "script snes_event_vm_119",
-    "script snes_event_vm_120",
-    "here 2 owned"
+    "map 19 206 201"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain6/event:1357": {
@@ -14179,7 +14126,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain6/event:1360": {
@@ -14192,7 +14139,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain6/event:1362": {
@@ -14205,7 +14152,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain6/event:1364": {
@@ -14218,7 +14165,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain7/event:1356": {
@@ -14288,32 +14235,17 @@
    "date": "2026-12-26"
   },
   "start/chain8/event:1356": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) against SNES event 1356: the SNES party is [1, 2, 5, 4] at the end, the game's [5, 1, 2, 4]",
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) it leaves what the SNES event 1356 leaves (items 213x+1; party +5; ends on PR map 19)",
    "kind": "start",
    "content": "33a92cbb721c",
    "seen": [
-    "routed map 443: step on (47,14) -> SNES map 393 event 1001F5",
-    "bit -156",
-    "bit -157",
-    "bit -158",
-    "bit -15E",
-    "bit -160",
-    "bit -161",
-    "bit -162",
-    "bit -163",
-    "prflag +2:183",
-    "item 213 1",
-    "party +5",
-    "members 5,1,2,4",
+    "members 1,2,5,4",
     "cell 206,201",
-    "map 19 206 201",
-    "script snes_event_vm_144",
-    "script snes_event_vm_145",
-    "here 2 owned"
+    "map 19 206 201"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain8/event:1357": {
@@ -14326,7 +14258,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain8/event:1360": {
@@ -14339,7 +14271,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain8/event:1362": {
@@ -14352,7 +14284,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain8/event:1364": {
@@ -14365,7 +14297,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain8/event:1385": {
@@ -14378,7 +14310,7 @@
     "cell 19,46"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain9/event:1357": {
@@ -14391,7 +14323,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain9/event:1360": {
@@ -14404,7 +14336,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain9/event:1362": {
@@ -14417,7 +14349,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain9/event:1364": {
@@ -14430,7 +14362,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain9/event:1385": {
@@ -14443,36 +14375,21 @@
     "cell 19,46"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/chain9/event:1388": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C) against SNES event 1388: the SNES party is [1, 2, 5, 4] at the end, the game's [5, 1, 2, 4]",
+   "verdict": "harmless",
+   "why": "in the game (routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C) it leaves what the SNES event 1388 leaves (items 213x+1, 1700x+1; spell 426, ability 160, ability 892, ability 893; party +5; 1 fight(s); ends on PR map 19; held battle)",
    "kind": "start",
    "content": "5024dbd4ebf4",
    "seen": [
-    "routed map 452: npc (45,34) object 0 entity 1 -> SNES map 403 event 20023C",
-    "held battle",
-    "bit +1B1",
-    "bit +1F2",
-    "prflag +2:183",
-    "item 213 1",
-    "item 1700 1",
-    "spell +426",
-    "party +5",
-    "members 5,1,2,4",
+    "members 1,2,5,4",
     "cell 206,202",
-    "map 19 206 202",
-    "battle",
-    "script snes_event_vm_158",
-    "script sc_b_none",
-    "script snes_event_vm_159",
-    "script snes_event_vm_160",
-    "here 2 owned"
+    "map 19 206 202"
    ],
    "port": "web-12345",
-   "tools": "8a11a21e505b0146",
+   "tools": "4180965a7690a9d4",
    "date": "2026-12-26"
   },
   "start/full/event:100": {
