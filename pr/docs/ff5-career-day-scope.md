@@ -377,7 +377,7 @@ the RPGe baseline's 2.5 MB. Of those, 47,885 bytes (86%) are events in `$C8`–`
 | `ff5_idmap.py` -> `data/ff5_idmap.json` | SNES ids -> PR rows | Items 221 of 237, spells 219 of the 242 real ones (none known wrong), monsters 364 of 383, jobs 22 of 22, shops 57 of 64 |
 | `snes_pr_map.match_runs` (kit, any game) | Places a table the PR keeps in the SNES order in runs, each with its own shift: every record votes for the shifts its name matches, takes the one its neighbours agree on, and a run doesn't spill past its end | Done (2026-12-11) |
 | `snes_port.SnesPort` (kit, any game) | The game-free half of a blind porter: fitted conversions, the generic row porter, sell prices, shops, the report. `port_ff4.py` now runs on it (Ultima's port byte-identical before and after) | Done (2026-12-11) |
-| `port_ff5.py`, `kit.py port --game ff5` | Weapons, armor and items (stats, prices), spells (MP), monsters (stats, attack count, elements, status immunities, kind, starting statuses, EXP, gil, steals, drops, names, a borrowed picture; the PR's copies for later forms too), formations (monsters, can't-run, AP, music), shops, chests (contents, monster-in-a-box battles, boxes made and unmade), item and spell names | Done (2026-12-11) |
+| `port_ff5.py`, `kit.py port --game ff5` | Weapons, armor and items (stats, prices), spells (MP), monsters (stats, attack count, elements, status immunities, kind, starting statuses, EXP, gil, steals, drops, names, a borrowed picture; the PR's copies for later forms too), formations (monsters, can't-run, AP, music, the background of the place it is fought in), shops, chests (contents, monster-in-a-box battles, boxes made and unmade), item and spell names | Done (2026-12-11) |
 | `tests/test_ff5.py` | Token rules, prices, synthetic names, the RPGe ROM's tables, the map's anchors, a synthetic mod ported | 11 tests pass |
 
 What the matching found:
@@ -1030,6 +1030,17 @@ fight runner"); `--data` compares the bosses' data with the seed's ROM without t
   Zephyrus). They kept vanilla's HP, EXP and drops, so a seed's Necrophobe grew back to 44,044 HP and gave no EXP.
 - **The portal boss** (event 1468) is drawn as another monster by seed (Cherie, Iron Giant; three different ones in a trio).
   The port showed the three bosses whose rows it took. Its own colors aren't ported: the forms look alike.
+- **Backgrounds.** A shuffled boss brought the background of its own home along: in a seed, more than half of the event fights were
+  fought in front of another place. On the SNES the event or the map names it (`$1124`, byte 24 of a map's properties), so
+  the port now goes by the place (kit `port_ff5.battle_places`). Four battles are fought in two places and have one of them.
+  A monster in a box keeps its row's.
+- **A boss that changes form paid for each form.** The remaster counts the form a boss left; its own have 0 EXP, a seed's
+  have theirs. ArchaeAvis paid five times over, with five drops, and Gilgamesh twice (kit `PrKit/Ff5/FormRewards.cs`).
+- **The scene that never went on.** After a won fight the screen could stay dark for good, when the event faded in while the
+  game still did (events 42 and 1303: the first fight at the Tycoon Meteorite was one).
+- **Nothing happened until the party stepped off and on again.** FF V looks at the cell the party rests on, not only at a step
+  onto it. So Ramuh's fight never began after "yes", and a ward behind a beaten boss or a scene in several parts waited for a step
+  (about 60 cells). The router now looks once an event is over (dialect `cell_after_event`).
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
