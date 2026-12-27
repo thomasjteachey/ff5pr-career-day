@@ -1,0 +1,87 @@
+# Career Day seed 12345 with the website's default options, New Game to the credits (tools/cd_story.py).
+# How a line reads: kit tools/audit/story.py. The cells are the Pixel Remaster rooms' own; "-> 203" is PR map 203.
+# Which fight stands where, and what each reward is, come from this seed's spoiler: another seed needs another route.
+port web-12345
+seed 12345
+
+# the WarpShard from the item menu, to the room of the stars (map 656)
+def shard
+do press menu
+do until field state Menu 15
+do sleep 1
+do snesev useitem
+free -> 656, loose
+
+leg wind The Wind Shrine: Bracelet, the Wind Crystal
+ride
+fly182,53
+land
+c182,52 -> 202
+c26,13 -> 203
+c16,11 -> 204
+c6,10 -> 203
+c9,15 -> 205
+c14,12 side=below -> fight, key Bracelet
+c14,10 -> 208
+c15,12 -> 209
+c13,18 -> 209
+use shard
+e9002 -> 1
+
+leg mountain North Mountain: two bosses, and back down on foot
+ride
+fly226,40
+land
+c226,39 -> 226
+c36,40 -> 227
+c5,9 -> 228
+c29,15 -> 229
+c21,12 -> 230
+c10,12 -> 231
+c4,11 -> 232
+c31,12 -> 232, fight
+c10,11 -> 233
+c15,13 -> 233, fight
+
+leg water The Water Tower below Castle Walse: Anti Barrier
+ride
+fly210,116
+land
+c210,115 -> 54
+c36,15 -> 66
+c4,4 -> 67
+c8,11 -> 68
+c8,11 -> 69
+c14,12 -> 69, fight, key Anti Barrier
+c6,12 -> 68
+c8,8 -> 67
+c8,8 -> 66
+c8,11 -> 54
+c27,54 -> 1
+
+leg library The Library of the Ancients: Adamantite
+ride
+fly79,120
+land
+c79,119 -> 272
+c7,13 -> 275
+c19,5 -> 276
+c6,13 -> 277
+c5,5 -> 278
+c3,4 -> 279
+e4 -> 279, fight, key Adamantite
+c5,11 -> 278
+c6,13 -> 277
+c11,4 -> 276
+c6,2 -> 275
+c8,12 -> 272
+c12,20 -> 1
+
+leg meteor The Karnak Meteorite: Steamship Key
+ride
+fly121,92
+land
+c121,91 -> 244
+c12,7 -> 248
+c13,7 -> 247
+e4 -> fight, key Steamship Key
