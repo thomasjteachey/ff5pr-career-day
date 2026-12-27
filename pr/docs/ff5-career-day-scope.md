@@ -296,9 +296,93 @@ Released: https://github.com/thomasjteachey/ff5pr-career-day/releases/tag/v0.1.3
 - **Test.** `cd-track` in `build/batches/cd-0.1.3-gate.json`: `track menu` / `track open` / `track text`, the Red Mage slot's own event on
   the VM (089FD), the row dim after. Shots show the menu's Track entry only (harness-gaps 19: `shot` misses IMGUI).
 - **Open:** 35 of 110 checks have no place (seed 12345, 2026-12-26; 48 of 109 at first): their reward event is called from
-  another event ("Elsewhere"). "Elsewhere" sorts first,
-  not last (culture string order of "~": order by an empty-key flag instead); the CD golden case re-recorded for track.json
+  another event ("Elsewhere"); the CD golden case re-recorded for track.json
   (`build/golden/record_cd_track.out`).
+
+### Track tells no reward before it is taken (2026-12-26, port version 13)
+
+- **The leak.** The Checks page listed every reward under its place from the start; the harness's `track text` prints the same rows. Two
+  more: a check counted as taken once the party had its reward from anywhere (a shop's Potion told a check's Potion), and "?" with
+  "gil and the like" told which checks hold gil.
+- **Names.** `data/cd_checks.json` names each reward slot by its spot, the same in every seed, no two alike; the porter passes it on
+  (`port_ff5.Port.check_names`, track.json "name"). A port without names numbers a place's checks ("Check 1").
+- **Taken.** The event VM reports each reward command it runs (`SnesEventVm.Rewarded`), and the kit keeps the slots beside each save
+  (sidecar `track`, `TrackRecord`): exact for a game begun with this version. An older save is read by story bits that only a slot's own
+  events write (track.json "marks", `tools/ff5_track.py`): 95 of 110 slots have one, the others show "?" in such a save until
+  they are taken.
+- **Not a check:** after Exdeath in the second world the player picks one of three of the seed's key items (events 0x388, 0x325, 0x3C2).
+  Their reward command names the slot the seed put that item in, so it would mark and reveal that check. `cd_checks.json` "copies" lists
+  the events; track.json "copies" holds where their commands are.
+- **For other readers** (`PrKit/Events/PortChecks.cs`): `Name`, `Taken`, `MayShowReward` are separate; `PortTrack.CheckTaken` fires as
+  a check is taken.
+
+### Track says which checks are in reach (2026-12-26, port version 14)
+
+- **Whose rules.** The generator only places key items at 38 boss slots, and its `rewards.json` says what each takes, with a column per
+  world lock. `tools/cd_track.py` reads that table for the seed's lock: the column without a lock is what the place takes, the rest is
+  what its world takes. A slot the same event gives goes by the boss's rule (13 more).
+- **What we add,** each with its reason in `cd_checks.json` and a test: crystals that lie past a boss with a rule ("behind", 19), and
+  the twelve sealed weapons ("shares": the event code gives three picks for each Tablet laid down).
+- **28 of 110 slots have no rule** (songs, townspeople's gifts, hidden rooms). Track says "no rule" and in which worlds the place is,
+  and "needs ..." only when all of those are shut. Nothing is guessed from the map.
+- **Worlds.** Open is the story bit itself (0x2D8 World 2, 0x2DA World 3), which the opening clears by the seed's lock, Adamantite sets
+  and beating Exdeath in World 2 sets. With "End on Exdeath 1" and a lock, World 3 "stays shut".
+- **Key items** count by their own story bit (it stays when a Tablet is used up; it is all "Start with key items" sets) or by the item
+  itself. Tablets given at the start count as held, and the slots that give them are no checks.
+- **Places.** A check's place now follows the events a trigger calls, not only the trigger's own: 35 of 110 had none ("Elsewhere"), now
+  all have one. Three are named by hand ("places"), where the remaster's room belongs to another area.
+- **For other readers:** `PortChecks.WayTo(check)` answers Open, Blocked (with what is missing) or Unknown.
+
+### Track keeps the hints heard (2026-12-26, port version 15)
+
+- **The hints.** With Hints on the generator writes fifteen lines over those of the people in its `hint_npc.csv`. `cd_checks.json` "hints"
+  lists them by dialogue line (two of them have two such lines, one has three), with who they are and their SNES map; the porter adds what
+  this seed has each say (track.json "hints"). A test compares them with every line of a seed that begins as a hint does.
+- **Heard** means the player was shown one of those lines: by the event VM (`SnesEventVm.Said`), or by the remaster's own people and
+  scripts. The mod didn't change some rooms, so their people stay the remaster's, and the port puts the mod's line on their message. Seven
+  of the fifteen speak that way: Walse, Surgate, Regole, Moore, the two in the Phantom Village's pub, and Kelger in one scene. track.json
+  names those messages ("keys"), and `PortTrack` listens where the game shows one. The first in-game run missed exactly these.
+- The hint's number goes into the same sidecar as the checks taken ("heard"), so it is saved, loaded and dropped with that seed's own
+  saves. Until then the page tells only how many there are.
+- **All fifteen can be heard.** Tycoon's chancellor had nobody to stand for him: he comes to the SNES throne room (map 76) once his gift is
+  taken, and the remaster's has no one there. The port gives him an object of its own (`must_hear` in the kit's `ff5_events.py`: an NPC
+  with a hint to tell whom no room of the map has an object for). A test finds a speaker for each of the fifteen.
+- A seed without hints has none in track.json, and Track has no Hints page.
+- In the game (2026-12-26, batch `cd-track-hints`): all fifteen talked to and on the page, one saved and loaded back alone, and a new game
+  of the same seed starts with none. So the Hints option lost its `partly` mark on the seed screen.
+
+### Archipelago (2026-12-26)
+
+The multiworld's world is a community one for the SNES game (junglechief87/arch_ffvcd 83.3, game name `Final Fantasy V
+Career Day`). It has no license, so nothing of it is here: `tools/cd_room.py` was written from what a room's server says
+and from the numbers a generated room holds. A location is 342000000 + the SNES address of the reward it stands for (366:
+108 reward slots, 251 chests, and the seven bosses of the Rift that Career Day itself gives nothing for); an item is
+352000000 + a number of the world's own list (506, all with a command here).
+
+**A room's seed has no patch file.** The client joins, asks the server what every place holds (`LocationScouts`) and writes
+the answer to a file; `cd_seed.py --ap FILE` runs Career Day's own generator with its items dealt by that file instead of
+by chance, and the options the room decides (four jobs, world lock, trapped chests, goal). The rest of the pipeline is a
+seed's as ever. `port/room.json` is what the plugin plays by: each place's check, each item's script commands.
+
+**Checks** are the ones Track keeps (`Events/PortTrack.cs`), so a place needs no list of its own. Three kinds need help:
+
+- another player's thing in a reward slot or chest: the port shows a line with its name and gives nothing;
+- the Rift's seven bosses have no reward to replace: the plugin watches their story bit, and gives or sends;
+- places a story bit closes for good (`GONE` in cd_room.py: the Tower of Walse, Castle Karnak, the Fire-Powered Ship, the Wind
+  Shrine, Moore's forest, Fork Tower) are sent when it is set, their own items given by the plugin.
+
+**A chest whose script gives the reward** (a job, an ability, a progressive reward, another player's thing) held content 0
+up to 0.1.19, and its flag was never set: the game fails on a chest without a content, twice (its own line, then adding
+the item), before it comes to the flag. Such a chest could be opened again on the next visit, and Track never counted it.
+Found here because its check never reached the server. Since port version 16 it holds 0 gil and opens without the game's
+line (`TreasureBox` operand 2 = 1); its script says what it gave.
+
+**Items** go in with the port's own commands (`Events/PortGift.cs`), only while the party stands free in the field. How many
+came is kept with the save, so an older save gets the later ones again. **The goal**: Exdeath (either world's) is the ending's
+start in event 1749; the eight pianos are bits 188-18F.
+
+`cdroom` in the harness runs a room's server in the game's own process, on this computer only; `cdroom serve sample` has the
+bundle's `tools/ap_slot.py` make up a slot, so the check needs no Archipelago and no file. Batch: `cd-archipelago`.
 
 ### Menus and comforts (2026-12-24)
 
@@ -726,6 +810,33 @@ balloons, rings and fire): the PR plays those as its own animations, not entitie
   event's B1 (party graphics) and CC (destination) are still unsupported on the host.
 - Tests: `tests/test_ff5.py` ObjectPlacementTest.test_characters.
 
+### What an event leaves behind it (2026-12-26)
+
+The audit's SNES comparison now also looks at the party, the vehicles, the timer, who is hidden and a dark picture at
+an event's end, and at the ways a player has out of such a state (kit `docs/port-audit.md`, "What an event leaves behind it").
+What it found on the seed set, all fixed in the kit:
+
+- **Scenes that end aboard a vehicle** left the party on foot and the vehicle where it was: a warp (E0, E1, E3) names in its
+  last byte's top 3 bits the vehicle the party arrives on, and the port dropped it. Such a warp now has PR ops:
+  `SetVehicle` on the party's cell, then the remaster's own boarding call (`ff5_events.arrival_ops`, `BOARD`), with the
+  row its scenes use on that world map (`VEHICLE_WORLDS`: chocobo 9 and airship 19 in world 3, 13 under its sea) or in the
+  room that is flown through (`VEHICLE_ROOMS`: airship 12 around the flying Ronka Ruins). In an ordinary room the SNES
+  party walks whatever the byte says.
+- **Leaving a place by a scene while riding**: the party gets off first and the vehicle leaves the map, as the SNES hides
+  the one ridden (the package's `ride_off`, `ff5_events.ride_off`).
+- **D2** takes the vehicle's other rows off the maps first, so no second airship is left standing.
+- **Krile (B7 04, B7 84)** stands in Galuf's slot on the SNES. A party that joins her or sends her off now ends as the SNES's
+  does (a full party had no room for her: the Guardian Tree; the Fork Tower's two halves); how: "Party changes" below.
+- **The party after BF 08** (the teleport onto the airship) is drawn again.
+- **People an event sent off** stay off until the room loads again (the wolf of Quelb, the gate guards of Bal):
+  `SnesEventRouter.SentOff`.
+
+Played in the game on 2026-12-26 (web-12345, the events started from New Game's state): the ship, chocobo, black chocobo,
+hiryuu, submarine and both airships carry the party after their scenes (events 122, 170, 192, 199, 251, 690, 740, 1094, 1229,
+1230, 1349, 1718, 1761, 1842, 1851); the hiryuu, black chocobo and third world's airship also fly, and that airship lands. A
+scene that takes the party into a room leaves the vehicle behind (860, 1090). Not played: Boko (row 3), and the Guardian Tree
+or the Fork Tower as part of a whole game.
+
 ### Shops, vehicles and key items (2026-12-11)
 
 - **Shops.** A1 `<shop>` -> `SysCall "KIT:shop <PR product group>"` (the idmap's group for that SNES shop; its stock
@@ -734,7 +845,8 @@ balloons, rings and fire): the PR plays those as its own animations, not entitie
   `OpenShopCommon`); `SnesEventRunner` enables it on both. 79 shop commands in the package, all with a group.
 - **Vehicles.** D2 (show: world map, x, y, `vvvaaagg`) -> `SetVehicle [PR transportation, PR world map, x, y, 0]`; C2
   (hide) -> `LoseVehicle` for every PR row the vehicle can be (`ff5_events.VEHICLES`, `VEHICLE_GRAPHICS`,
-  `VEHICLE_ROWS`: FF V's $0ADC list on `transportation.csv`; a graphic picks a variant where vanilla pairs one).
+  `VEHICLE_ROWS`: FF V's $0ADC list on `transportation.csv`; a graphic or the world map picks a variant where vanilla
+  pairs one); the rows the vehicle could also be leave the maps first (2026-12-26).
   World maps align at offset 0. 20 SetVehicle, 12 LoseVehicle. Harness `fixture vehicles` lists the save's
   `OwnedTransportationList` (kit, any game). D6 (board): no event a player can start uses it
   (seed 12345), so it has no command.
@@ -765,9 +877,19 @@ figure (B1, 124 commands in seed 12345's events) stays the remaster's own.
 ### Party changes, reward lines, sound, RAM compares (2026-12-11)
 
 - **Party changes (B7, 101 in owned events).** `B7 c`: bit 7 removes, bits 0-2 the character (bit 3 is the character
-  byte's female flag, ORed in by the handler). The PR has one named SysCall per character and way
-  (`パーティ加入：<name>` / `パーティ離脱：<name>`: `SystemCall.Current.JoinButz` ... `SecededKrile`), so they are PR
-  ops (`ff5_events.party_ops`, FF V's data `PARTY_NAMES`); all 101 port.
+  byte's female flag, ORed in by the handler). All 101 port, as the kit's SysCall `KIT:member +ID` / `-ID`
+  (`PrKit/Ff5/PartyPlaces.cs`), which does what the SNES does: Galuf and Krile are one record, so "Krile joins" puts her
+  in his place with all he had; who comes back takes their old place; nobody is healed. When the one who walks for the
+  party (the player's own pick) leaves, the first one there stands in until they are back: with nobody there the game
+  takes no script any more. Up to 0.1.20 party changes were the remaster's own calls (`パーティ加入：<name>`), which hold
+  Galuf and Krile for two members: after the Guardian Tree a party of four had no place for Krile, Galuf stayed, and the
+  Fork Tower could not split the party; with Faris asleep at Tule, Krile took Faris's place and Faris never came back.
+- **Who walks in a scene.** The SNES's party figure is Bartz in a scene (`B1 02`); the player of the remaster picks who
+  walks, and to its scripts "the party" and that character's own figure are one: with Lenna walking, a scene that sent
+  Lenna aside took the party with her and left it on the wrong cell, or off the map (events 59, 63, 96, 116, 181, 781,
+  1381). In an event that plays the walker's own figure or changes the party, the first member walks, and the player's
+  pick again when it is over (`PartyPlaces.Scene`). Whoever takes over inside a script is put where the last one stood
+  (`PartyPlaces.Stand`): the remaster places only the figures of those who were there when it began.
 - **Reward lines (DF, 99 in the package).** Career Day's DF rewrites itself as `C8 02 00` (or `04 00` after a spell)
   showing `Obtained "(ITEM_N)"!` for the reward its DE just gave. The port gives it the PR's own line: `Tag ITEM_N`
   with the reward's name key (its content row's `mes_id_name`; a job's `MSG_JOB_NAME`; a new key item's
@@ -783,7 +905,7 @@ figure (B1, 124 commands in seed 12345's events) stays the remaster's own.
   `[quantity, op, [values]]`; game-free), which a host reads through `ISnesEventQuantities`; a compare it can't read
   is unmet, as before. The PR host (`SnesEventPrHost.Quantity`, `Last.*` only) reads `gil` (`OwendGil`), `riding`
   (the field's `transportation.CurrentTransportation.id`, 0 on foot) and `vehicle_x:<id>` / `vehicle_y:<id>` (an
-  `OwnedTransportationList` row's cell). FF V's map (`ff5_events.ram_compare`): gil's low word and high byte, `$0ADC`
+  `OwnedTransportationList` row's cell; several ids: the first of them that stands on a map). FF V's map (`ff5_events.ram_compare`): gil's low word and high byte, `$0ADC`
   (the vehicle ridden -> its PR rows), `$0ADD + 4(v-1) + 2/3` (vehicle v's x/y -> its PR transportation). 31 of 41 at first,
   all since 2026-12-24 (`$0515 + $50n == 95`, a character byte, and `$0ADA == 8`, the party sprite, were the last). Trace: `compare <quantity> <op> <values> (<read value>)`.
 - Tests: `tests/test_ff5.py` HostCommandsTest.test_party_and_sound, EventDialectTest.test_conditions,
@@ -961,7 +1083,13 @@ for an option in neither.
   65,535, ABP x1/2/4 up to 255 (the SNES counters' sizes), a battle at every step, a new game's battle speed.
 - **Upstream bug:** the pinned generator crashes with any free tablet (its `Reward` lost an argument its caller still
   passes), so the website makes no such seed. `cd_seed._reward` takes the argument again.
-- **Four Job Mode's menu lock** (every job in use before the menu closes, `4_job_lock.asm`) isn't ported; the help says so.
+- **Four Job Mode's menu lock** (`4_job_lock.asm`): with four different jobs, the main menu stays open, with the error sound, while four are
+  in the party and two of them share a job. The Tent, the Cottage, the WarpShard and Teleport are refused then too. The seed's port asks
+  for it (`cd_options.port_settings`: `"jobs": "one_each"`), the kit does it (`PrKit/Ff5/OneEachJobs`, harness `jobrule`).
+- **Teleport** froze the game in world 1 up to 0.1.19: the remaster's spell reads its way back from points it only put beside
+  the doors of worlds 2 and 3. The kit now keeps the spot the party left the world from, as the SNES game does (`$0AF5`), in
+  the save (`PrKit/Events/WorldReturn`, harness `worldreturn`). In a save made inside a dungeon by an older version the spell
+  is refused, without costing MP, until the party has been on a world map again.
 - **Base data:** `cd_basedata.py build` and `check` for the website base add three seeds of their own (`OPTION_SEEDS`)
   that turn on every option the porter handles differently. Such options read bytes the default seeds never do.
 - **Start:** the SNES party starts with 500 gil, three Potions and the WarpShard (measured on the SNES base after the
@@ -1009,8 +1137,11 @@ Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/Bat
   (`KIT:next_form`); the portal boss (events 1468/1447, party 492: monsters 381, 382, 383) is one of these.
 - **The ending's end:** `B6 F0` (the credits) goes over to the remaster's own `sc_e_0162_47`: the staff roll, four closing
   pictures, the clear save, the title. Before, the event ended with the party standing on a map.
-- **The closing pictures** take Krile, Faris, Lenna and Bartz one by one, each with a battle and a record card. Most games end
-  with Galuf still in the party; the ending's "Krile joins" then finds no free place, and the first picture never came up. Galuf stands in for her, in the battle and on the card.
+- **The closing pictures** take Krile, Faris, Lenna and Bartz one by one, each with a battle and a record card. Up to
+  0.1.20 most games ended with Galuf still in the party; the ending's "Krile joins" then found no free place, and the first
+  picture never came up, until Galuf stood in for her in the battle and on the card. Seeds made with the kit's own party
+  changes ("Party changes") turn Galuf into Krile there, as the SNES does, so the picture and the card are hers whoever
+  arrived. Played to the end on 2026-12-26 from a party with Galuf and from one with Krile. The stand-in stays for older seeds.
 - **Testing:** `snesev walk start last 569 1 509 c30,18 secs=5400 fight=own` steps on the fight's cell and leaves the
   monsters their own HP (other walks set them to 1 HP). `keepalive fit` keeps the test's party on its feet.
 - **A known log line:** when the button is pressed during a scene, the remaster's own check for something to talk to
@@ -1109,10 +1240,9 @@ for its own check:
   the other `0.0`. Merging them changes port files, so do it with a port version bump. `ai_compile.mn` and
   `port_merchants.op` (FF VI) are further copies.
 
-## Magic shop prices (found 2026-12-26, open)
+## Magic shop prices (fixed 2026-12-26, port version 12)
 
 `ReindexShop` (`$C2/F2BF`) reads a magic shop's prices from the mod's own table at `$F80000`, and an ability shop's from
-`$F80200`. The port reads only the second one: spells keep the vanilla price of their row. On seed 20261213, 69 of the 89
-spells for sale cost the wrong amount and 44 of them nothing. The fix: `ff5_mod_code.ability_shops` reads the first table
-too, and `port_ff5.port_spells` writes the ability rows' `buy`. It is a new recorded fact, so both `cd_base*.bin` have to be
-built again, with a port version bump.
+`$F80200`. Up to 0.1.19 the port read only the second one: on seed 20261213, 69 of the 89 spells for sale cost the wrong
+amount and 44 of them nothing (the remaster never sells spellblade, blue magic, summons or songs). Now
+`ff5_mod_code.spell_prices` finds the first table and `port_ff5.port_spell_prices` writes the ability rows' `buy`.
