@@ -17271,6 +17271,46 @@
    "tools": "55521ac248965e97",
    "date": "2026-12-26"
   },
+  "start/tower-1/event:1355": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: tile (45,15) object 0 entity 28 -> SNES map 393 event 1001F4) it leaves what the SNES event 1355 leaves (nothing given)",
+   "kind": "start",
+   "content": "21a1c6c9a8cf",
+   "seen": [
+    "members 1",
+    "cell 11,20"
+   ],
+   "port": "web-12345",
+   "tools": "9c8f0054dc5d93db",
+   "date": "2026-12-26"
+  },
+  "start/tower-1/event:1356": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) it leaves what the SNES event 1356 leaves (items 59x+2, 60x+1, 61x+1, 176x+1, 177x+1, 178x+1, 213x+4; party +2 +4 +5; ends on PR map 19)",
+   "kind": "start",
+   "content": "91ea7f062164",
+   "seen": [
+    "members 1,2,5,4",
+    "cell 206,201",
+    "map 19 206 201"
+   ],
+   "port": "web-12345",
+   "tools": "9c8f0054dc5d93db",
+   "date": "2026-12-26"
+  },
+  "start/tower-1/event:1357": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: step on (47,14) -> SNES map 393 event 1001F5) it leaves what the SNES event 1357 leaves (nothing given)",
+   "kind": "start",
+   "content": "089cc4a13e57",
+   "seen": [
+    "members 1",
+    "cell 13,13"
+   ],
+   "port": "web-12345",
+   "tools": "9c8f0054dc5d93db",
+   "date": "2026-12-26"
+  },
   "start/tower-1/event:1360": {
    "verdict": "harmless",
    "why": "in the game (routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6) it leaves what the SNES event 1360 leaves (items 60x+1, 77x-1; party +2 -1)",
@@ -17281,12 +17321,51 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "5ac86f026cbdc29c",
+   "tools": "9c8f0054dc5d93db",
+   "date": "2026-12-26"
+  },
+  "start/tower-1/event:1361": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: tile (49,4) object 0 entity 11 -> SNES map 393 event 1001F7) it leaves what the SNES event 1361 leaves (items 60x+1, 77x-1; party +2 -1)",
+   "kind": "start",
+   "content": "0bd2ca7ce0e9",
+   "seen": [
+    "members 2",
+    "cell 13,13"
+   ],
+   "port": "web-12345",
+   "tools": "9c8f0054dc5d93db",
+   "date": "2026-12-26"
+  },
+  "start/tower-1/event:1362": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6) it leaves what the SNES event 1362 leaves (items 61x+1, 77x-1, 178x+1; party +4 -1)",
+   "kind": "start",
+   "content": "f45d52c46352",
+   "seen": [
+    "members 4",
+    "cell 13,13"
+   ],
+   "port": "web-12345",
+   "tools": "9c8f0054dc5d93db",
+   "date": "2026-12-26"
+  },
+  "start/tower-1/event:1363": {
+   "verdict": "harmless",
+   "why": "in the game (routed map 443: tile (49,4) object 0 entity 11 -> SNES map 393 event 1001F7) it leaves what the SNES event 1363 leaves (items 61x+1, 77x-1, 178x+1; party +4 -1)",
+   "kind": "start",
+   "content": "67a275fe191b",
+   "seen": [
+    "members 4",
+    "cell 13,13"
+   ],
+   "port": "web-12345",
+   "tools": "9c8f0054dc5d93db",
    "date": "2026-12-26"
   },
   "start/tower-1/event:1364": {
    "verdict": "harmless",
-   "why": "in the game (routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6) it leaves what the SNES event 1364 leaves (items 77x-1; party +5 -1)",
+   "why": "in the game (routed map 443: tile (45,4) object 0 entity 10 -> SNES map 393 event 1001F6) it leaves what the SNES event 1364 leaves (items 59x+2, 77x-1, 176x+1, 177x+1, 213x+1; party +5 -1)",
    "kind": "start",
    "content": "68e626158e6c",
    "seen": [
@@ -17294,7 +17373,7 @@
     "cell 13,13"
    ],
    "port": "web-12345",
-   "tools": "5ac86f026cbdc29c",
+   "tools": "9c8f0054dc5d93db",
    "date": "2026-12-26"
   },
   "start/tower-1/event:1365": {
