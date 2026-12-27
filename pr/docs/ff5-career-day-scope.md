@@ -825,8 +825,8 @@ What it found on the seed set, all fixed in the kit:
 - **Leaving a place by a scene while riding**: the party gets off first and the vehicle leaves the map, as the SNES hides
   the one ridden (the package's `ride_off`, `ff5_events.ride_off`).
 - **D2** takes the vehicle's other rows off the maps first, so no second airship is left standing.
-- **Krile (B7 04, B7 84)** stands in Galuf's slot on the SNES. She now takes his place when she joins (a full party had no
-  room for her: the Guardian Tree), and "Krile leaves" takes out whichever of the two is there (Fork Tower's two halves).
+- **Krile (B7 04, B7 84)** stands in Galuf's slot on the SNES. A party that joins her or sends her off now ends as the SNES's
+  does (a full party had no room for her: the Guardian Tree; the Fork Tower's two halves); how: "Party changes" below.
 - **The party after BF 08** (the teleport onto the airship) is drawn again.
 - **People an event sent off** stay off until the room loads again (the wolf of Quelb, the gate guards of Bal):
   `SnesEventRouter.SentOff`.
@@ -877,9 +877,19 @@ figure (B1, 124 commands in seed 12345's events) stays the remaster's own.
 ### Party changes, reward lines, sound, RAM compares (2026-12-11)
 
 - **Party changes (B7, 101 in owned events).** `B7 c`: bit 7 removes, bits 0-2 the character (bit 3 is the character
-  byte's female flag, ORed in by the handler). The PR has one named SysCall per character and way
-  (`パーティ加入：<name>` / `パーティ離脱：<name>`: `SystemCall.Current.JoinButz` ... `SecededKrile`), so they are PR
-  ops (`ff5_events.party_ops`, FF V's data `PARTY_NAMES`); all 101 port.
+  byte's female flag, ORed in by the handler). All 101 port, as the kit's SysCall `KIT:member +ID` / `-ID`
+  (`PrKit/Ff5/PartyPlaces.cs`), which does what the SNES does: Galuf and Krile are one record, so "Krile joins" puts her
+  in his place with all he had; who comes back takes their old place; nobody is healed. When the one who walks for the
+  party (the player's own pick) leaves, the first one there stands in until they are back: with nobody there the game
+  takes no script any more. Up to 0.1.20 party changes were the remaster's own calls (`パーティ加入：<name>`), which hold
+  Galuf and Krile for two members: after the Guardian Tree a party of four had no place for Krile, Galuf stayed, and the
+  Fork Tower could not split the party; with Faris asleep at Tule, Krile took Faris's place and Faris never came back.
+- **Who walks in a scene.** The SNES's party figure is Bartz in a scene (`B1 02`); the player of the remaster picks who
+  walks, and to its scripts "the party" and that character's own figure are one: with Lenna walking, a scene that sent
+  Lenna aside took the party with her and left it on the wrong cell, or off the map (events 59, 63, 96, 116, 181, 781,
+  1381). In an event that plays the walker's own figure or changes the party, the first member walks, and the player's
+  pick again when it is over (`PartyPlaces.Scene`). Whoever takes over inside a script is put where the last one stood
+  (`PartyPlaces.Stand`): the remaster places only the figures of those who were there when it began.
 - **Reward lines (DF, 99 in the package).** Career Day's DF rewrites itself as `C8 02 00` (or `04 00` after a spell)
   showing `Obtained "(ITEM_N)"!` for the reward its DE just gave. The port gives it the PR's own line: `Tag ITEM_N`
   with the reward's name key (its content row's `mes_id_name`; a job's `MSG_JOB_NAME`; a new key item's
@@ -1127,8 +1137,11 @@ Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/Bat
   (`KIT:next_form`); the portal boss (events 1468/1447, party 492: monsters 381, 382, 383) is one of these.
 - **The ending's end:** `B6 F0` (the credits) goes over to the remaster's own `sc_e_0162_47`: the staff roll, four closing
   pictures, the clear save, the title. Before, the event ended with the party standing on a map.
-- **The closing pictures** take Krile, Faris, Lenna and Bartz one by one, each with a battle and a record card. Most games end
-  with Galuf still in the party; the ending's "Krile joins" then finds no free place, and the first picture never came up. Galuf stands in for her, in the battle and on the card.
+- **The closing pictures** take Krile, Faris, Lenna and Bartz one by one, each with a battle and a record card. Up to
+  0.1.20 most games ended with Galuf still in the party; the ending's "Krile joins" then found no free place, and the first
+  picture never came up, until Galuf stood in for her in the battle and on the card. Seeds made with the kit's own party
+  changes ("Party changes") turn Galuf into Krile there, as the SNES does, so the picture and the card are hers whoever
+  arrived. Played to the end on 2026-12-26 from a party with Galuf and from one with Krile. The stand-in stays for older seeds.
 - **Testing:** `snesev walk start last 569 1 509 c30,18 secs=5400 fight=own` steps on the fight's cell and leaves the
   monsters their own HP (other walks set them to 1 HP). `keepalive fit` keeps the test's party on its feet.
 - **A known log line:** when the button is pressed during a scene, the remaster's own check for something to talk to
