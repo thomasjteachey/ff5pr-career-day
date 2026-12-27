@@ -1165,7 +1165,8 @@ still to be played: `docs/event-fights.md`. What it found:
 - **Backgrounds.** A shuffled boss brought the background of its own home along: in a seed, more than half of the event fights were
   fought in front of another place. On the SNES the event or the map names it (`$1124`, byte 24 of a map's properties), so
   the port now goes by the place (kit `port_ff5.battle_places`). Four battles are fought in two places and have one of them.
-  A monster in a box keeps its row's.
+  A monster in a box stood before a grass field in caves and towers: the port named the row of the battle's number,
+  which the game's own boxes don't use. It has its room's now.
 - **A boss that changes form paid for each form.** The remaster counts the form a boss left; its own have 0 EXP, a seed's
   have theirs. ArchaeAvis paid five times over, with five drops, and Gilgamesh twice (kit `PrKit/Ff5/FormRewards.cs`).
 - **The scene that never went on.** After a won fight the screen could stay dark for good, when the event faded in while the
@@ -1176,9 +1177,21 @@ still to be played: `docs/event-fights.md`. What it found:
 - **The two-cell hop.** Action 06 makes a person's next step two cells long (measured on the SNES in the fourteen events that use
   it). The port walked one cell, so after the jump pads of the Ship Graveyard and a dozen other scenes the party stood in the wrong cell
   (dialect action `leap`).
-- **The party went back after a fight.** The game rebuilds the field after a battle and puts the party where its last step by hand
-  ended. So every step a scene had made before its fight was lost: 47 events, from one cell (ArchaeAvis) to nine (the jump pads
-  to the Chimera Brain). The event player now puts the party back where the battle began (`SnesEventPrHost.Spot`).
+- **The party went back after a fight.** Every step a scene had made before its fight was lost: 47 events, from one cell
+  (ArchaeAvis) to nine (the jump pads to the Chimera Brain). As a battle starts, the game puts the party where its scenes' view
+  stands (the interpreter's entity 0), and the port never moved that one.
+- **The picture stayed where a scene began.** For the same reason: the party walked off the screen, and a look around over a
+  hidden party (event 1089) never came. The remaster's own scenes move the view with the party's steps and
+  point the camera at it; the port's do now (dialect `view_follows_party`).
+- **Walking on under a scene.** With the direction still held as the party stepped onto a trigger, it took one more step, and
+  that is where it stood when the scene was over. The field now takes no input while an event runs (kit `PrKit/FieldInput.cs`).
+- **Bartz beside the hidden party.** In events 96, 1089 and 1447 the SNES hides the party and moves an object of the room that
+  looks like the leader. The remaster has one figure for both, and it took both's steps: after the crystal's scene in the
+  Tower of Walse (96) the party stood three cells off. While both are out, the figure takes the object's steps, the party's move the view.
+- **Chests that are only furniture.** Six chests in Moore's inn, Surgate Castle's basement and the Phantom Village's armor shop hold
+  nothing on the SNES. The remaster never filled them in and left the flags of Castle Tycoon's first two chests on them, so
+  the port gave them those chests' rewards a second time, and a monster-in-a-box among them never came back from its fight. Nobody
+  can open them now (kit `pr_chests.dummies`).
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
