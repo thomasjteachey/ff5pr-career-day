@@ -177,7 +177,7 @@ PROFILE.party = party_ff5
 
 def walk(argv):
     """python -B tools/cd_audit.py walk [--only NAME ...] [--machine laptop+cd] [--workshop PR] [--limit N] [--dry]
-                                        [--event N ...] [--trigger M:X,Y ...] [--recheck]
+                                        [--event N[:A,A] ...] [--trigger M:X,Y ...] [--recheck]
                                         [--starts [STATE ...]] [--logs FILE ...] [--blind] [--dll FILE]
 
     Plays every candidate that has no evidence yet, port by port, on a test machine (the maintainer's workshop: its
@@ -192,8 +192,9 @@ def walk(argv):
     ap.add_argument("--limit", type=int)
     ap.add_argument("--per-launch", type=int, default=150)
     ap.add_argument("--dry", action="store_true", help="write the batches, run nothing")
-    ap.add_argument("--event", nargs="+", type=int, default=[], metavar="N",
-                    help="SNES events to play as well, finding or not, set against the SNES's record")
+    ap.add_argument("--event", nargs="+", type=walker.event_play, default=[], metavar="N[:A,A]",
+                    help="SNES events to play as well, finding or not, set against the SNES's record; :A,A what the party "
+                         "answers the event's questions (0 yes, 1 no)")
     ap.add_argument("--trigger", nargs="+", default=[], metavar="M:X,Y",
                     help="triggers to play as well, by SNES map and cell (any the router answers, through an object "
                          "or by cell); @FILE reads a JSON list of [map, x, y]")
@@ -207,12 +208,13 @@ def walk(argv):
     ap.add_argument("--logs", nargs="+", default=[], metavar="FILE",
                     help="with --starts: judge the run logs of the same cases again, nothing is played")
     ap.add_argument("--blind", action="store_true",
-                    help="with --starts: the game without a graphics device, several times as fast on a shared machine")
+                    help="the game without a graphics device, several times as fast on a shared machine (nothing here is "
+                         "judged by a picture)")
     ap.add_argument("--dll", help="the host build to use (one this command made before), not built again")
     a = ap.parse_args(argv)
     if a.starts is not None:
         walker.play_starts(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only,
-                           per_launch=a.per_launch, dry=a.dry, names=a.starts, events=a.event, dll=a.dll, logs=a.logs,
+                           per_launch=a.per_launch, dry=a.dry, names=a.starts, events=[p.event for p in a.event], dll=a.dll, logs=a.logs,
                            blind=a.blind)
         return 0
     triggers = []
@@ -224,7 +226,8 @@ def walk(argv):
             m, _, xy = t.partition(":")
             triggers.append((int(m), *(int(v) for v in xy.split(","))))
     stats = walker.walk(PROFILE, EVIDENCE, a.workshop, a.machine, rom_image, SNES_CACHE, only=a.only, limit=a.limit,
-                        per_launch=a.per_launch, dry=a.dry, events=a.event, triggers=triggers, recheck=a.recheck, dll=a.dll)
+                        per_launch=a.per_launch, dry=a.dry, events=a.event, triggers=triggers, recheck=a.recheck, dll=a.dll,
+                        blind=a.blind)
     for s in stats:
         print(s)
     return 0
