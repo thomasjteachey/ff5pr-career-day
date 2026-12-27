@@ -1154,8 +1154,8 @@ Kit side: ffpr-kit PR 203 (`ff5_idmap.PARTY_OF`, `ff5_battle_forms.py`, `Ff5/Bat
 ### Every event fight (2026-12-26)
 
 `python -B tools/cd_fights.py` plays every battle of a seed in the game to its own end (kit `docs/port-audit.md`, "The
-fight runner"); `--data` compares the bosses' data with the seed's ROM without the game. Each fight and its result, and what is
-still to be played: `docs/event-fights.md`. What it found:
+fight runner"); `--data` compares the bosses' data with the seed's ROM without the game. Each fight and its
+result: `docs/event-fights.md`. What it found:
 
 - **The last battle in the middle of the Pyramid.** Career Day has no snakes and no mummies in the Pyramid of Moore, and gave the
   snakes' battle number to its last battle. The remaster's own snakes still came out of the walls there, two of them a
