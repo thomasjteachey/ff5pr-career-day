@@ -53,6 +53,7 @@ ZEROED = "__zeroed_text__"      # facts entry: {record: digest} of the text reco
 # Career Day's lines this port tells itself, by base: in our own words (it changed what they mean but left most of
 # RPGe's wording), or as another vanilla line
 LINES = os.path.join(PR, "data", "cd_dialogue.json")
+CHECKS = os.path.join(PR, "data", "cd_checks.json")
 # Career Day's own entries for the kit's known-patch catalogue (kit tools/patch_catalog.py): registered with the kit's
 # catalogue whenever a port reads the ROMs (_roms), so the porter's scan knows Career Day's code
 CATALOG = os.path.join(PR, "data", "snes_patches_careerday.json")
@@ -162,13 +163,22 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 11: event battles fight the mod's own enemy groups (nearly every boss was another); the remaster's scenes, rewards
 #     and people a mod cut are gone from its scripts; every reachable trigger, map, song, sound, line, event command
 #     and start item is ported (kit PR 181).
-PORT_VERSION = "11"
+# 12: a magic shop asks Career Day's prices, and Four Job Mode keeps the menu open while two share a job.
+# 13: Track names each check without telling its reward, and knows a taken one by its event (kit write_track "name", "marks").
+PORT_VERSION = "13"
 
 
 def line_texts(profile):
     """{line id: our words, or the vanilla line's id it says}: data/cd_dialogue.json's lines of a base."""
     with open(LINES, encoding="utf-8") as f:
         return json.load(f)["lines"].get(profile, {})
+
+
+def checks():
+    """data/cd_checks.json: ({reward slot: the Track menu's name for it}, [events that hand out another slot's reward])"""
+    with open(CHECKS, encoding="utf-8") as f:
+        d = json.load(f)
+    return {int(n): t for n, t in d["names"].items()}, tuple(d["copies"])
 
 
 def not_ours(profile):
@@ -200,6 +210,7 @@ def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options
     p.combat_settings = ask["settings"]
     p.cleared_lines = tuple(cleared_dialogue)
     p.line_texts = line_texts(profile)
+    p.check_names, p.check_copies = checks()
     p.log = lambda *a, **k: None
     p.run()
     if done:
