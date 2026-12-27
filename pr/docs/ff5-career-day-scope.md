@@ -1173,6 +1173,12 @@ still to be played: `docs/event-fights.md`. What it found:
 - **Nothing happened until the party stepped off and on again.** FF V looks at the cell the party rests on, not only at a step
   onto it. So Ramuh's fight never began after "yes", and a ward behind a beaten boss or a scene in several parts waited for a step
   (about 60 cells). The router now looks once an event is over (dialect `cell_after_event`).
+- **The two-cell hop.** Action 06 makes a person's next step two cells long (measured on the SNES in the fourteen events that use
+  it). The port walked one cell, so after the jump pads of the Ship Graveyard and a dozen other scenes the party stood in the wrong cell
+  (dialect action `leap`).
+- **The party went back after a fight.** The game rebuilds the field after a battle and puts the party where its last step by hand
+  ended. So every step a scene had made before its fight was lost: 47 events, from one cell (ArchaeAvis) to nine (the jump pads
+  to the Chimera Brain). The event player now puts the party back where the battle began (`SnesEventPrHost.Spot`).
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 

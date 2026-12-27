@@ -31,6 +31,8 @@ from audit import ff5, fights, gate  # noqa: E402
 PARTY = ["fixture join 2 3 4", "fixture job party 1", "fixture level party 99", "fixture give 93 4 239 4 203 4",
          "fixture optimize party", "fixture heal"]
 WEAK = ["fixture join 2 3 4", "fixture level party 1", "fixture heal"]
+# Ramuh: his statue asks twice (event 166), and the fight begins under the party that said yes (event 681)
+AFTER = {681: (166, "0 0")}
 ENDING_LINES = 60       # an event with this much text is the last fight's: the ending and its credits follow
 
 
@@ -90,7 +92,7 @@ def main(argv=None):
     stats = fights.run(cd_audit.PROFILE, a.workshop, a.machine, cd_audit.rom_image, cd_audit.SNES_CACHE, WEAK if a.lose else PARTY, only=a.only,
                        wanted=a.fight, dll=a.dll, dry=a.dry, ends=ends, every=a.every, whole=a.whole, per_launch=a.per_launch,
                        read=a.read, turbo=a.turbo, way="lose" if a.lose else "flee" if a.flee else "win",
-                       beside=a.beside)
+                       beside=a.beside, after=AFTER)
     return 1 if any(s.get("fault") or s.get("not played") for s in stats) else 0
 
 
