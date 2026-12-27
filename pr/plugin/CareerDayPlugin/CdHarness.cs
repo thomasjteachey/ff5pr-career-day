@@ -13,6 +13,8 @@ namespace CareerDay
     //   cd                        the generator, the seed library, the installed seed and the event host
     //   cdgen SEED [FLAGS...]     make a seed in game (answers at once; FLAGS: the screen's flag string, default
     //                             the website's) and install it as the screen does; `cd` reports it made or the error
+    //   cdroom ...                an Archipelago room (CdRoomHarness.cs)
+    //   cdpractice ...            practice mode's places and boss refights; the rest of the run tools: the kit's `seedrun`
     static class CdHarness
     {
         static readonly HarnessSeedGen Maker = new HarnessSeedGen
@@ -28,7 +30,29 @@ namespace CareerDay
                 "pad: the gamepad focus setting (kit PadFocus) and whether the installed seed still has a map_script folder");
             Harness.Register("track", Track, "track [open|text|close|menu]: the Track pages (open: as the field menu's pick; text: each page's rows, dim ones marked -)");
             Harness.Register("cdgen", Gen, "cdgen SEED [FLAGS...]: make a Career Day seed in game and install it (answers at once); `cd` reports it");
+            CdRoomHarness.Register();
+            Harness.Register("cdpractice", Practice, "cdpractice places [n]|warp <name>|fight <party>|won <party>|name <party>|state: practice mode's lists (won: as if that party was just beaten)");
+            new RunHarness { Timer = CdRun.Timer, Tracker = CdRun.Tracker, Reset = CdRun.Reset, Pages = CdRun.Pages, Races = CdRun.Races, Dir = () => Plugin.Data.Root }.Register();
             Harness.Register("cdbgm", Bgm, "cdbgm [volume]: the playing track and mixer volume, optionally set the test mixer's gain");
+        }
+
+        static string Practice(string[] a)
+        {
+            var what = a.Length > 0 ? a[0] : "state";
+            var rest = string.Join(" ", a.Skip(1));
+            switch (what)
+            {
+                case "places":
+                    var places = CdRun.Places().ToList();
+                    if (rest != "")
+                        return int.TryParse(rest, out int n) && n < places.Count ? $"cdpractice place {n}: {places[n].Name} map {places[n].Map} known {places[n].Known}" : "cdpractice: no such place";
+                    return $"cdpractice: {places.Count(p => p.Known)} of {places.Count} places known, {CdRun.BossCount} bosses; unknown: {string.Join(", ", places.Where(p => !p.Known).Select(p => p.Name))}";
+                case "warp": return CdRun.TestWarp(rest) ? "cdpractice: warp asked" : "error: no place " + rest;
+                case "fight": CdRun.TestFight(int.Parse(rest)); return "cdpractice: fight asked";
+                case "won": CdRun.Win(int.Parse(rest)); return "cdpractice: won " + (CdRun.BossName(int.Parse(rest)) ?? "no boss");
+                case "name": return "cdpractice: " + (CdRun.BossName(int.Parse(rest)) ?? "no boss");
+                default: return $"cdpractice: on {CdRun.Practice.On}, done {CdRun.Practice.Done}, waiting {CdRun.Practice.PendingName ?? "none"}; map {MapScripts.MapId}; {RunTimer.MainState()}";
+            }
         }
 
         static string Bgm(string[] args)

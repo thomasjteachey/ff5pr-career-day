@@ -53,7 +53,7 @@ OFFERED = [
      {"type": "int", "min": 1, "max": 10}),
     ("Rewards", "key_items_in_mib", "Key items in monster boxes", "Some key items wait in monster-in-a-box chests.", "yes", {}),
     ("Rewards", "trapped_chests", "Random trapped chests", "Trapped chests hold random encounters.", "yes", {}),
-    ("Rewards", "hints_flag", "Hints", "Fifteen townspeople give hints to where rewards are.", "partly", {}),
+    ("Rewards", "hints_flag", "Hints", "Fifteen townspeople give hints to where rewards are.", "yes", {}),
     ("Jobs", "default_abilities", "Random starting abilities", "Each job's own ability slots are random.", "yes", {}),
     ("Jobs", "learning_abilities", "Random job abilities", "The abilities each job learns by level are shuffled among all jobs'.", "yes", {}),
     ("Jobs", "fjf_strict", "No random abilities", "No ability is placed in a chest, event or shop.", "yes", {}),
