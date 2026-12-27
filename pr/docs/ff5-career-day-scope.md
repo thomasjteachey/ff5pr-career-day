@@ -742,6 +742,33 @@ balloons, rings and fire): the PR plays those as its own animations, not entitie
   event's B1 (party graphics) and CC (destination) are still unsupported on the host.
 - Tests: `tests/test_ff5.py` ObjectPlacementTest.test_characters.
 
+### What an event leaves behind it (2026-12-26)
+
+The audit's SNES comparison now also looks at the party, the vehicles, the timer, who is hidden and a dark picture at
+an event's end, and at the ways a player has out of such a state (kit `docs/port-audit.md`, "What an event leaves behind it").
+What it found on the seed set, all fixed in the kit:
+
+- **Scenes that end aboard a vehicle** left the party on foot and the vehicle where it was: a warp (E0, E1, E3) names in its
+  last byte's top 3 bits the vehicle the party arrives on, and the port dropped it. Such a warp now has PR ops:
+  `SetVehicle` on the party's cell, then the remaster's own boarding call (`ff5_events.arrival_ops`, `BOARD`), with the
+  row its scenes use on that world map (`VEHICLE_WORLDS`: chocobo 9 and airship 19 in world 3, 13 under its sea) or in the
+  room that is flown through (`VEHICLE_ROOMS`: airship 12 around the flying Ronka Ruins). In an ordinary room the SNES
+  party walks whatever the byte says.
+- **Leaving a place by a scene while riding**: the party gets off first and the vehicle leaves the map, as the SNES hides
+  the one ridden (the package's `ride_off`, `ff5_events.ride_off`).
+- **D2** takes the vehicle's other rows off the maps first, so no second airship is left standing.
+- **Krile (B7 04, B7 84)** stands in Galuf's slot on the SNES. She now takes his place when she joins (a full party had no
+  room for her: the Guardian Tree), and "Krile leaves" takes out whichever of the two is there (Fork Tower's two halves).
+- **The party after BF 08** (the teleport onto the airship) is drawn again.
+- **People an event sent off** stay off until the room loads again (the wolf of Quelb, the gate guards of Bal):
+  `SnesEventRouter.SentOff`.
+
+Played in the game on 2026-12-26 (web-12345, the events started from New Game's state): the ship, chocobo, black chocobo,
+hiryuu, submarine and both airships carry the party after their scenes (events 122, 170, 192, 199, 251, 690, 740, 1094, 1229,
+1230, 1349, 1718, 1761, 1842, 1851); the hiryuu, black chocobo and third world's airship also fly, and that airship lands. A
+scene that takes the party into a room leaves the vehicle behind (860, 1090). Not played: Boko (row 3), and the Guardian Tree
+or the Fork Tower as part of a whole game.
+
 ### Shops, vehicles and key items (2026-12-11)
 
 - **Shops.** A1 `<shop>` -> `SysCall "KIT:shop <PR product group>"` (the idmap's group for that SNES shop; its stock
@@ -750,7 +777,8 @@ balloons, rings and fire): the PR plays those as its own animations, not entitie
   `OpenShopCommon`); `SnesEventRunner` enables it on both. 79 shop commands in the package, all with a group.
 - **Vehicles.** D2 (show: world map, x, y, `vvvaaagg`) -> `SetVehicle [PR transportation, PR world map, x, y, 0]`; C2
   (hide) -> `LoseVehicle` for every PR row the vehicle can be (`ff5_events.VEHICLES`, `VEHICLE_GRAPHICS`,
-  `VEHICLE_ROWS`: FF V's $0ADC list on `transportation.csv`; a graphic picks a variant where vanilla pairs one).
+  `VEHICLE_ROWS`: FF V's $0ADC list on `transportation.csv`; a graphic or the world map picks a variant where vanilla
+  pairs one); the rows the vehicle could also be leave the maps first (2026-12-26).
   World maps align at offset 0. 20 SetVehicle, 12 LoseVehicle. Harness `fixture vehicles` lists the save's
   `OwnedTransportationList` (kit, any game). D6 (board): no event a player can start uses it
   (seed 12345), so it has no command.
@@ -799,7 +827,7 @@ figure (B1, 124 commands in seed 12345's events) stays the remaster's own.
   `[quantity, op, [values]]`; game-free), which a host reads through `ISnesEventQuantities`; a compare it can't read
   is unmet, as before. The PR host (`SnesEventPrHost.Quantity`, `Last.*` only) reads `gil` (`OwendGil`), `riding`
   (the field's `transportation.CurrentTransportation.id`, 0 on foot) and `vehicle_x:<id>` / `vehicle_y:<id>` (an
-  `OwnedTransportationList` row's cell). FF V's map (`ff5_events.ram_compare`): gil's low word and high byte, `$0ADC`
+  `OwnedTransportationList` row's cell; several ids: the first of them that stands on a map). FF V's map (`ff5_events.ram_compare`): gil's low word and high byte, `$0ADC`
   (the vehicle ridden -> its PR rows), `$0ADD + 4(v-1) + 2/3` (vehicle v's x/y -> its PR transportation). 31 of 41 at first,
   all since 2026-12-24 (`$0515 + $50n == 95`, a character byte, and `$0ADA == 8`, the party sprite, were the last). Trace: `compare <quantity> <op> <values> (<read value>)`.
 - Tests: `tests/test_ff5.py` HostCommandsTest.test_party_and_sound, EventDialectTest.test_conditions,
