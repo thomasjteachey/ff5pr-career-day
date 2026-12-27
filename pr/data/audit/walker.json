@@ -17400,7 +17400,7 @@
     "map 444 19 47"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-1/event:1367": {
@@ -17414,7 +17414,7 @@
     "map 444 19 46"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-1/event:1368": {
@@ -17628,11 +17628,12 @@
   },
   "start/tower-1/event:1387": {
    "verdict": "confirmed",
-   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: the SNES gives 1 spell(s), the game 0; the SNES ends on map 403, the game on PR map 189 (Map_30010: SNES map(s) [122])",
+   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: the game was over before the event was (a fight the walker lost? play it again)",
    "kind": "start",
    "content": "3eeb00a279c6",
    "seen": [
     "routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D",
+    "held battle",
     "bit -10",
     "bit -11",
     "bit -13",
@@ -17809,12 +17810,13 @@
     "cell 10,26",
     "map 189 10 26",
     "battle",
-    "script snes_event_vm_45",
+    "script snes_event_vm_5",
     "script sc_b_none",
-    "here 122 owned"
+    "here 122 owned",
+    "over"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-1/event:1388": {
@@ -17989,7 +17991,7 @@
     "map 444 19 47"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-12/event:1367": {
@@ -18003,7 +18005,7 @@
     "map 444 19 47"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-12/event:1368": {
@@ -18216,31 +18218,17 @@
    "date": "2026-12-27"
   },
   "start/tower-12/event:1387": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES fights 0 time(s), the game 1; the SNES stays on map 394, the game ends on PR map 452",
+   "verdict": "harmless",
+   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) it leaves what the SNES event 1387 leaves (items 24x+1, 1694x+1; spell 673; 1 fight(s); ends on PR map 452; held battle)",
    "kind": "start",
    "content": "d7f16a132f3a",
    "seen": [
-    "routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D",
-    "held battle",
-    "bit +1B7",
-    "bit -29D",
-    "bit +2A0",
-    "item 24 1",
-    "item 1694 1",
-    "spell +673",
     "members 1,2",
     "cell 10,12",
-    "map 452 10 12",
-    "battle",
-    "script snes_event_vm_220",
-    "script sc_b_none",
-    "script snes_event_vm_221",
-    "script snes_event_vm_222",
-    "here 403 owned"
+    "map 452 10 12"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-12/event:1388": {
@@ -18415,7 +18403,7 @@
     "map 444 19 47"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-124/event:1367": {
@@ -18429,7 +18417,7 @@
     "map 444 19 47"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-124/event:1368": {
@@ -18642,33 +18630,18 @@
    "date": "2026-12-27"
   },
   "start/tower-124/event:1387": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES fights 0 time(s), the game 1; the SNES stays on map 394, the game ends on PR map 452",
+   "verdict": "harmless",
+   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) it leaves what the SNES event 1387 leaves (items 24x+1, 1694x+1; spell 673; 1 fight(s); ends on PR map 452; held battle)",
    "kind": "start",
    "content": "e8db408e8b1d",
    "seen": [
-    "routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D",
-    "held battle",
-    "bit +1B7",
-    "bit -29D",
-    "bit +2A0",
-    "item 24 1",
-    "item 1694 1",
-    "spell +673",
-    "ability +407",
-    "ability +892",
     "members 1,2,4",
     "cell 10,12",
-    "map 452 10 12",
-    "battle",
-    "script snes_event_vm_7",
-    "script sc_b_none",
-    "script snes_event_vm_8",
-    "script snes_event_vm_9",
-    "here 403 owned"
+    "down 4",
+    "map 452 10 12"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-124/event:1388": {
@@ -19687,7 +19660,7 @@
     "map 444 19 47"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-5/event:1367": {
@@ -19701,7 +19674,7 @@
     "map 444 19 47"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-5/event:1368": {
@@ -19914,41 +19887,17 @@
    "date": "2026-12-27"
   },
   "start/tower-5/event:1387": {
-   "verdict": "confirmed",
-   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) against SNES event 1387: held battle (ended by force, not won: what the event gives after the fight wasn't seen); the SNES fights 0 time(s), the game 1; the SNES stays on map 394, the game ends on PR map 452",
+   "verdict": "harmless",
+   "why": "in the game (routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D) it leaves what the SNES event 1387 leaves (items 24x+1, 60x+1, 61x+1, 77x+1, 178x+1, 213x+2, 1694x+1; spell 673, ability 407; party +1 +2 +4 -5; 1 fight(s); ends on PR map 452; held battle)",
    "kind": "start",
    "content": "e486483815b1",
    "seen": [
-    "routed map 461: npc (45,34) object 0 entity 1 -> SNES map 413 event 20023D",
-    "held battle",
-    "bit +1B7",
-    "bit -29D",
-    "bit +2A0",
-    "item 24 1",
-    "item 60 1",
-    "item 61 1",
-    "item 77 1",
-    "item 178 1",
-    "item 213 2",
-    "item 1694 1",
-    "spell +673",
-    "ability +407",
-    "party +1",
-    "party +2",
-    "party +4",
-    "party -5",
     "members 1,2,4",
     "cell 10,12",
-    "map 452 10 12",
-    "battle",
-    "script snes_event_vm_167",
-    "script sc_b_none",
-    "script snes_event_vm_168",
-    "script snes_event_vm_169",
-    "here 403 owned"
+    "map 452 10 12"
    ],
    "port": "web-12345",
-   "tools": "51c491c5ea205e96",
+   "tools": "a6aaf37f0778d5ad",
    "date": "2026-12-27"
   },
   "start/tower-5/event:1388": {
