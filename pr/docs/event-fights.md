@@ -139,7 +139,7 @@ python -B tools/cd_fights.py --only web-12345 --lose --fight event:66 event:1468
 | web-bosses, event 1310 | Castle Exdeath (Map_30441_22) | Exdeath | - | won |
 | web-options-5002, event 1310 | Castle Exdeath (Map_30441_22) | Exdeath | - | won |
 | web-4242, event 1468 | World Map (Map_40006) | Force, Velocity, Torque | - | won; places and the step after it not measured |
-| legacy-31337, event 1468 | Pyramid of Moore (Map_30461_1) | Grand Mummy | - | won; a random battle came on the step after it |
+| legacy-31337, event 1468 | Pyramid of Moore (Map_30461_1) | Grand Mummy | - | won; places not measured, and a random battle came on the step after it |
 | web-bosses, event 1468 | World Map (Map_40006) | Tetsudono | Tetsudono → Tetsudono | won |
 | web-options-5002, event 1468 | World Map (Map_40006) | SomberMage | SomberMage → SomberMage | won, then dark for good (fixed; seen fixed in events 42 and 1303) |
 | web-bosses, event 1680 (+1) | The Rift (Map_30591_10) | Apanda | - | won |
