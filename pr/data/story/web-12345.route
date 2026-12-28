@@ -21,16 +21,15 @@ c26,13 -> 203
 c16,11 -> 204
 c6,10 -> 203
 c9,15 -> 205
-c14,12 side=below -> fight, key Bracelet
+e17 side=below -> fight, key Bracelet
 c14,10 -> 208
 c15,12 -> 209
-c13,18 -> 209
 use shard
 e9002 -> 1
 
-leg mountain North Mountain: two bosses, and back down on foot
+leg mountain North Mountain: a boss (the other's place, 233 (15,13), answers in the third world only)
 ride
-fly226,40
+fly226,65
 land
 c226,39 -> 226
 c36,40 -> 227
@@ -41,7 +40,8 @@ c10,12 -> 231
 c4,11 -> 232
 c31,12 -> 232, fight
 c10,11 -> 233
-c15,13 -> 233, fight
+use shard
+e9002 -> 1
 
 leg water The Water Tower below Castle Walse: Anti Barrier
 ride
@@ -52,7 +52,7 @@ c36,15 -> 66
 c4,4 -> 67
 c8,11 -> 68
 c8,11 -> 69
-c14,12 -> 69, fight, key Anti Barrier
+e4 -> 69, fight, key Anti Barrier
 c6,12 -> 68
 c8,8 -> 67
 c8,8 -> 66
@@ -65,8 +65,10 @@ fly79,120
 land
 c79,119 -> 272
 c7,13 -> 275
+e20 side=below    # the bookcase
 c19,5 -> 276
 c6,13 -> 277
+e31 side=below    # the bookcase
 c5,5 -> 278
 c3,4 -> 279
 e4 -> 279, fight, key Adamantite
@@ -75,13 +77,85 @@ c6,13 -> 277
 c11,4 -> 276
 c6,2 -> 275
 c8,12 -> 272
-c12,20 -> 1
+c12,19 side=above -> 1
 
 leg meteor The Karnak Meteorite: Steamship Key
 ride
 fly121,92
 land
-c121,91 -> 244
+c121,91 -> 249
+e9003
 c12,7 -> 248
 c13,7 -> 247
-e4 -> fight, key Steamship Key
+e8 -> 249, fight, key Steamship Key
+use shard
+e9002 -> 1
+
+leg fireship The fire-powered ship and Karnak Castle: Elder Branch, and out through the gate
+ride
+fly84,78
+land
+c84,79 -> 250
+c17,11 -> 251
+c15,17 -> 252
+c9,12 -> 253
+c14,6 -> 257
+c5,9 -> 268
+c6,9 -> 269
+c5,4 -> 270
+c18,7 -> 271
+c15,24 -> fight, key Elder Branch
+c15,7 -> 104
+c12,20 -> 103
+c11,4 -> 102
+c4,3 -> 101
+c23,4 -> 100
+c16,6 -> 99
+c14,16 -> 98
+c17,6 -> 96
+c15,23 -> 95
+c23,35 -> fight
+c23,43 -> 1
+
+leg tycoon The Tycoon Meteorite: Falls Page
+ride
+fly175,143
+land
+c175,142 -> 189
+c39,15 -> 190
+c11,5 -> 190
+c11,10 -> fight, key Falls Page
+c11,18 -> 189
+
+leg catapult The Catapult under Gohn: 2nd Tablet
+ride
+fly64,163
+land
+c64,162 -> 287
+c34,23 -> 288
+c9,5 -> 289
+c10,9 -> 290
+c12,2 -> 291
+c6,3 -> 292
+c10,4 -> 294
+c5,3 -> 295
+c22,13 -> 296
+c35,4 -> 250
+c33,10 -> fight, key 2nd Tablet
+
+leg gohn The Gohn Meteorite: Big Bridge Key
+ride
+fly62,161
+land
+c62,160 -> 307
+c13,8
+c12,7 -> 308
+c12,9 -> 309
+c15,9 -> fight, key Big Bridge Key
+
+leg walse The Walse Meteorite: Shrine Page
+ride
+fly204,85
+land
+c204,84 -> 244
+c13,8 -> fight, key Shrine Page

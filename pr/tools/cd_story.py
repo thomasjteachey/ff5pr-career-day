@@ -26,8 +26,8 @@ from audit import gate, story  # noqa: E402
 ROUTE = os.path.join(PR, "data", "story", "web-12345.route")
 WORK = os.path.join(cd_audit.PROFILE.work, "story")
 SAVES = os.path.join(WORK, "saves")
-# FF V content ids: 93 Ragnarok, 239 Crystal Armor, 203 Ribbon
-PARTY = ["fixture level party 99", "fixture give 93 4 239 4 203 4", "fixture optimize party", "fixture heal"]
+# FF V content ids: 93 Ragnarok, 239 Crystal Armor, 203 Ribbon; job 1: Freelancer, who can wear them
+PARTY = ["fixture level party 99", "fixture job party 1", "fixture give 93 4 239 4 203 4", "fixture optimize party", "fixture heal"]
 # the player zip's first start makes its files from the game; then the seed, as the seed screen makes it
 SEED = ["titlesettle", "cd", "cdgen {seed}", "until cdgen: (seed|error) 900 check cd every 5", "until host: hosting 60 check snesev host every 2"]
 START = [*SEED, "newgame", r"until \[snesev\] start: New Game on map 1: 120 check logfile",
