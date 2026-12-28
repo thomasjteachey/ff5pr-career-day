@@ -85,7 +85,7 @@ OPTION_SEEDS = (
     ("5002", ("world_lock=2", "end_on_exdeath1=yes", "free_tablets=2", "fjf=yes", "item_randomization=yes",
               "randomize_loot=full")),
     ("5003", ("fjf=yes", "fjf_num_jobs=2", "fjf_strict=yes", "randomize_loot=variable", "exp_mult=1", "battle_speed=1",
-              "lenna_name=Reina", "cara_name=Kururu", "combat_rules=snes", "atb=pr", "spoiler_log=yes")),
+              "lenna_name=Reina", "cara_name=Kururu", "combat_rules=pr", "atb=pr", "spoiler_log=yes")),
 )
 
 # A seed that leaves the base's own tables and lines alone where the others write over them (no hints: the people who tell
