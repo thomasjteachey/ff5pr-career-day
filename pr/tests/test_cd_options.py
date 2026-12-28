@@ -71,18 +71,20 @@ class Options(unittest.TestCase):
         # a string made before the newer options keeps their defaults, and a retired one is passed over
         old = O.options_from_flags("tiering_config exp_mult:2 jobpalettes music_randomization")
         self.assertEqual((old["exp_mult"], old["abbreviated"], old["jobpalettes"], old["atb"]), (2, True, False, "snes"))
+        # but Battle rules: a string that doesn't name them was made before they were asked, for the remaster's battles
+        self.assertEqual((old["combat_rules"], O.DEFAULTS["combat_rules"]), ("pr", "snes"))
         for bad in ("nosuch", "exp_mult", "free_shops:yes", "exp_mult:9x", "tiering_percentage:101", "lenna_name:TooLongName"):
             with self.assertRaises(ValueError, msg=bad):
                 O.options_from_flags(bad)
 
     def test_what_the_port_is_told(self):
         same = O.port_settings(O.DEFAULTS)
-        self.assertEqual((same["combat"], same["atb"]), ("pr", "snes"))
+        self.assertEqual((same["combat"], same["atb"]), ("snes", "snes"))
         self.assertNotIn("encounters", same["settings"])
         self.assertNotIn("battle_speed", same["settings"])
-        o = {**O.DEFAULTS, "exp_mult": 4, "everysteprandomencounter": True, "battle_speed": 1, "atb": "pr", "combat_rules": "snes"}
+        o = {**O.DEFAULTS, "exp_mult": 4, "everysteprandomencounter": True, "battle_speed": 1, "atb": "pr", "combat_rules": "pr"}
         told = O.port_settings(o)
-        self.assertEqual((told["combat"], told["atb"]), ("snes", "pr"))
+        self.assertEqual((told["combat"], told["atb"]), ("pr", "pr"))
         self.assertEqual(told["settings"], {
             "rewards": {"experience": {"times": 4, "max": 65535}, "ability_points": {"times": 4, "max": 255}},
             "encounters": "every_step", "battle_speed": 4})
@@ -90,8 +92,9 @@ class Options(unittest.TestCase):
         four = {**O.DEFAULTS, "fjf": True}
         self.assertEqual([O.port_settings({**four, **more})["settings"].get("jobs") for more in ({}, {"fjf_num_jobs": 3}, {"fjf": False})],
                          ["one_each", None, None])
-        # a seed saved before the options were: their defaults
-        self.assertEqual(O.port_settings({}), same)
+        # a seed saved before the options were: their defaults, but the battle rules it was made for
+        self.assertEqual(O.port_settings({}), {**same, "combat": "pr"})
+        self.assertEqual(O.port_settings({"combat_rules": "snes"}), same)
         self.assertEqual(O.patches(O.DEFAULTS), [])
         self.assertEqual(O.patches({**O.DEFAULTS, "fjf": True, "progressive_rewards": True}),
                          ["careerday/progressive-rewards", "careerday/four-job-mode"])
