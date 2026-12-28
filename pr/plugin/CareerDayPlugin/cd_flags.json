@@ -407,8 +407,8 @@
   },
   "combat_rules": {
    "label": "Battle rules",
-   "help": "PR: the remaster's battle rules. SNES: the SNES game's, where the port has them; it has none for FINAL FANTASY V yet, so both play the same.",
-   "port": "partly",
+   "help": "SNES: hits, damage and what monsters do are worked out as in the SNES game, with what the seed changed. PR: the remaster's own battles.",
+   "port": "yes",
    "type": "str",
    "default": "pr",
    "choices": [

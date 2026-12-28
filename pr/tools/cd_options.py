@@ -91,8 +91,8 @@ OFFERED = [
     ("Battles", "atb", "Battle clock", "SNES: gauges fill and turns come as in the SNES game. PR: the remaster's own ATB.", "yes",
      {"type": "str", "choices": ["snes", "pr"]}),
     ("Battles", "combat_rules", "Battle rules",
-     "PR: the remaster's battle rules. SNES: the SNES game's, where the port has them; it has none for FINAL FANTASY V yet, "
-     "so both play the same.", "partly", {"type": "str", "choices": ["pr", "snes"]}),
+     "SNES: hits, damage and what monsters do are worked out as in the SNES game, with what the seed changed. PR: the remaster's own battles.",
+     "yes", {"type": "str", "choices": ["pr", "snes"]}),
     ("Bosses", "boss_exp_percent", "Boss EXP percent", "Bosses give EXP by their HP, times this percent.", "yes",
      {"type": "int", "min": 0, "max": 999}),
     ("Bosses", "remove_ned", "No Neo Exdeath", "Neo Exdeath leaves the boss pool; his fight becomes a Goblin.", "partly", {}),

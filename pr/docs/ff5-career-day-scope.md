@@ -46,14 +46,26 @@ rules" option, as Worlds Collide has (its Combat Rules: SNES or Pixel Remaster):
 - **PR:** what 0.1.20 plays, unchanged: Career Day's data on the Pixel Remaster's own battles and monster AI.
 - **SNES:** FF V's own battle rules, and the ROM's monster scripts with what the seed and Career Day change in them.
 
-What is there: the option itself (`cd_options.py` `combat_rules`, written to the seed's `combat.json`), the kit's switch
-(`CombatRules`, below), the SNES ATB (an option of its own, on by default), the rules for single weapons
-(`WeaponRules`), and the ROM judge, which runs the ROM's own battle code to compare with. What is missing: an FF V dialect for the
-kit's monster AI host (FF IV's is `PrKit/Ff4/SnesAiFf4.cs`), and the SNES rules the Pixel Remaster changed ("Players' notes on
-PR combat" below is a first list). Until those exist the option's two sides play the same. Its default is PR; Worlds Collide's is
-SNES. Whether Career Day's changes once the SNES side works isn't decided.
+Both sides exist since 2026-12-28. The kit has the code, and the porter writes the data for every seed, whichever side it
+plays, so a choice in the player's config still holds. What the SNES side does:
 
-The estimate has counted the two areas (12 + 8 of 100) as 0 in its total all along, so the total stands.
+- **Monster AI** (`snes_ai.json`, kit `docs/ff5-monster-ai.md`): 353 of the 362 monsters run their ROM scripts, with what the
+  seed and Career Day change in them: turns, counters, last words, forms, variables. Nine keep the remaster's, each with its
+  reason. In 992 random battles of seed 12345 the ROM's own code and the port's took the same turns and counters.
+- **Battle arithmetic** (`snes_battle.json`, kit `docs/ff5-battle-rules.md`, which lists what the remaster changed): hit, evade,
+  parry, damage, criticals and a weapon's states, for each spell, weapon, command, item and monster attack that has a number
+  or a chance. 8,020 of 8,020 random strikes on seed 12345's ROM came out the same.
+- **The SNES ATB** is still an option of its own ("Battle clock"), on by default.
+
+What stays the remaster's on both sides: how long states last and what they do, Chemist's mixes falling off with stone and
+death, how fast songs build up, Steal, Catch, Release and Control, and no dummy targets beside NED.
+
+The option's default is PR, as it was; Worlds Collide's is SNES. Whether Career Day's changes is the user's to say.
+
+**A fault of Career Day's own the SNES side shows.** The website's generator writes its description text over the end of the
+scripts of Omega (253) and Shinryuu (361), and over the scripts after Omega's (254, 255, and the start of WingRaptor's, 256).
+The port runs what the ROM would run where that means something, and the plain game's script where the text means nothing.
+On some seeds (777) the SNES's Omega answers hits with an attack that is leftover text; the port's answers with nothing.
 
 ## Decision: the PR's combat (user, 2026-12-11; its scope replaced 2026-12-28, above)
 
@@ -69,13 +81,13 @@ PR's own AI. "More or less" leaves room for exceptions, decided case by case, li
 - The randomized weapon system's new weapon features: placed on PR weapon columns where the PR has an
   equivalent (`trigger_ability_id`, element, status), otherwise dropped.
 
-So the estimate's battle-engine and AI weights (12 + 8 of 100) left the scope until 2026-12-28, and the event dialect
-was the remaining big step.
+So the estimate's battle-engine and AI weights (12 + 8 of 100) counted as 0 until 2026-12-28, when both were built, and the
+event dialect was the remaining big step.
 
 ### Players' notes on PR combat (Career Day Discord, 2026-12-11)
 
 A Career Day player (dryzalizer) listed what the PR's battle system changes for Career Day, after cae granted the MIT
-license:
+license (what the SNES side of "Battle rules" does about each is in the kit's `docs/ff5-battle-rules.md`):
 
 - Berserker's underflow is gone.
 - Omniscient has more answers: Dance, a couple of bells, and Zuu releases count as magic, and so does Apollo's Harp.
@@ -166,8 +178,8 @@ so a choice made after start-up holds from the next turn. Who decides, first mat
 4. No `combat.json`: SNES (the ports made before the flag keep their SNES AI and routines).
 
 Harness: `combat [status|snes|pr|port]`; the AI and engine hosts log `[combat] ...` when they start.
-For Career Day the SNES side has nothing to host until an FF V AI and engine dialect exist, so the flag
-on SNES plays the same as PR for now. Building them is in scope since 2026-12-28 (the first decision above).
+FF V's two parts are `Ff5/SnesAiFf5.cs` and `Ff5/SnesRulesFf5.cs` since 2026-12-28 (the first decision above).
+Harness: `snesai status`, `snesrules`.
 
 ### Legible weapon names (user, 2026-12-11)
 
@@ -257,10 +269,10 @@ the Hydra, power 5 never landed: no cast either time). A vanilla proc weapon (24
 | **2026-12-18: re-measured at 0.1.15** (seed 12345 ported by main 165108a, kit ca1f6e3; same weights, engine and AI still 0 (the PR's combat). Data 20 x ~90%: 252 of 252 chests, 58 of 110 reward slots in PR scripts, 55 shops and 18 ability shops, 21 key items, the WarpShard; text 10 x ~63%: names, and 417 of the 566 lines the owned maps show (357 on the PR's keys, 60 the mod's own; 149 have none); events 20 x ~78%: 231 SNES maps on the VM, 1,552 routed triggers, 475 warps, 541 commands as PR ops, key item locks (5 of 8 spots block), EE/EF, the opening, native story flags and the scenes Career Day cuts; open: F2, ED's world 2 vehicles, 52 reward slots outside PR scripts, twin rooms not routed by story state (Tycoon's bit 0x2B); maps 10 x ~62%: PR maps of their own for SNES maps 13 and 510, 44 arrival points, no room for SNES map 83; menus 5 x ~30%: Track and the seed screen (Career Day's LR menu, re-equip and HP colour not ported); graphics and music 12 x ~25%: 11 of 22 songs and 7 of 20 sounds on PR ids, the warp area's backdrop; install 3 x 100%: seeds made in game, taken in live, re-ported in the background, the Deck's launcher. Code hooks: 15 ported, 4 partly, 14 not, as since 0.1.2) | **~54%** (~67% of the PR-combat scope) |
 | **2026-12-26: re-measured for 0.1.19** (seed 12345, website base, ported by main 6d584f4, kit ccaba54; same weights, engine and AI still 0. The counts are offline, by the audit's own reader; what was played in the game says so. Data 20 x ~97%: 252 of 252 chests, 110 of 110 reward slots given (63 in PR scripts, the rest by the mod's own events), 55 shops and 18 ability shops, 21 key items, the start's gil and items; two shop entries have no PR row (ability shop id 6, one ware of shop 27), and the magic shops' own prices ($F80000) are not read: 69 of the 89 spells for sale on seed 20261213 cost the wrong amount. Text 10 x ~98%: all 598 lines the owned maps show have their text (532 on the PR's keys, 66 of our own or the mod's); new key items and the mod's lines are English only. Events 20 x ~97%: 256 SNES maps on the VM, 2,461 routed triggers and 575 step cells, 557 warps, 710 commands as PR ops; the 1,264 events a player can start hold 20,712 commands, of which 321 are left out with a reason (nearly all pictures only, 124 of them the party's figure) and 2 are warps of an event nothing starts; 566 triggers played in the game, 555 as on the SNES, the other 11 explained; the last fight won by auto battle, and the ending played to the title (seed 12345); all 10 key item locks with a trigger block. Maps 10 x ~98%: every map a player can get to has its room (one the mod owns has none, and no way leads there), 4 own maps, all but 1 warp on their SNES cell; the 181 ways into shared and own rooms all passed in the game. Menus 5 x ~90%: Track, the seed screen with 42 of the website's 50 options and the port's 2, a save list per seed, kept equipment and Optimal's exclusions; Four Job Mode's menu lock is missing. Graphics and music 12 x ~62%: 23 of 23 songs and 21 of 21 sounds, each room its SNES map's song (half the weight, as in the row above); of the other half about a quarter, a judgment: the own maps' backdrops, but no job palettes and none of the picture commands. Install 3 x 100%. Code hooks: 26 ported, 2 partly, 5 not, each with its reason) | **~73%** (~92% of the PR-combat scope) |
 | **2026-12-27: 0.1.20** (not measured again; what changed since the row above: the magic shops' own prices are read, Four Job Mode's menu lock is in, nine step triggers that started nothing now do, among them the Fork Tower's clock, scenes that end aboard a vehicle leave the party on it, party changes as the SNES makes them; Track's In Reach and Hints pages, run tools and Archipelago are extras outside the scope) | ~73% or a little more |
+| **2026-12-28: + the SNES side of "Battle rules"** (the other rows as on 12-26, not measured again. Engine 12 x ~80%: hit, evade, parry, damage, criticals and a weapon's states of every spell, weapon, command, item and monster attack that has a number or a chance, by the ROM's records and sums, and the SNES ATB; the remaster's still: how long states last, Chemist's and the Bard's long effects, Steal, Catch and Control. AI 8 x ~95%: 353 of 362 monsters on their ROM scripts, with the seed's changes; nine keep the remaster's, and a script's own songs and effects aren't played) | **~90%** |
 | + FF V data reader and idmap (jobs, abilities, items, monsters, shops, names; reuses `snes_rip`, `snes_patch`, `snes_font`, `snes_pr_map`) | ~30–40% |
 | + FF V event dialect (the about 170 rewritten events, locks, warps) on the VM | ~55–65% |
-| + FF V battle-engine and AI dialects, the SNES side of the "Battle rules" option: in scope since 2026-12-28 (user), 12 + 8 of the 100, not started | — |
-| Ceiling: menu hooks and QoL menus the PR lacks stay hand-built | ~80–85% |
+| Ceiling, as guessed on 2026-12-10: menu hooks and QoL menus the PR lacks stay hand-built | ~80–85% |
 
 ## Beta checklist (M5, 2026-12-13; CD ~45% -> ~51%, ~56% -> ~62% of the PR-combat scope; 16 of 16 items done, v0.1.2 out; v0.1.3 Track menu)
 
@@ -543,7 +555,7 @@ base plus the patch gives the seed ROM byte for byte, and it ports. Where the se
 | 661 | Dialogue (`dlg_en`): hints, reward lines | Text step |
 | 405 | Chests (`treasure_prop`) | Read (2026-12-11): with the row above, 1,586 bytes (45%) |
 | 108 | Event battles (`event_battle_grp`: which boss an event starts) | Events |
-| 162 | Monster AI scripts | Not read yet: for the SNES side of "Battle rules" (in scope since 2026-12-28) |
+| 162 | Monster AI scripts | Read (2026-12-28), for the SNES side of "Battle rules" |
 | 1,007 | Career Day's own tables (`$C0` 222: the reward slots; `$F0`/`$F8` 773: option-dependent code, since their seed ROM was built with other options than the prebuilt base, and hint text) | Reward slots read (2026-12-11, "Rewards" below) |
 
 For the in-menu generator the base's data is ported once per option set that changes it (the flags mostly
