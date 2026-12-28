@@ -37,7 +37,25 @@ A local read-only clone is at `mods/career-day/source` (git-ignored). Nothing fr
 Career Day is event-heavy, but its events are the SNES game's own event bytecode, which the kit's event
 VM runs once it has an FF V dialect. It adds almost no new maps.
 
-## Decision: the PR's combat (user, 2026-12-11)
+## Decision: both kinds of battle, behind a switch (user, 2026-12-28)
+
+"no these aren't out of scope, they're in scope with a toggle (similar to WC)", about the battle engine and the monster
+AI. This replaces the part of the 2026-12-11 decision below that left them out. Career Day gets both sides of its "Battle
+rules" option, as Worlds Collide has (its Combat Rules: SNES or Pixel Remaster):
+
+- **PR:** what 0.1.20 plays, unchanged: Career Day's data on the Pixel Remaster's own battles and monster AI.
+- **SNES:** FF V's own battle rules, and the ROM's monster scripts with what the seed and Career Day change in them.
+
+What is there: the option itself (`cd_options.py` `combat_rules`, written to the seed's `combat.json`), the kit's switch
+(`CombatRules`, below), the SNES ATB (an option of its own, on by default), the rules for single weapons
+(`WeaponRules`), and the ROM judge, which runs the ROM's own battle code to compare with. What is missing: an FF V dialect for the
+kit's monster AI host (FF IV's is `PrKit/Ff4/SnesAiFf4.cs`), and the SNES rules the Pixel Remaster changed ("Players' notes on
+PR combat" below is a first list). Until those exist the option's two sides play the same. Its default is PR; Worlds Collide's is
+SNES. Whether Career Day's changes once the SNES side works isn't decided.
+
+The estimate has counted the two areas (12 + 8 of 100) as 0 in its total all along, so the total stands.
+
+## Decision: the PR's combat (user, 2026-12-11; its scope replaced 2026-12-28, above)
 
 "I want to use the PRs combat more or less for this port." Career Day's battles run on the Pixel
 Remaster's own battle system, with Career Day's data on it: monster stats, steals and drops, formations
@@ -51,8 +69,8 @@ PR's own AI. "More or less" leaves room for exceptions, decided case by case, li
 - The randomized weapon system's new weapon features: placed on PR weapon columns where the PR has an
   equivalent (`trigger_ability_id`, element, status), otherwise dropped.
 
-So the estimate's battle-engine and AI weights (12 + 8 of 100) leave the scope, and the event dialect
-is the remaining big step.
+So the estimate's battle-engine and AI weights (12 + 8 of 100) left the scope until 2026-12-28, and the event dialect
+was the remaining big step.
 
 ### Players' notes on PR combat (Career Day Discord, 2026-12-11)
 
@@ -149,7 +167,7 @@ so a choice made after start-up holds from the next turn. Who decides, first mat
 
 Harness: `combat [status|snes|pr|port]`; the AI and engine hosts log `[combat] ...` when they start.
 For Career Day the SNES side has nothing to host until an FF V AI and engine dialect exist, so the flag
-on SNES plays the same as PR for now; building those dialects puts the 12 + 8 back in scope.
+on SNES plays the same as PR for now. Building them is in scope since 2026-12-28 (the first decision above).
 
 ### Legible weapon names (user, 2026-12-11)
 
@@ -241,7 +259,7 @@ the Hydra, power 5 never landed: no cast either time). A vanilla proc weapon (24
 | **2026-12-27: 0.1.20** (not measured again; what changed since the row above: the magic shops' own prices are read, Four Job Mode's menu lock is in, nine step triggers that started nothing now do, among them the Fork Tower's clock, scenes that end aboard a vehicle leave the party on it, party changes as the SNES makes them; Track's In Reach and Hints pages, run tools and Archipelago are extras outside the scope) | ~73% or a little more |
 | + FF V data reader and idmap (jobs, abilities, items, monsters, shops, names; reuses `snes_rip`, `snes_patch`, `snes_font`, `snes_pr_map`) | ~30–40% |
 | + FF V event dialect (the about 170 rewritten events, locks, warps) on the VM | ~55–65% |
-| ~~+ FF V battle-engine and AI dialects~~: out of scope, the port uses the PR's combat (user, 2026-12-11) | — |
+| + FF V battle-engine and AI dialects, the SNES side of the "Battle rules" option: in scope since 2026-12-28 (user), 12 + 8 of the 100, not started | — |
 | Ceiling: menu hooks and QoL menus the PR lacks stay hand-built | ~80–85% |
 
 ## Beta checklist (M5, 2026-12-13; CD ~45% -> ~51%, ~56% -> ~62% of the PR-combat scope; 16 of 16 items done, v0.1.2 out; v0.1.3 Track menu)
@@ -525,7 +543,7 @@ base plus the patch gives the seed ROM byte for byte, and it ports. Where the se
 | 661 | Dialogue (`dlg_en`): hints, reward lines | Text step |
 | 405 | Chests (`treasure_prop`) | Read (2026-12-11): with the row above, 1,586 bytes (45%) |
 | 108 | Event battles (`event_battle_grp`: which boss an event starts) | Events |
-| 162 | Monster AI scripts | Out of scope while combat is the PR's |
+| 162 | Monster AI scripts | Not read yet: for the SNES side of "Battle rules" (in scope since 2026-12-28) |
 | 1,007 | Career Day's own tables (`$C0` 222: the reward slots; `$F0`/`$F8` 773: option-dependent code, since their seed ROM was built with other options than the prebuilt base, and hint text) | Reward slots read (2026-12-11, "Rewards" below) |
 
 For the in-menu generator the base's data is ported once per option set that changes it (the flags mostly
