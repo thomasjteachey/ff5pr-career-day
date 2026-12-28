@@ -66,6 +66,9 @@ PATCHES = {
     WEBSITE_BASE: ("careerday/chest-reward-types", "careerday/warpshard", "careerday/warp-flags"),
 }
 KNOWN_PATCHES = "port_ff5.known_patches("   # the recorded fact's key
+# How many escapes the Chicken Knife and the Brave Blade count in each base's battle code, whatever the party ran from
+# (open_world.asm, "max power in battle"; kit port_ff5.port_weapon_rules): code, which the shipped data leaves out
+ESCAPES = {LEGACY_BASE: {"chicken_knife": 127, "brave_blade": 0}, WEBSITE_BASE: {"chicken_knife": 255, "brave_blade": 0}}
 ROM = {LEGACY_BASE: "careerday_base.sfc", WEBSITE_BASE: "careerday_website_base.sfc"}
 WORK = os.path.join(PR, "build", "career-day-gen", "basedata")
 # generated seeds (the fixture seed 6477790 isn't one: their repo's ROM was assembled with other options, so its patch
@@ -207,6 +210,7 @@ def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options
     p = PF.Port(mod, name, van, out=out, combat=ask["combat"], atb=ask["atb"],
                 declared=declared(cd_options.patches(options or {})), others=cd_room.others(room) if room else None)
     p.combat_settings = ask["settings"]
+    p.escapes = ESCAPES[profile]
     p.cleared_lines = tuple(cleared_dialogue)
     p.line_texts = line_texts(profile)
     cd_track.tell(p, options)
