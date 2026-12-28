@@ -93,6 +93,9 @@ All of this is in the field menu's **Track**, and its settings are in `BepInEx/c
 
 ## Build
 
+Needs the .NET SDK (8 or newer): the plugin runs on .NET 6 (BepInEx's runtime), but its source and the kit's are
+C# 12, so the .NET 6 and 7 SDKs can't build it.
+
     git clone --recurse-submodules <this repo>
 
 then see `kit/pr/MODDING.md`. Building the player zip needs the maintainer's ROM-derived data file
