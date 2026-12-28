@@ -129,7 +129,8 @@ plugin's defaults, with none of its options:
     gives, so it is untested.
 - **Not yet:**
   - FF IV: Original ATB says its formula targets FF IV too, untested there, and FF IV's Agility ranges differ.
-  - Whether Career Day moves the Masamune's first-turn property to another weapon. The kit uses the PR's item 66.
+  - A weapon other than the Masamune with its first-turn property. The kit uses the PR's item. No audited seed has one; the
+    `damage` audit lists it if one comes (2026-12-27: a seed whose Masamune is another weapon no longer goes first).
 
 ### The combat-rules flag (user, 2026-12-11)
 
@@ -399,6 +400,7 @@ byte, `careerday_base.sfc` has none).
 | **Jobs and Abilities from the start** (the SNES menu, $C2/B2A0: open once any job but Freelancer is released, which the seed's first job does) | Kit `Ff5/JobMenu`. The remaster waits for a flag only its own Wind Crystal scene sets, so until 2026-12-25 both rows stayed grey for the whole game |
 | **HP colour** (`ff5_hp_color`: battle HP grey at 0, yellow at 1/8 or less) | Not in Career Day: its author left the patch out (commented out in `server.py` and `all_patches.asm`; no base has its bytes) |
 | **World map speed** (C0CBBE, C0106E): B runs at twice the walk; vehicles go twice their old speed, and B slows them to a quarter of that (the airship to an eighth) | Kit `WorldTravel` with Career Day's numbers in `CdComfort`, on top of the remaster's own speeds; config `[Travel] WorldMapSpeeds`. The remaster ignores the dash button there |
+| No names on the SNES's map | Ours (the user, 2026-12-28): the remaster's world maps name every place from the start, not after the first visit or, for the ships, a part of the story. Kit `MapPlaces` (no story flag set) also gives world 3 its own map: the remaster picks it by story flags a seed never sets, so it showed world 2's; `CdMapPlaces` leaves out the five points a seed has no way to: the Fire-Powered Ship at Crescent (twice), the Deserted Island and world 3's Guardian Tree (twice). Harness `mapplaces`, batch `cd-known-places` |
 | **Town and dungeon speed** (C0123E): everyone runs with B | The remaster's own: the dash button, or Default Speed |
 | **Encounter switch** (C0CAB2), **walk speeds hidden in the config** (C2FBE9), **L+R+Select ends a battle** (C116E6) | The remaster's own switch; no such list there; combat stays the remaster's |
 
@@ -704,6 +706,13 @@ the lines the mod wrote carry text.
   (`snes_line_map.reworded`), one that says another vanilla line gets that line's keys (`moved`), and one whose text
   another line ran over isn't the mod's. The mod's changed lines outside the VM-owned maps go on the PR's story keys of
   their vanilla lines.
+- **Lines pointed at another's text (2026-12-28).** Career Day points four lines at the text of another, where a seed with
+  hints writes one that people in two worlds tell: 1241 (Kelgar) and 2034 (the man outside his house) at 1242, 1868 (Zokk)
+  at 262, 2006 (the wizard in Mua) at 2005. The game reads the text by those pointers (C0/2D48, table E0/13F0), so the port
+  gives such a line what the other one says (`snes_line_map.pointed`, `follow`): the hint, or the vanilla line's PR keys. It
+  needs no text. Before, a seed without hints made in the game (no ROM) kept the old line of the first three: the text there
+  is vanilla's, which the base data carries empty, and an empty line read as unchanged. 2006 was settled by hand, which hid
+  the wizard's hint in World 3 in every seed with hints. `cd_basedata.py check` now has a seed without hints (`PLAIN_SEED`).
 - **RPGe's wording isn't shipped**: lines Career Day gave a new meaning but left mostly in RPGe's words are told in ours
   (`data/cd_dialogue.json`); the base data files are zeroed of them and of the ends of longer lines under shorter ones
   (`cd_basedata.not_ours`, `snes_basedata.zero_shared`). The kit's `data/ff5_wording.bin` holds hashes of RPGe's word
@@ -1204,6 +1213,33 @@ result: `docs/event-fights.md`. What it found:
   nothing on the SNES. The remaster never filled them in and left the flags of Castle Tycoon's first two chests on them, so
   the port gave them those chests' rewards a second time, and a monster-in-a-box among them never came back from its fight. Nobody
   can open them now (kit `pr_chests.dummies`).
+
+### Every attack against the ROM's own battle code (2026-12-27)
+
+`python -B tools/cd_audit.py run --audit damage` runs the SNES battle code on the seed's ROM and on the plain game's ROM with the
+port's rows in it, and compares every weapon, piece of armor, monster, spell, item and job command (kit `docs/rom-judge.md`).
+It reads no table a person wrote. The spells, monsters, armor, items and commands were all right already but for two bits of one
+monster. The weapons were not: the seed with random weapons (`web-options-5002`) had 94 differences.
+
+- **A random weapon was still partly the old one.** The port gave it its power, its hit rate and its spell. It kept the old
+  weapon's stats, elements, elements made stronger, critical hits, the spell it casts when used as an item (and whether it
+  breaks), the job command that comes in place of a blow, the creatures it is made against, and whether Magic Sword goes
+  on it. All of these come from the seed now (`port_ff5.port_weapon_effects`, `port_weapon_numbers`).
+- **Weapons made against toads or "heavy" monsters.** The remaster has no such kinds of monster. A seed with such a weapon gets
+  them (`port_new_kinds`).
+- **Six weapons the remaster treats by name.** Double Lance strikes twice, the Masamune goes first, the Wonder Rod casts one spell
+  after another, and the Guardian, the Hardened Dagger and the Defender block blows, whatever the data says. Where a seed made
+  another weapon of one, that is gone now (kit `PrKit/Ff5/WeaponRules.cs`, `combat.json` `weapon_rules`).
+- **The Chicken Knife and the Brave Blade, in every seed.** Career Day gives both their full power from the start ("max power in
+  battle", `open_world.asm`). The port went by the party's real escapes, so the knife began at next to nothing and the blade got
+  weaker with each escape. They count what the mod's code counts now (`cd_basedata.ESCAPES`; a test holds it against the
+  base ROMs).
+- **The Life Staff and the Cursed Shield, in every seed.** FF V holds both and never gives them; Career Day does, on rows the port
+  adds. The staff's row had no attack routine (the only weapon of the game without one) and none of the spell or stats a seed
+  gave it, and the shield kept off what the Genji Shield does, which it was copied from. Both are the seed's own now
+  (`port_ff5.add_gear`, `armor_gifts`).
+- **Left:** the last battle's Exdeath (monster 14D) can dodge bows and whips one time in ten, and can't be scanned. The remaster's
+  data has no word for either bit. It is the audit's one baseline entry.
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 

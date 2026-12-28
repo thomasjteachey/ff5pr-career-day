@@ -9,13 +9,18 @@ copy of the game on the first start.
 
 ## Play
 
-Download `CareerDay-PR.zip` from the [releases](../../releases) and follow its README: BepInEx 6 (IL2CPP,
-bleeding edge) and Magicite first, then extract the zip into the FINAL FANTASY V PR folder. Steam Deck / Linux:
+Download `CareerDay-PR.zip` from the [releases](../../releases) and follow its README: BepInEx 6 (Unity
+IL2CPP, made with [6.0.0-be.697 win-x64](https://builds.bepinex.dev/projects/bepinex_be/697/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.697%2B5362580.zip))
+and Magicite first, then extract the zip into the FINAL FANTASY V PR folder. Steam Deck / Linux: take BepInEx's
+**win-x64** build there too (the game is a Windows program, and the linux-x64 build can't load into it), and
 add `WINEDLLOVERRIDES="winhttp=n,b" %command%` to the game's launch options.
 
 On the title screen choose **Career Day**, pick options, make a seed and start a New Game: it begins where Career
 Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
 its saves.
+
+The world maps name every place from the start, in the map menu's list and as bright points on both maps, so you can see where
+to go. The third world has its own map, where it used to show the second world's.
 
 **Track**, in the field menu, follows the seed you are playing: what you have taken, the key items and the locks they open,
 the worlds, and every check by its place. A check goes by the name of its spot ("Wing Raptor", "Fire Crystal 2") and tells
