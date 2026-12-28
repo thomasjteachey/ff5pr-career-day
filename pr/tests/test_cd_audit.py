@@ -81,5 +81,19 @@ class LeftBehind(unittest.TestCase):
         self.broken((0xBF,), lambda ops: "ShowPlayer" in ops, "left-hidden", called=True)
 
 
+class NoDisassembly(unittest.TestCase):
+    def test_damage_reads_the_shipped_tables(self):
+        """The train's checkout has no disassembly: the ROM's tables come from the asset table beside each base."""
+        import snes_rip
+        self.addCleanup(snes_rip.set_assets, "ff5", None)
+        for base in (cd_audit.cd_basedata.LEGACY_BASE, cd_audit.cd_basedata.WEBSITE_BASE):
+            port = mock.Mock(info={"base": base})
+            with mock.patch.object(cd_audit, "_judge", lambda _port: snes_rip.RipList(snes_rip.default_disasm_root("ff5"))):
+                tables = cd_audit.PROFILE.audits["damage"](port)
+            self.assertTrue(os.path.isfile(tables.root), tables.root)
+            for name in ("weapon_prop", "armor_prop", "attack_prop", "monster_prop", "item_name_long", "monster_name"):
+                self.assertLess(*tables.span(name))
+
+
 if __name__ == "__main__":
     unittest.main()

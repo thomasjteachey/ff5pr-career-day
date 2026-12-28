@@ -156,6 +156,17 @@ def native_audit(port):
     return out
 
 
+_judge = ff5.damage(rom_image, vanilla_rom)
+
+
+def damage(port):
+    """Every attack judged by the ROM (kit tools/audit/ff5.py), with FF V's tables and names found by the asset table the
+    mod ships: a checkout of the train's has no disassembly."""
+    import snes_rip
+    snes_rip.set_assets("ff5", cd_basedata._data_paths(port.info["base"])[1])
+    return _judge(port)
+
+
 def _generator():
     import cd_seed
     return cd_seed.GENERATOR
@@ -164,7 +175,7 @@ def _generator():
 PROFILE = gate.Profile(
     "career-day", __file__, PR, SEEDS, make, open_port,
     audits={"lint": lint.run, "native": native_audit, "rooms": rooms.run, "rewards": rewards.run, "snes": snes,
-            "damage": ff5.damage(rom_image, vanilla_rom)},
+            "damage": damage},
     depends=[(kitpath.TOOLS, lambda f: f.endswith(".py")),
              (os.path.join(os.path.dirname(kitpath.TOOLS), "data"), lambda f: f.endswith(".json")),
              (HERE, lambda f: f.endswith(".py") and not f.startswith("cd_audit")),
