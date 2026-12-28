@@ -43,12 +43,10 @@ HARMLESS = ("[OnKeyDown]",)
 
 def steps(rows, seed):
     """START or LOAD for a seed. The save list goes by the seed's name, which each start makes anew: the run's own saves
-    are the newest list's (it has the ones before it too), and the older lists go."""
-    lists = sorted(glob.glob(os.path.join(SAVES, "CareerDay", "*")))
-    if any("{saves}" in s for s in rows):
-        for old in lists[:-1]:
-            shutil.rmtree(old)
-    return [s.replace("{seed}", seed).replace("{saves}", os.path.basename(lists[-1]) if lists else "none") for s in rows]
+    are in the last one its runs made (it has the ones before it too)."""
+    made = [d for d in glob.glob(os.path.join(SAVES, "CareerDay", f"*-{seed}-test")) if len(os.listdir(d)) > 1]
+    last = os.path.basename(max(made)) if made else "none"
+    return [s.replace("{seed}", seed).replace("{saves}", last) for s in rows]
 
 
 def names(port):
@@ -85,8 +83,9 @@ def main(argv=None):
         if not (a.zip or a.dry):
             ap.error("--zip: the player zip of the build to play")
         fresh = not a.first or route.legs[0].id == a.first
-        if fresh and not a.dry:
-            shutil.rmtree(SAVES, ignore_errors=True)
+        if fresh and not a.dry and os.path.isdir(SAVES):
+            shutil.rmtree(SAVES + "-before", ignore_errors=True)       # (the last run's, kept until the next New Game)
+            shutil.move(SAVES, SAVES + "-before")
         os.makedirs(SAVES, exist_ok=True)
         seed = route.settings["seed"]
         doc = story.batch("cd-story", route, steps(START, seed), steps(LOAD, seed) if a.first else [],

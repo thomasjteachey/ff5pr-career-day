@@ -193,9 +193,12 @@ ride
 fly216,202
 land
 c216,201 -> 123
+c21,33 -> 124
+e14 answer 0      # a night at the inn
+c15,22 -> 123
 c46,39 -> 125
 e2 -> 123
-c24,42 -> 1
+c24,44 -> 1
 
 leg canal Torna Canal, sailed into with the airship as a ship, and the ship graveyard
 fly170,92
@@ -208,3 +211,95 @@ c58,34 -> 211
 c47,25 side=below -> fight
 use shard
 e9002 -> 1
+
+leg world2 Over to the second world
+use shard
+e9003 -> 12
+
+leg fleet Xezat's Fleet: SandWormBait
+ride
+fly178,164
+land
+c178,163 -> 347
+e34 -> fight, key SandWormBait
+e9000 -> 12
+
+leg moogle The Moogle Forest and the waterway: 4th Tablet
+ride
+fly180,81
+land
+c180,80 -> 324
+c27,24 -> 325
+c54,36 -> 326
+c7,12 -> 325
+c93,36 -> fight, key 4th Tablet
+use shard
+e9003 -> 12
+
+leg bal The Castle of Bal: Trench Page, Ramuh's place
+ride
+fly84,176
+land
+c84,175 -> 167
+c20,36 -> fight, key Trench Page
+c36,27 -> 171
+c16,6 -> 172
+c5,9 -> 173
+c6,5 -> fight
+use shard
+e9003 -> 12
+
+leg drakenvale Drakenvale
+ride
+fly80,136
+land
+c80,135 -> 330
+c14,21 -> 332
+c8,5 -> 333
+c24,11 -> 334
+c5,24 -> 335
+c42,27 -> 336
+c6,11 -> 337
+c53,29 -> 340
+c6,34 -> 342
+c19,21 -> fight
+use shard
+e9003 -> 12
+
+leg castle Castle Exdeath, the first way in
+ride
+fly160,156
+land
+c160,155 -> 311
+c6,14 -> 314
+c18,12 -> 315
+c6,8 -> 316
+c14,16 -> fight
+use shard
+e9003 -> 12
+
+leg exdeath Castle Exdeath as it really is: PyramidPage, Exdeath
+ride
+fly160,156
+land
+c160,155 -> 385
+c18,14 -> 391
+c4,1 -> 392
+c15,10 -> 393
+c12,2 -> 394
+c8,21 -> 395
+c10,3 -> 396
+c13,16 -> 397
+c6,2 -> 398
+c4,6 -> 399
+c13,3 -> 400
+c11,7 -> 401
+c11,6 -> fight
+c11,10 -> 400
+c14,8 -> 401
+c18,15 -> 402
+c3,2 -> 403
+c15,4 -> fight, key PyramidPage
+c15,2 -> 405
+c4,3 -> 406
+c8,14 -> 12, fight
