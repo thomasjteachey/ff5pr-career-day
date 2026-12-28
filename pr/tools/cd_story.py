@@ -3,6 +3,7 @@ follow, on the player's own zip (kit tools/audit/story.py says how, and what a r
 
     python -B tools/cd_story.py --zip ZIP [--to LEG] [--machine laptop+cd] [--workshop PR]
     python -B tools/cd_story.py --zip ZIP --from LEG [--to LEG]      from the save the run itself made before that leg
+    python -B tools/cd_story.py --zip ZIP --only LEG@BASE,LEG@BASE   try legs by themselves, each from the save BASE left
     python -B tools/cd_story.py --dry | --read LOG ...               only write the batch | judge logs again
 
 The route: data/story/<seed>.route. It is for that seed alone, made with the website's default options: another seed has
@@ -37,6 +38,9 @@ START = [*SEED, "newgame", r"until \[snesev\] start: New Game on map 1: 120 chec
          "until done: 120 check snesev status every 2 repeat press action",
          "until scene field; map 1;(?!.*title window) 90 every 2 repeat press action", "sleep 3"]
 LOAD = [*SEED, "fixture saves {saves}", "load SLOT title", r"until scene field; map \d+;(?!.*title window) 90 every 1", "sleep 3"]
+# from wherever a leg ended back to a save: the shoulder buttons' soft reset, then the title's load
+AGAIN = ["seedrun reset", "until reset title 60 check seedrun status every 1", r"until title window \( 60 every 1", "seedrun status",
+         "sleep 2", "load SLOT title", r"until scene field; map \d+;(?!.*title window) 90 every 1", "sleep 3"]
 # the remaster's own: confirm pressed in a scene
 HARMLESS = ("[OnKeyDown]",)
 
@@ -69,6 +73,7 @@ def main(argv=None):
     ap.add_argument("--route", default=ROUTE)
     ap.add_argument("--from", dest="first")
     ap.add_argument("--to", dest="last")
+    ap.add_argument("--only", type=lambda s: s.split(","), help="LEG@BASE,...: legs to try by themselves, each from the save the leg BASE left")
     ap.add_argument("--zip", help="the player zip to install (kit.py package cd)")
     ap.add_argument("--machine", default="laptop+cd")
     ap.add_argument("--workshop", default=os.environ.get("FFPR_WORKSHOP", r"C:\Projects\Gamedev\ffpr\workshop\pr"))
@@ -82,18 +87,21 @@ def main(argv=None):
     if not logs:
         if not (a.zip or a.dry):
             ap.error("--zip: the player zip of the build to play")
-        fresh = not a.first or route.legs[0].id == a.first
+        fresh = not a.only and (not a.first or route.legs[0].id == a.first)
         if fresh and not a.dry and os.path.isdir(SAVES):
             shutil.rmtree(SAVES + "-before", ignore_errors=True)       # (the last run's, kept until the next New Game)
             shutil.move(SAVES, SAVES + "-before")
         os.makedirs(SAVES, exist_ok=True)
         seed = route.settings["seed"]
-        doc = story.batch("cd-story", route, steps(START, seed), steps(LOAD, seed) if a.first else [],
-                          PARTY, os.path.join(WORK, "shots").replace("\\", "/"),
-                          {"batch": {"mod": "cd", "preflight": "cd"},
-                           "run": {"game": "ff5", "reqfile": "prkit_test.request"}},
-                          a.first, a.last, a.turbo)
-        logs = story.play(doc, WORK, a.workshop, a.machine, SAVES, {"CD_ZIP": os.path.abspath(a.zip)} if a.zip else {}, a.dry)
+        shots = os.path.join(WORK, "shots").replace("\\", "/")
+        frame = {"batch": {"mod": "cd", "preflight": "cd"}, "run": {"game": "ff5", "reqfile": "prkit_test.request"}}
+        if a.only:
+            doc = story.tries("cd-story", route, a.only, steps(LOAD, seed), AGAIN, shots, frame)
+        else:
+            doc = story.batch("cd-story", route, steps(START, seed), steps(LOAD, seed) if a.first else [],
+                              PARTY, shots, frame, a.first, a.last, a.turbo)
+        logs = story.play(doc, WORK, a.workshop, a.machine, SAVES, {"CD_ZIP": os.path.abspath(a.zip)} if a.zip else {}, a.dry,
+                          whole=not a.only)
         if a.dry:
             return 0
     seen = {}
