@@ -178,7 +178,8 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 15: Track keeps the hints the player has heard (kit write_track "hints").
 # 16: a chest that gives a job, an ability, a progressive reward or another player's thing stays open once opened
 #     (kit port_ff5.chest_scripts, own_line); a gil reward is the game's own GetItem.
-PORT_VERSION = "16"
+# 17: doors, gate switches, story objects, vehicle landings and world music follow the seed.
+PORT_VERSION = "17"
 
 
 def line_texts(profile):
