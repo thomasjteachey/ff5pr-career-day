@@ -46,8 +46,9 @@ GENERATOR = (os.path.join(PR, "careerday") if BUNDLED else
 STUBS = ("pandas", "numpy")
 ATTEMPTS = 25                                # server.py: up to 25 tries per seed
 
-# The original randomizer preset used with the progressive IPS base. Also used to exercise old seeds in packaging.
-LEGACY_DEFAULTS = dict(DEFAULTS, starting_cara=True, remove_ned=True, key_items_in_mib=True,
+# The original randomizer preset used with the progressive IPS base. Also used to exercise old seeds in packaging: they
+# play by the remaster's battle rules (cd_options.UNNAMED).
+LEGACY_DEFAULTS = dict({**DEFAULTS, **cd_options.UNNAMED}, starting_cara=True, remove_ned=True, key_items_in_mib=True,
                        everysteprandomencounter=True, free_shops=True, music_randomization=True,
                        progressive_rewards=True, grantkeyitems=True, default_abilities=True,
                        learning_abilities=True, kuzar_credits_warp=True, end_on_exdeath1=True, spoiler_log=True)
