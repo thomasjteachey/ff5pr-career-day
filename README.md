@@ -19,6 +19,10 @@ On the title screen choose **Career Day**, pick options, make a seed and start a
 Day's own intro puts the party. Each seed has its own list of saves: pick a seed again under Earlier seeds to go on with
 its saves.
 
+**Battles** go by the SNES game's own rules: hits, damage and what monsters do, with everything the seed changed in them. For
+the Pixel Remaster's own battles, set **Battle rules** to PR (on the Battles page) before you make a seed. A seed keeps the
+rules it was made with.
+
 The world maps name every place from the start, in the map menu's list and as bright points on both maps, so you can see where
 to go. The third world has its own map, where it used to show the second world's.
 

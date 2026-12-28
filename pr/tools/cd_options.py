@@ -10,7 +10,11 @@ JOBS = ["Random", "Knight", "Monk", "Thief", "Dragoon", "Ninja", "Samurai", "Ber
 
 # The port's own choices, asked with the seed's options and never passed to Career Day's generator: which game's battle
 # clock and battle rules a seed plays by.
-PORT_OPTIONS = {"atb": "snes", "combat_rules": "pr"}
+PORT_OPTIONS = {"atb": "snes", "combat_rules": "snes"}
+# What a seed or a flag string that doesn't name an option means, where that isn't the default: Battle rules are SNES
+# since 2026-12-28 (the user's choice), and what was made before they were asked (Career Day 0.1.17 and older) played by
+# the remaster's. On the screen it is the row at "Off".
+UNNAMED = {"combat_rules": "pr"}
 
 # The initial form at https://www.bigbridge.studio/careerday/. The site omits the trapped-chest setting, so use
 # Conductor's default for it. spoiler_log is the checkbox labeled "Do not generate spoiler log".
@@ -39,8 +43,8 @@ _NAME = {"type": "str", "name": 6}
 # What the in-game screen offers, as (section, key, label, help, port, extra). port: yes = the PR port carries it,
 # partly = some of it (the help says what is missing).
 # A flag string names the offered switches that are on and each offered value: "free_shops exp_mult:4 ..." (the kit's
-# colon style). A switch it leaves out is off, and a value it leaves out keeps its default: so an option that starts on
-# is asked as yes/no, and a string made before the option was offered still means what it meant.
+# colon style). A switch it leaves out is off, and a value it leaves out keeps its default (or UNNAMED's): so an option
+# that starts on is asked as yes/no, and a string made before the option was offered still means what it meant.
 OFFERED = [
     ("Rewards", "place_all_rewards", "Place all rewards", "Every unique ability, item and spell is somewhere at least once.", "yes", {}),
     ("Rewards", "enforce_all_jobs", "Enforce all jobs", "Every job crystal is placed (harder seeds). Needs Place all rewards.", "yes",
@@ -91,8 +95,8 @@ OFFERED = [
     ("Battles", "atb", "Battle clock", "SNES: gauges fill and turns come as in the SNES game. PR: the remaster's own ATB.", "yes",
      {"type": "str", "choices": ["snes", "pr"]}),
     ("Battles", "combat_rules", "Battle rules",
-     "SNES: hits, damage and what monsters do are worked out as in the SNES game, with what the seed changed. PR: the remaster's own battles.",
-     "yes", {"type": "str", "choices": ["pr", "snes"]}),
+     "SNES: hits, damage and what monsters do are worked out as in the SNES game, with what the seed changed. PR (or off): the remaster's own battles.",
+     "yes", {"type": "str", "choices": ["snes", "pr"]}),
     ("Bosses", "boss_exp_percent", "Boss EXP percent", "Bosses give EXP by their HP, times this percent.", "yes",
      {"type": "int", "min": 0, "max": 999}),
     ("Bosses", "remove_ned", "No Neo Exdeath", "Neo Exdeath leaves the boss pool; his fight becomes a Goblin.", "partly", {}),
@@ -186,7 +190,7 @@ def flags_string(o):
 def options_from_flags(text):
     """The website's defaults with the offered options as a flag string sets them. ValueError for a word that is no option;
     one that was offered once and isn't now (NOT_OFFERED) is passed over, so old strings still work."""
-    o = dict(DEFAULTS)
+    o = {**DEFAULTS, **UNNAMED}
     o.update({k: False for k in EXTRA if is_switch(k)})
     for t in (text or "").split():
         k, colon, v = t.partition(":")
@@ -208,8 +212,8 @@ BATTLE_SPEED = {1: 4, 2: 3, 4: 1, 5: 1, 6: 0}
 
 def port_settings(o):
     """{"combat", "atb", "settings"} for the FF V porter (combat.json: kit snes_port.write_combat). Options a seed was
-    made without (an older Career Day's) have their defaults."""
-    o = {**DEFAULTS, **o}
+    made without (an older Career Day's) have their defaults, or UNNAMED's."""
+    o = {**DEFAULTS, **UNNAMED, **o}
     # Career Day's exp_mult scales a battle's EXP and its ABP (balancing/exp_abp_modifier.asm); 3 counts as 4
     times = {1: 1, 2: 2}.get(int(o["exp_mult"]), 4)
     settings = {"rewards": {"experience": {"times": times, "max": WORD}, "ability_points": {"times": times, "max": BYTE}}}

@@ -407,13 +407,13 @@
   },
   "combat_rules": {
    "label": "Battle rules",
-   "help": "SNES: hits, damage and what monsters do are worked out as in the SNES game, with what the seed changed. PR: the remaster's own battles.",
+   "help": "SNES: hits, damage and what monsters do are worked out as in the SNES game, with what the seed changed. PR (or off): the remaster's own battles.",
    "port": "yes",
    "type": "str",
-   "default": "pr",
+   "default": "snes",
    "choices": [
-    "pr",
-    "snes"
+    "snes",
+    "pr"
    ]
   },
   "boss_exp_percent": {
@@ -719,6 +719,6 @@
   }
  ],
  "presets": {
-  "Website defaults": "place_all_rewards tiering_config tiering_percentage:5 tiering_threshold:1 trapped_chests hints_flag fjf_num_jobs:4 job_1:Random job_2:Random job_3:Random job_4:Random item_randomization_percent:100 randomize_loot:none loot_percent:25 world_lock:1 free_tablets:0 abbreviated:yes exp_mult:4 battle_speed:3 remove_flashes:yes atb:snes combat_rules:pr boss_exp_percent:100 portal_boss:Random lenna_name:Lenna galuf_name:Galuf cara_name:Cara faris_name:Faris"
+  "Website defaults": "place_all_rewards tiering_config tiering_percentage:5 tiering_threshold:1 trapped_chests hints_flag fjf_num_jobs:4 job_1:Random job_2:Random job_3:Random job_4:Random item_randomization_percent:100 randomize_loot:none loot_percent:25 world_lock:1 free_tablets:0 abbreviated:yes exp_mult:4 battle_speed:3 remove_flashes:yes atb:snes combat_rules:snes boss_exp_percent:100 portal_boss:Random lenna_name:Lenna galuf_name:Galuf cara_name:Cara faris_name:Faris"
  }
 }

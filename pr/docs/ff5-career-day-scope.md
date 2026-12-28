@@ -60,7 +60,11 @@ plays, so a choice in the player's config still holds. What the SNES side does:
 What stays the remaster's on both sides: how long states last and what they do, Chemist's mixes falling off with stone and
 death, how fast songs build up, Steal, Catch, Release and Control, and no dummy targets beside NED.
 
-The option's default is PR, as it was; Worlds Collide's is SNES. Whether Career Day's changes is the user's to say.
+**The default is SNES since 2026-12-28** ("Make SNES default", the user), as in Worlds Collide; it was PR up to 0.1.20. Seeds
+keep the rules they were made with, also when a newer version ports them again: a seed's file names its option since
+0.1.19, and one that doesn't (0.1.17 and older, and flag strings of that age) means PR (`cd_options.UNNAMED`). The row at
+"Off" means PR too. The preset "Website defaults", the seeds of the day and week and a multiworld room's seed all take the
+new default; options a player saved under a name of their own keep what they say.
 
 **A fault of Career Day's own the SNES side shows.** The website's generator writes its description text over the end of the
 scripts of Omega (253) and Shinryuu (361), and over the scripts after Omega's (254, 255, and the start of WingRaptor's, 256).
@@ -170,7 +174,7 @@ battle-engine routines, `engine_vm.json`) or the PR's own. The AI and engine hoo
 so a choice made after start-up holds from the next turn. Who decides, first match wins:
 
 1. A mod's own switch, `CombatRules.Set(true | false | null)`. Career Day needs none: its seed option "Battle rules"
-   (default PR) is written in the seed's own `combat.json` (3).
+   (default SNES since 2026-12-28) is written in the seed's own `combat.json` (3).
 2. The player's config: `[Kit] CombatRules = Port | SNES | PR` in any kit plugin's config (Port goes on
    to 3).
 3. The port's default, `combat.json` (`{"rules": "pr"}`) beside its data, written by the porter:
