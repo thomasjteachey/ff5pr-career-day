@@ -312,9 +312,12 @@ e9003 -> 12
 
 leg fleet Xezat's Fleet: SandWormBait
 ride
-fly178,164
+fly171,165      # (the Hiryuu waits on the shore: it lands on the fleet, the airship would float beside it)
 land
-c178,163 -> 347
+c172,165
+ride
+fly178,163
+land -> 347
 e34 -> fight, key SandWormBait
 e9000 -> 12
 
