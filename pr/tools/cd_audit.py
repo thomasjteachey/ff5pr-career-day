@@ -44,8 +44,7 @@ SEEDS = [
     {"name": "web-bosses", "seed": "1002", "set": ["progressive_bosses=true", "remove_ned=true",
                                                    "portal_boss=Tetsudono", "enforce_all_jobs=true",
                                                    "boss_exp_percent=250"]},
-    {"name": "web-plain", "seed": "1003", "set": ["trapped_chests=false", "tiering_config=false", "hints_flag=false",
-                                                  "place_all_rewards=false", "exp_mult=1"]},
+    {"name": "web-plain", "seed": cd_basedata.PLAIN_SEED[0], "set": list(cd_basedata.PLAIN_SEED[1])},
     # the options that make the porter read or do something else (cd_basedata.OPTION_SEEDS), but progressive rewards:
     # the ROM played here is the website's default base, whose code gives a chain's number as it stands. The legacy
     # base has the chains in its code, so its seeds compare them.

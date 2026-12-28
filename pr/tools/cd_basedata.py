@@ -85,12 +85,17 @@ OPTION_SEEDS = (
               "lenna_name=Reina", "cara_name=Kururu", "combat_rules=snes", "atb=pr", "spoiler_log=yes")),
 )
 
+# A seed that leaves the base's own tables and lines alone where the others write over them (no hints: the people who tell
+# them say what the base has them say), for the website profile's build and check, and the audit's set (web-plain).
+PLAIN_SEED = ("1003", ("trapped_chests=false", "tiering_config=false", "hints_flag=false", "place_all_rewards=false",
+                       "exp_mult=1"))
+
 
 def option_seeds(folder=None):
-    """OPTION_SEEDS made in build/ -> their patches"""
+    """OPTION_SEEDS and PLAIN_SEED made in build/ -> their patches"""
     import cd_seed
     out = []
-    for seed, options in OPTION_SEEDS:
+    for seed, options in (*OPTION_SEEDS, PLAIN_SEED):
         patch, spoiler, info = cd_seed.generate(seed, cd_seed.options_from(options))
         dest = os.path.join(folder or os.path.join(PR, "build", "option-seeds"), seed)
         out.append(cd_seed.write_seed(dest, patch, spoiler, info))

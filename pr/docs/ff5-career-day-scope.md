@@ -704,6 +704,13 @@ the lines the mod wrote carry text.
   (`snes_line_map.reworded`), one that says another vanilla line gets that line's keys (`moved`), and one whose text
   another line ran over isn't the mod's. The mod's changed lines outside the VM-owned maps go on the PR's story keys of
   their vanilla lines.
+- **Lines pointed at another's text (2026-12-28).** Career Day points four lines at the text of another, where a seed with
+  hints writes one that people in two worlds tell: 1241 (Kelgar) and 2034 (the man outside his house) at 1242, 1868 (Zokk)
+  at 262, 2006 (the wizard in Mua) at 2005. The game reads the text by those pointers (C0/2D48, table E0/13F0), so the port
+  gives such a line what the other one says (`snes_line_map.pointed`, `follow`): the hint, or the vanilla line's PR keys. It
+  needs no text. Before, a seed without hints made in the game (no ROM) kept the old line of the first three: the text there
+  is vanilla's, which the base data carries empty, and an empty line read as unchanged. 2006 was settled by hand, which hid
+  the wizard's hint in World 3 in every seed with hints. `cd_basedata.py check` now has a seed without hints (`PLAIN_SEED`).
 - **RPGe's wording isn't shipped**: lines Career Day gave a new meaning but left mostly in RPGe's words are told in ours
   (`data/cd_dialogue.json`); the base data files are zeroed of them and of the ends of longer lines under shorter ones
   (`cd_basedata.not_ours`, `snes_basedata.zero_shared`). The kit's `data/ff5_wording.bin` holds hashes of RPGe's word

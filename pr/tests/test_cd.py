@@ -163,6 +163,34 @@ class CdDialogue(unittest.TestCase):
                 else:
                     self.assertLess(W.share(t, index), W.COPIED, f"{profile} line {i}: {t}")
 
+    def test_lines_pointed_at_another(self):
+        """The website base points five lines' text elsewhere: at words of its own, or at another line's, where a seed
+        writes a hint that people in two worlds tell. Every such line is known without vanilla's text, and none is
+        settled by hand: that would hide the hint (line 2006 until 2026-12-28)."""
+        import cd_basedata
+        import ff5_basedata
+        import ff5_line_map as LM
+        import snes_basedata as BD
+        import snes_line_map as SL
+        import snes_rip as R
+        want = {cd_seed.WEBSITE_BASE: {1241: 1242, 1868: 262, 2006: 2005, 2034: 1242}, cd_seed.LEGACY_BASE: {}}
+        for profile in cd_basedata.DATA:
+            path, assets = cd_basedata._data_paths(profile)
+            if not os.path.isfile(path):
+                continue            # ROM-derived, git-ignored: only on the maintainer's machine
+            images = BD.load(path)[0]
+            R.set_assets("ff5", assets)
+            ff5_basedata.reset()
+            try:
+                van, mod, texts = LM.starts(images["vanilla"]), LM.starts(images["mod"]), LM.texts(images["mod"])
+            finally:
+                R.set_assets("ff5", None)
+                ff5_basedata.reset()
+            pointed = SL.pointed(mod, van)
+            self.assertEqual(pointed, want[profile])
+            self.assertEqual([i for i in mod if mod[i] != van[i] and not texts[i] and i not in pointed], [], profile)
+            self.assertFalse(set(pointed) & {int(i) for i in cd_basedata.line_texts(profile)}, profile)
+
     def test_a_base_drops_a_renamed_line(self):
         """RPGe's sentence with a name changed isn't Career Day's line; a line it wrote is."""
         import cd_basedata
