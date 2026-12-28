@@ -18,7 +18,7 @@ Day's own intro puts the party. Each seed has its own list of saves: pick a seed
 its saves.
 
 The world maps name every place from the start, in the map menu's list and as bright points on both maps, so you can see where
-to go.
+to go. The third world has its own map, where it used to show the second world's.
 
 **Track**, in the field menu, follows the seed you are playing: what you have taken, the key items and the locks they open,
 the worlds, and every check by its place. A check goes by the name of its spot ("Wing Raptor", "Fire Crystal 2") and tells
