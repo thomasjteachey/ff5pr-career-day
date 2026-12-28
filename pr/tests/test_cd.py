@@ -95,6 +95,15 @@ class CdBasePatches(unittest.TestCase):
                 continue            # ROM-derived, git-ignored: only on the maintainer's machine
             cd_basedata.verify(profile)         # and that it holds none of RPGe's wording
 
+    def test_escapes_are_the_ones_the_bases_count(self):
+        """cd_basedata.ESCAPES repeats code the shipped data leaves out: what each base ROM's battle code counts."""
+        import cd_basedata
+        import ff5snes as F5
+        for profile, escapes in cd_basedata.ESCAPES.items():
+            path = cd_basedata._rom_path(profile)
+            if os.path.isfile(path):            # (the maintainer's machine)
+                self.assertEqual(F5.escapes_counted(Path(path).read_bytes()), escapes, profile)
+
 
 class CdRiftTablets(unittest.TestCase):
     """Event command EF (RiftTabletConditional): as many tablets as the map asks for set flags 360 and 361, fewer 361
