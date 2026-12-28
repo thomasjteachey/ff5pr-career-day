@@ -102,15 +102,17 @@ c17,11 -> 251
 c15,17 -> 252
 c9,12 -> 253
 c14,6 -> 257
-e5 side=right     # the lift's lever: one floor further each time
+e5 side=right     # the lift's lever
 c5,9 -> 255
-c6,6 -> 257
+c6,6 -> 635
 e5 side=right
 c5,9 -> 261
-c10,25 -> 257
-e5 side=right
-c5,9 -> 265
-c14,10 -> 257
+c18,18 -> 262         # through the pipes to the other side of the deck
+c3,5 -> 261
+c10,25 -> 263
+e9 side=right
+c4,9 -> 265
+c14,11 -> 638
 e5 side=right
 c5,9 -> 268
 c6,9 -> 269
@@ -147,14 +149,13 @@ ride
 fly204,85
 land
 c204,84 -> 244
-e5 -> fight, key Shrine Page
+e9000 -> fight, key Shrine Page
 c12,19 -> 1
 
 leg ronka The flying Ronka Ruins, by the airship's own climb: Hiryuu Call, Mirage Radar
 ride
 climb -> 299
-fly16,14
-a16,13 stand=16,14 face=up -> fight, key Hiryuu Call
+fly16,14 -> fight, key Hiryuu Call     # the great cannon in front
 fly16,12 -> 633
 c8,17 -> 300
 c4,7 -> 301
@@ -163,11 +164,38 @@ c18,8 -> 304
 c29,11 -> 302
 c22,5 -> 304
 c25,12 -> 305
+c31,14 -> 304
+c39,30 -> 305
+c28,21 -> 304
+c9,23 -> 305
+c11,4 -> 646
+e58             # the switch that opens the wall
+c25,39 -> 647
 e1 -> fight, key Mirage Radar
-c23,28 -> 304
-c10,14 -> 299
-ride
+c23,28 -> 646   # the wall stands open still
+c10,14 -> 305
+c9,12 -> 304
+c29,33 -> 305
+c34,19 -> 304
+c31,21 -> 305
+c23,1 -> 304
+c25,7 -> 302
+c26,8 -> 304
+c21,11 -> 302
+c22,18 -> 301
+c9,3 -> 300
+c15,4 -> 633
+e5 -> 299       # the ship's wheel, and aboard
 fly16,27 -> 1
+
+leg crescent Crescent: the house whose way out has a step trigger in front of it
+ride
+fly216,202
+land
+c216,201 -> 123
+c46,39 -> 125
+e2 -> 123
+c24,42 -> 1
 
 leg canal Torna Canal, sailed into with the airship as a ship, and the ship graveyard
 fly170,92

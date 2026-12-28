@@ -12,6 +12,7 @@ pictures: build/audit/story/shots/<leg>.png, its verdict: build/audit/story/repo
 What the run gives the party, and nothing else: levels and gear (PARTY), auto battle, no fall in battle, no random
 battles. The bosses keep their HP. No flag, item, member or vehicle of the story's comes from the run."""
 import argparse
+import glob
 import json
 import os
 import shutil
@@ -35,9 +36,19 @@ START = [*SEED, "newgame", r"until \[snesev\] start: New Game on map 1: 120 chec
          "until (naming: closed|unknown command) 40 check naming every 2 repeat press action",
          "until done: 120 check snesev status every 2 repeat press action",
          "until scene field; map 1;(?!.*title window) 90 every 2 repeat press action", "sleep 3"]
-LOAD = [*SEED, "load SLOT title", r"until scene field; map \d+;(?!.*title window) 90 every 1", "sleep 3"]
+LOAD = [*SEED, "fixture saves {saves}", "load SLOT title", r"until scene field; map \d+;(?!.*title window) 90 every 1", "sleep 3"]
 # the remaster's own: confirm pressed in a scene
 HARMLESS = ("[OnKeyDown]",)
+
+
+def steps(rows, seed):
+    """START or LOAD for a seed. The save list goes by the seed's name, which each start makes anew: the run's own saves
+    are the newest list's (it has the ones before it too), and the older lists go."""
+    lists = sorted(glob.glob(os.path.join(SAVES, "CareerDay", "*")))
+    if any("{saves}" in s for s in rows):
+        for old in lists[:-1]:
+            shutil.rmtree(old)
+    return [s.replace("{seed}", seed).replace("{saves}", os.path.basename(lists[-1]) if lists else "none") for s in rows]
 
 
 def names(port):
@@ -78,7 +89,7 @@ def main(argv=None):
             shutil.rmtree(SAVES, ignore_errors=True)
         os.makedirs(SAVES, exist_ok=True)
         seed = route.settings["seed"]
-        doc = story.batch("cd-story", route, [s.replace("{seed}", seed) for s in START], [s.replace("{seed}", seed) for s in LOAD],
+        doc = story.batch("cd-story", route, steps(START, seed), steps(LOAD, seed) if a.first else [],
                           PARTY, os.path.join(WORK, "shots").replace("\\", "/"),
                           {"batch": {"mod": "cd", "preflight": "cd"},
                            "run": {"game": "ff5", "reqfile": "prkit_test.request"}},
