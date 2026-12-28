@@ -16,6 +16,9 @@ The audits, on every seed:
   snes      every event a trigger can start, on the original game in the emulator against the port's own event VM:
             flags, map, fights, rewards. Needs the mod's base ROMs (build/career-day/*.sfc: tools/cd_basedata.py
             assemble-website, and the legacy base); without them it says so and the other audits still run.
+  damage    every weapon, monster, spell, item and job command: the same fights on the seed's SNES ROM and on the plain
+            game's with the port's rows in it, both run by the game's own battle code (kit docs/rom-judge.md). Needs the
+            same ROMs, and the plain game's.
 
 A seed's port is the ROM-free one players get (cd_basedata.port_romfree). Needs the maintainer's files:
 pr/games/ff5/vanilla (the game's extracted data) and data/cd_base*.bin. Known findings: data/audit/baseline.json.
@@ -29,7 +32,7 @@ PR = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import kitpath  # noqa: E402  (the kit's tools: the repository's kit/ submodule)
 import cd_basedata  # noqa: E402
-from audit import compare, gate, lint, native, party_ff5, rewards, rooms, walker  # noqa: E402
+from audit import compare, ff5, gate, lint, native, party_ff5, rewards, rooms, walker  # noqa: E402
 from audit.model import Port, finding  # noqa: E402
 
 # The seed set: the website's defaults three times over (most players' seeds), each option the in-game screen offers
@@ -160,7 +163,8 @@ def _generator():
 
 PROFILE = gate.Profile(
     "career-day", __file__, PR, SEEDS, make, open_port,
-    audits={"lint": lint.run, "native": native_audit, "rooms": rooms.run, "rewards": rewards.run, "snes": snes},
+    audits={"lint": lint.run, "native": native_audit, "rooms": rooms.run, "rewards": rewards.run, "snes": snes,
+            "damage": ff5.damage(rom_image, vanilla_rom)},
     depends=[(kitpath.TOOLS, lambda f: f.endswith(".py")),
              (os.path.join(os.path.dirname(kitpath.TOOLS), "data"), lambda f: f.endswith(".json")),
              (HERE, lambda f: f.endswith(".py") and not f.startswith("cd_audit")),
