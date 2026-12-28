@@ -4,7 +4,8 @@
 port web-12345
 seed 12345
 
-# the WarpShard from the item menu, to the room of the stars (map 656)
+# the WarpShard from the item menu, to the room of the stars (map 656). Career Day refuses it in the crystal rooms, in
+# Karnak Castle, on the canal, in Ronka's outer rooms, on the fleet and in Fork Tower: those are left by their own ways.
 def shard
 do press menu
 do until field state Menu 15
@@ -24,8 +25,9 @@ c9,15 -> 205
 e17 side=below -> fight, key Bracelet
 c14,10 -> 208
 c15,12 -> 209
-use shard
-e9002 -> 1
+c13,18 -> 209      # the crystal
+c13,4 -> 202     # the pad beyond it: up to the shrine's own hall
+c18,21 -> 1
 
 leg mountain North Mountain: a boss (the other's place, 233 (15,13), answers in the third world only)
 ride
@@ -84,7 +86,7 @@ ride
 fly121,92
 land
 c121,91 -> 249
-e9003
+e9000 side=below  # Cid stands in the doorway until spoken to
 c12,7 -> 248
 c13,7 -> 247
 e8 -> 249, fight, key Steamship Key
@@ -100,6 +102,16 @@ c17,11 -> 251
 c15,17 -> 252
 c9,12 -> 253
 c14,6 -> 257
+e5 side=right     # the lift's lever: one floor further each time
+c5,9 -> 255
+c6,6 -> 257
+e5 side=right
+c5,9 -> 261
+c10,25 -> 257
+e5 side=right
+c5,9 -> 265
+c14,11 -> 257
+e5 side=right
 c5,9 -> 268
 c6,9 -> 269
 c5,4 -> 270
@@ -114,8 +126,9 @@ c16,6 -> 99
 c14,16 -> 98
 c17,6 -> 96
 c15,23 -> 95
-c23,35 -> fight
-c23,43 -> 1
+c23,34 side=above # the castle's gate opens
+c23,35 side=above -> fight
+c23,43 -> 1       # the crystal, and out of the castle before it blows up
 
 leg tycoon The Tycoon Meteorite: Falls Page
 ride
@@ -123,39 +136,47 @@ fly175,143
 land
 c175,142 -> 189
 c39,15 -> 190
-c11,5 -> 190
+e4
 c11,10 -> fight, key Falls Page
 c11,18 -> 189
-
-leg catapult The Catapult under Gohn: 2nd Tablet
-ride
-fly64,163
-land
-c64,162 -> 287
-c34,23 -> 288
-c9,5 -> 289
-c10,9 -> 290
-c12,2 -> 291
-c6,3 -> 292
-c10,4 -> 294
-c5,3 -> 295
-c22,13 -> 296
-c35,4 -> 250
-c33,10 -> fight, key 2nd Tablet
-
-leg gohn The Gohn Meteorite: Big Bridge Key
-ride
-fly62,161
-land
-c62,160 -> 307
-c13,8
-c12,7 -> 308
-c12,9 -> 309
-c15,9 -> fight, key Big Bridge Key
+use shard
+e9002 -> 1
 
 leg walse The Walse Meteorite: Shrine Page
 ride
 fly204,85
 land
 c204,84 -> 244
-c13,8 -> fight, key Shrine Page
+e5 -> fight, key Shrine Page
+c12,19 -> 1
+
+leg ronka The flying Ronka Ruins, by the airship's own climb: Hiryuu Call, Mirage Radar
+ride
+climb -> 299
+fly16,14
+a16,13 stand=16,14 face=up -> fight, key Hiryuu Call
+fly16,12 -> 633
+c8,17 -> 300
+c4,7 -> 301
+c18,17 -> 302
+c18,8 -> 304
+c29,11 -> 302
+c22,5 -> 304
+c25,12 -> 305
+e1 -> fight, key Mirage Radar
+c23,28 -> 304
+c10,14 -> 299
+ride
+fly16,27 -> 1
+
+leg canal Torna Canal, sailed into with the airship as a ship, and the ship graveyard
+fly170,92
+land
+fly163,92
+fly163,88
+fly169,88
+fly170,88 -> 210
+c58,34 -> 211
+c47,25 side=below -> fight
+use shard
+e9002 -> 1
