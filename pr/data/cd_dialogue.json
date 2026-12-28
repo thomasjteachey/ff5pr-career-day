@@ -2,7 +2,9 @@
  "_doc": [
   "Career Day's lines this port tells itself, by base (tools/cd_basedata.py LINES): {line id: our words} for a line it",
   "changed the meaning of but left mostly in RPGe's wording, which isn't shipped (748, 749: Odin with no time limit; 806,",
-  "808: Lenna in Galuf's place); {line id: another line's id} for one that says that vanilla line, in the PR's words."
+  "808: Lenna in Galuf's place); {line id: another line's id} for one that says that vanilla line, in the PR's words.",
+  "Not the lines Career Day points at another line's text (1241 and 2034 at 1242, 1868 at 262, 2006 at 2005: people who",
+  "tell one hint in two worlds): the kit finds them by their pointers, and they say the hint a seed writes there."
  ],
  "lines": {
   "legacy": {},
@@ -11,8 +13,7 @@
    "749": "Hah... Expect no quarter from me. You'd still try your luck?",
    "806": "Lenna: There, there. No harm done.",
    "808": "Lenna: Had enough already?",
-   "1148": "(BARTZ): Hey... Is this a Moogle Suit!?",
-   "2006": 2005
+   "1148": "(BARTZ): Hey... Is this a Moogle Suit!?"
   }
  }
 }
