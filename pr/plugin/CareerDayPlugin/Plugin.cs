@@ -94,6 +94,7 @@ namespace CareerDay
             for (int star = 2; star <= 10; star++)
                 PrKit.Events.RoomBackdrops.AddActor(harmony, 510, star, Path.Combine(backdrops, "snes_510_star.png"), 0.2f);
             CdComfort.Apply(harmony, Config);
+            CdMapPlaces.Apply(harmony);
             CdRoom.Init(Config, harmony);
             CdHarness.Register();
             var (py, script, err) = CdSeeds.Gen.Resolve();
