@@ -1226,6 +1226,10 @@ monster. The weapons were not: the seed with random weapons (`web-options-5002`)
   battle", `open_world.asm`). The port went by the party's real escapes, so the knife began at next to nothing and the blade got
   weaker with each escape. They count what the mod's code counts now (`cd_basedata.ESCAPES`; a test holds it against the
   base ROMs).
+- **The Life Staff and the Cursed Shield, in every seed.** FF V holds both and never gives them; Career Day does, on rows the port
+  adds. The staff's row had no attack routine (the only weapon of the game without one) and none of the spell or stats a seed
+  gave it, and the shield kept off what the Genji Shield does, which it was copied from. Both are the seed's own now
+  (`port_ff5.add_gear`, `armor_gifts`).
 - **Left:** the last battle's Exdeath (monster 14D) can dodge bows and whips one time in ten, and can't be scanned. The remaster's
   data has no word for either bit. It is the audit's one baseline entry.
 
