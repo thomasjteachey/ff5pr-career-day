@@ -66,6 +66,9 @@ PATCHES = {
     WEBSITE_BASE: ("careerday/chest-reward-types", "careerday/warpshard", "careerday/warp-flags"),
 }
 KNOWN_PATCHES = "port_ff5.known_patches("   # the recorded fact's key
+# How many escapes the Chicken Knife and the Brave Blade count in each base's battle code, whatever the party ran from
+# (open_world.asm, "max power in battle"; kit port_ff5.port_weapon_rules): code, which the shipped data leaves out
+ESCAPES = {LEGACY_BASE: {"chicken_knife": 127, "brave_blade": 0}, WEBSITE_BASE: {"chicken_knife": 255, "brave_blade": 0}}
 ROM = {LEGACY_BASE: "careerday_base.sfc", WEBSITE_BASE: "careerday_website_base.sfc"}
 WORK = os.path.join(PR, "build", "career-day-gen", "basedata")
 # generated seeds (the fixture seed 6477790 isn't one: their repo's ROM was assembled with other options, so its patch
@@ -85,12 +88,17 @@ OPTION_SEEDS = (
               "lenna_name=Reina", "cara_name=Kururu", "combat_rules=snes", "atb=pr", "spoiler_log=yes")),
 )
 
+# A seed that leaves the base's own tables and lines alone where the others write over them (no hints: the people who tell
+# them say what the base has them say), for the website profile's build and check, and the audit's set (web-plain).
+PLAIN_SEED = ("1003", ("trapped_chests=false", "tiering_config=false", "hints_flag=false", "place_all_rewards=false",
+                       "exp_mult=1"))
+
 
 def option_seeds(folder=None):
-    """OPTION_SEEDS made in build/ -> their patches"""
+    """OPTION_SEEDS and PLAIN_SEED made in build/ -> their patches"""
     import cd_seed
     out = []
-    for seed, options in OPTION_SEEDS:
+    for seed, options in (*OPTION_SEEDS, PLAIN_SEED):
         patch, spoiler, info = cd_seed.generate(seed, cd_seed.options_from(options))
         dest = os.path.join(folder or os.path.join(PR, "build", "option-seeds"), seed)
         out.append(cd_seed.write_seed(dest, patch, spoiler, info))
@@ -207,6 +215,7 @@ def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options
     p = PF.Port(mod, name, van, out=out, combat=ask["combat"], atb=ask["atb"],
                 declared=declared(cd_options.patches(options or {})), others=cd_room.others(room) if room else None)
     p.combat_settings = ask["settings"]
+    p.escapes = ESCAPES[profile]
     p.cleared_lines = tuple(cleared_dialogue)
     p.line_texts = line_texts(profile)
     cd_track.tell(p, options)

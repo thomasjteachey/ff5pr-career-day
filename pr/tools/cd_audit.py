@@ -16,6 +16,9 @@ The audits, on every seed:
   snes      every event a trigger can start, on the original game in the emulator against the port's own event VM:
             flags, map, fights, rewards. Needs the mod's base ROMs (build/career-day/*.sfc: tools/cd_basedata.py
             assemble-website, and the legacy base); without them it says so and the other audits still run.
+  damage    every weapon, monster, spell, item and job command: the same fights on the seed's SNES ROM and on the plain
+            game's with the port's rows in it, both run by the game's own battle code (kit docs/rom-judge.md). Needs the
+            same ROMs, and the plain game's.
 
 A seed's port is the ROM-free one players get (cd_basedata.port_romfree). Needs the maintainer's files:
 pr/games/ff5/vanilla (the game's extracted data) and data/cd_base*.bin. Known findings: data/audit/baseline.json.
@@ -29,7 +32,7 @@ PR = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import kitpath  # noqa: E402  (the kit's tools: the repository's kit/ submodule)
 import cd_basedata  # noqa: E402
-from audit import compare, gate, lint, native, party_ff5, rewards, rooms, walker  # noqa: E402
+from audit import compare, ff5, gate, lint, native, party_ff5, rewards, rooms, walker  # noqa: E402
 from audit.model import Port, finding  # noqa: E402
 
 # The seed set: the website's defaults three times over (most players' seeds), each option the in-game screen offers
@@ -44,8 +47,7 @@ SEEDS = [
     {"name": "web-bosses", "seed": "1002", "set": ["progressive_bosses=true", "remove_ned=true",
                                                    "portal_boss=Tetsudono", "enforce_all_jobs=true",
                                                    "boss_exp_percent=250"]},
-    {"name": "web-plain", "seed": "1003", "set": ["trapped_chests=false", "tiering_config=false", "hints_flag=false",
-                                                  "place_all_rewards=false", "exp_mult=1"]},
+    {"name": "web-plain", "seed": cd_basedata.PLAIN_SEED[0], "set": list(cd_basedata.PLAIN_SEED[1])},
     # the options that make the porter read or do something else (cd_basedata.OPTION_SEEDS), but progressive rewards:
     # the ROM played here is the website's default base, whose code gives a chain's number as it stands. The legacy
     # base has the chains in its code, so its seeds compare them.
@@ -153,6 +155,17 @@ def native_audit(port):
     return out
 
 
+_judge = ff5.damage(rom_image, vanilla_rom)
+
+
+def damage(port):
+    """Every attack judged by the ROM (kit tools/audit/ff5.py), with FF V's tables and names found by the asset table the
+    mod ships: a checkout of the train's has no disassembly."""
+    import snes_rip
+    snes_rip.set_assets("ff5", cd_basedata._data_paths(port.info["base"])[1])
+    return _judge(port)
+
+
 def _generator():
     import cd_seed
     return cd_seed.GENERATOR
@@ -160,7 +173,8 @@ def _generator():
 
 PROFILE = gate.Profile(
     "career-day", __file__, PR, SEEDS, make, open_port,
-    audits={"lint": lint.run, "native": native_audit, "rooms": rooms.run, "rewards": rewards.run, "snes": snes},
+    audits={"lint": lint.run, "native": native_audit, "rooms": rooms.run, "rewards": rewards.run, "snes": snes,
+            "damage": damage},
     depends=[(kitpath.TOOLS, lambda f: f.endswith(".py")),
              (os.path.join(os.path.dirname(kitpath.TOOLS), "data"), lambda f: f.endswith(".json")),
              (HERE, lambda f: f.endswith(".py") and not f.startswith("cd_audit")),

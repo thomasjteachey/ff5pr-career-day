@@ -95,6 +95,15 @@ class CdBasePatches(unittest.TestCase):
                 continue            # ROM-derived, git-ignored: only on the maintainer's machine
             cd_basedata.verify(profile)         # and that it holds none of RPGe's wording
 
+    def test_escapes_are_the_ones_the_bases_count(self):
+        """cd_basedata.ESCAPES repeats code the shipped data leaves out: what each base ROM's battle code counts."""
+        import cd_basedata
+        import ff5snes as F5
+        for profile, escapes in cd_basedata.ESCAPES.items():
+            path = cd_basedata._rom_path(profile)
+            if os.path.isfile(path):            # (the maintainer's machine)
+                self.assertEqual(F5.escapes_counted(Path(path).read_bytes()), escapes, profile)
+
 
 class CdRiftTablets(unittest.TestCase):
     """Event command EF (RiftTabletConditional): as many tablets as the map asks for set flags 360 and 361, fewer 361
@@ -162,6 +171,34 @@ class CdDialogue(unittest.TestCase):
                     self.assertIn(t, keys, f"line {i} says line {t}, which has no PR text")
                 else:
                     self.assertLess(W.share(t, index), W.COPIED, f"{profile} line {i}: {t}")
+
+    def test_lines_pointed_at_another(self):
+        """The website base points five lines' text elsewhere: at words of its own, or at another line's, where a seed
+        writes a hint that people in two worlds tell. Every such line is known without vanilla's text, and none is
+        settled by hand: that would hide the hint (line 2006 until 2026-12-28)."""
+        import cd_basedata
+        import ff5_basedata
+        import ff5_line_map as LM
+        import snes_basedata as BD
+        import snes_line_map as SL
+        import snes_rip as R
+        want = {cd_seed.WEBSITE_BASE: {1241: 1242, 1868: 262, 2006: 2005, 2034: 1242}, cd_seed.LEGACY_BASE: {}}
+        for profile in cd_basedata.DATA:
+            path, assets = cd_basedata._data_paths(profile)
+            if not os.path.isfile(path):
+                continue            # ROM-derived, git-ignored: only on the maintainer's machine
+            images = BD.load(path)[0]
+            R.set_assets("ff5", assets)
+            ff5_basedata.reset()
+            try:
+                van, mod, texts = LM.starts(images["vanilla"]), LM.starts(images["mod"]), LM.texts(images["mod"])
+            finally:
+                R.set_assets("ff5", None)
+                ff5_basedata.reset()
+            pointed = SL.pointed(mod, van)
+            self.assertEqual(pointed, want[profile])
+            self.assertEqual([i for i in mod if mod[i] != van[i] and not texts[i] and i not in pointed], [], profile)
+            self.assertFalse(set(pointed) & {int(i) for i in cd_basedata.line_texts(profile)}, profile)
 
     def test_a_base_drops_a_renamed_line(self):
         """RPGe's sentence with a name changed isn't Career Day's line; a line it wrote is."""

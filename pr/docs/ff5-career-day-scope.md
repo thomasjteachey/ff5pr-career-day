@@ -37,7 +37,25 @@ A local read-only clone is at `mods/career-day/source` (git-ignored). Nothing fr
 Career Day is event-heavy, but its events are the SNES game's own event bytecode, which the kit's event
 VM runs once it has an FF V dialect. It adds almost no new maps.
 
-## Decision: the PR's combat (user, 2026-12-11)
+## Decision: both kinds of battle, behind a switch (user, 2026-12-28)
+
+"no these aren't out of scope, they're in scope with a toggle (similar to WC)", about the battle engine and the monster
+AI. This replaces the part of the 2026-12-11 decision below that left them out. Career Day gets both sides of its "Battle
+rules" option, as Worlds Collide has (its Combat Rules: SNES or Pixel Remaster):
+
+- **PR:** what 0.1.20 plays, unchanged: Career Day's data on the Pixel Remaster's own battles and monster AI.
+- **SNES:** FF V's own battle rules, and the ROM's monster scripts with what the seed and Career Day change in them.
+
+What is there: the option itself (`cd_options.py` `combat_rules`, written to the seed's `combat.json`), the kit's switch
+(`CombatRules`, below), the SNES ATB (an option of its own, on by default), the rules for single weapons
+(`WeaponRules`), and the ROM judge, which runs the ROM's own battle code to compare with. What is missing: an FF V dialect for the
+kit's monster AI host (FF IV's is `PrKit/Ff4/SnesAiFf4.cs`), and the SNES rules the Pixel Remaster changed ("Players' notes on
+PR combat" below is a first list). Until those exist the option's two sides play the same. Its default is PR; Worlds Collide's is
+SNES. Whether Career Day's changes once the SNES side works isn't decided.
+
+The estimate has counted the two areas (12 + 8 of 100) as 0 in its total all along, so the total stands.
+
+## Decision: the PR's combat (user, 2026-12-11; its scope replaced 2026-12-28, above)
 
 "I want to use the PRs combat more or less for this port." Career Day's battles run on the Pixel
 Remaster's own battle system, with Career Day's data on it: monster stats, steals and drops, formations
@@ -51,8 +69,8 @@ PR's own AI. "More or less" leaves room for exceptions, decided case by case, li
 - The randomized weapon system's new weapon features: placed on PR weapon columns where the PR has an
   equivalent (`trigger_ability_id`, element, status), otherwise dropped.
 
-So the estimate's battle-engine and AI weights (12 + 8 of 100) leave the scope, and the event dialect
-is the remaining big step.
+So the estimate's battle-engine and AI weights (12 + 8 of 100) left the scope until 2026-12-28, and the event dialect
+was the remaining big step.
 
 ### Players' notes on PR combat (Career Day Discord, 2026-12-11)
 
@@ -129,7 +147,8 @@ plugin's defaults, with none of its options:
     gives, so it is untested.
 - **Not yet:**
   - FF IV: Original ATB says its formula targets FF IV too, untested there, and FF IV's Agility ranges differ.
-  - Whether Career Day moves the Masamune's first-turn property to another weapon. The kit uses the PR's item 66.
+  - A weapon other than the Masamune with its first-turn property. The kit uses the PR's item. No audited seed has one; the
+    `damage` audit lists it if one comes (2026-12-27: a seed whose Masamune is another weapon no longer goes first).
 
 ### The combat-rules flag (user, 2026-12-11)
 
@@ -148,7 +167,7 @@ so a choice made after start-up holds from the next turn. Who decides, first mat
 
 Harness: `combat [status|snes|pr|port]`; the AI and engine hosts log `[combat] ...` when they start.
 For Career Day the SNES side has nothing to host until an FF V AI and engine dialect exist, so the flag
-on SNES plays the same as PR for now; building those dialects puts the 12 + 8 back in scope.
+on SNES plays the same as PR for now. Building them is in scope since 2026-12-28 (the first decision above).
 
 ### Legible weapon names (user, 2026-12-11)
 
@@ -240,7 +259,7 @@ the Hydra, power 5 never landed: no cast either time). A vanilla proc weapon (24
 | **2026-12-27: 0.1.20** (not measured again; what changed since the row above: the magic shops' own prices are read, Four Job Mode's menu lock is in, nine step triggers that started nothing now do, among them the Fork Tower's clock, scenes that end aboard a vehicle leave the party on it, party changes as the SNES makes them; Track's In Reach and Hints pages, run tools and Archipelago are extras outside the scope) | ~73% or a little more |
 | + FF V data reader and idmap (jobs, abilities, items, monsters, shops, names; reuses `snes_rip`, `snes_patch`, `snes_font`, `snes_pr_map`) | ~30–40% |
 | + FF V event dialect (the about 170 rewritten events, locks, warps) on the VM | ~55–65% |
-| ~~+ FF V battle-engine and AI dialects~~: out of scope, the port uses the PR's combat (user, 2026-12-11) | — |
+| + FF V battle-engine and AI dialects, the SNES side of the "Battle rules" option: in scope since 2026-12-28 (user), 12 + 8 of the 100, not started | — |
 | Ceiling: menu hooks and QoL menus the PR lacks stay hand-built | ~80–85% |
 
 ## Beta checklist (M5, 2026-12-13; CD ~45% -> ~51%, ~56% -> ~62% of the PR-combat scope; 16 of 16 items done, v0.1.2 out; v0.1.3 Track menu)
@@ -399,6 +418,7 @@ byte, `careerday_base.sfc` has none).
 | **Jobs and Abilities from the start** (the SNES menu, $C2/B2A0: open once any job but Freelancer is released, which the seed's first job does) | Kit `Ff5/JobMenu`. The remaster waits for a flag only its own Wind Crystal scene sets, so until 2026-12-25 both rows stayed grey for the whole game |
 | **HP colour** (`ff5_hp_color`: battle HP grey at 0, yellow at 1/8 or less) | Not in Career Day: its author left the patch out (commented out in `server.py` and `all_patches.asm`; no base has its bytes) |
 | **World map speed** (C0CBBE, C0106E): B runs at twice the walk; vehicles go twice their old speed, and B slows them to a quarter of that (the airship to an eighth) | Kit `WorldTravel` with Career Day's numbers in `CdComfort`, on top of the remaster's own speeds; config `[Travel] WorldMapSpeeds`. The remaster ignores the dash button there |
+| No names on the SNES's map | Ours (the user, 2026-12-28): the remaster's world maps name every place from the start, not after the first visit or, for the ships, a part of the story. Kit `MapPlaces` (no story flag set) also gives world 3 its own map: the remaster picks it by story flags a seed never sets, so it showed world 2's; `CdMapPlaces` leaves out the five points a seed has no way to: the Fire-Powered Ship at Crescent (twice), the Deserted Island and world 3's Guardian Tree (twice). Harness `mapplaces`, batch `cd-known-places` |
 | **Town and dungeon speed** (C0123E): everyone runs with B | The remaster's own: the dash button, or Default Speed |
 | **Encounter switch** (C0CAB2), **walk speeds hidden in the config** (C2FBE9), **L+R+Select ends a battle** (C116E6) | The remaster's own switch; no such list there; combat stays the remaster's |
 
@@ -523,7 +543,7 @@ base plus the patch gives the seed ROM byte for byte, and it ports. Where the se
 | 661 | Dialogue (`dlg_en`): hints, reward lines | Text step |
 | 405 | Chests (`treasure_prop`) | Read (2026-12-11): with the row above, 1,586 bytes (45%) |
 | 108 | Event battles (`event_battle_grp`: which boss an event starts) | Events |
-| 162 | Monster AI scripts | Out of scope while combat is the PR's |
+| 162 | Monster AI scripts | Not read yet: for the SNES side of "Battle rules" (in scope since 2026-12-28) |
 | 1,007 | Career Day's own tables (`$C0` 222: the reward slots; `$F0`/`$F8` 773: option-dependent code, since their seed ROM was built with other options than the prebuilt base, and hint text) | Reward slots read (2026-12-11, "Rewards" below) |
 
 For the in-menu generator the base's data is ported once per option set that changes it (the flags mostly
@@ -704,6 +724,13 @@ the lines the mod wrote carry text.
   (`snes_line_map.reworded`), one that says another vanilla line gets that line's keys (`moved`), and one whose text
   another line ran over isn't the mod's. The mod's changed lines outside the VM-owned maps go on the PR's story keys of
   their vanilla lines.
+- **Lines pointed at another's text (2026-12-28).** Career Day points four lines at the text of another, where a seed with
+  hints writes one that people in two worlds tell: 1241 (Kelgar) and 2034 (the man outside his house) at 1242, 1868 (Zokk)
+  at 262, 2006 (the wizard in Mua) at 2005. The game reads the text by those pointers (C0/2D48, table E0/13F0), so the port
+  gives such a line what the other one says (`snes_line_map.pointed`, `follow`): the hint, or the vanilla line's PR keys. It
+  needs no text. Before, a seed without hints made in the game (no ROM) kept the old line of the first three: the text there
+  is vanilla's, which the base data carries empty, and an empty line read as unchanged. 2006 was settled by hand, which hid
+  the wizard's hint in World 3 in every seed with hints. `cd_basedata.py check` now has a seed without hints (`PLAIN_SEED`).
 - **RPGe's wording isn't shipped**: lines Career Day gave a new meaning but left mostly in RPGe's words are told in ours
   (`data/cd_dialogue.json`); the base data files are zeroed of them and of the ends of longer lines under shorter ones
   (`cd_basedata.not_ours`, `snes_basedata.zero_shared`). The kit's `data/ff5_wording.bin` holds hashes of RPGe's word
@@ -1204,6 +1231,33 @@ result: `docs/event-fights.md`. What it found:
   nothing on the SNES. The remaster never filled them in and left the flags of Castle Tycoon's first two chests on them, so
   the port gave them those chests' rewards a second time, and a monster-in-a-box among them never came back from its fight. Nobody
   can open them now (kit `pr_chests.dummies`).
+
+### Every attack against the ROM's own battle code (2026-12-27)
+
+`python -B tools/cd_audit.py run --audit damage` runs the SNES battle code on the seed's ROM and on the plain game's ROM with the
+port's rows in it, and compares every weapon, piece of armor, monster, spell, item and job command (kit `docs/rom-judge.md`).
+It reads no table a person wrote. The spells, monsters, armor, items and commands were all right already but for two bits of one
+monster. The weapons were not: the seed with random weapons (`web-options-5002`) had 94 differences.
+
+- **A random weapon was still partly the old one.** The port gave it its power, its hit rate and its spell. It kept the old
+  weapon's stats, elements, elements made stronger, critical hits, the spell it casts when used as an item (and whether it
+  breaks), the job command that comes in place of a blow, the creatures it is made against, and whether Magic Sword goes
+  on it. All of these come from the seed now (`port_ff5.port_weapon_effects`, `port_weapon_numbers`).
+- **Weapons made against toads or "heavy" monsters.** The remaster has no such kinds of monster. A seed with such a weapon gets
+  them (`port_new_kinds`).
+- **Six weapons the remaster treats by name.** Double Lance strikes twice, the Masamune goes first, the Wonder Rod casts one spell
+  after another, and the Guardian, the Hardened Dagger and the Defender block blows, whatever the data says. Where a seed made
+  another weapon of one, that is gone now (kit `PrKit/Ff5/WeaponRules.cs`, `combat.json` `weapon_rules`).
+- **The Chicken Knife and the Brave Blade, in every seed.** Career Day gives both their full power from the start ("max power in
+  battle", `open_world.asm`). The port went by the party's real escapes, so the knife began at next to nothing and the blade got
+  weaker with each escape. They count what the mod's code counts now (`cd_basedata.ESCAPES`; a test holds it against the
+  base ROMs).
+- **The Life Staff and the Cursed Shield, in every seed.** FF V holds both and never gives them; Career Day does, on rows the port
+  adds. The staff's row had no attack routine (the only weapon of the game without one) and none of the spell or stats a seed
+  gave it, and the shield kept off what the Genji Shield does, which it was copied from. Both are the seed's own now
+  (`port_ff5.add_gear`, `armor_gifts`).
+- **Left:** the last battle's Exdeath (monster 14D) can dodge bows and whips one time in ten, and can't be scanned. The remaster's
+  data has no word for either bit. It is the audit's one baseline entry.
 
 ## Goal: seeds made in the game's menu, the Worlds Collide way (user, 2026-12-10)
 
