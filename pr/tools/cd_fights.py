@@ -27,9 +27,10 @@ sys.path.insert(0, HERE)
 import cd_audit  # noqa: E402  (kitpath: the kit's tools)
 from audit import ff5, fights, gate  # noqa: E402
 
-# FF V content ids: 93 Ragnarok, 239 Crystal Armor, 203 Ribbon
+# FF V content ids: 93 Ragnarok, 239 Crystal Armor, 203 Ribbon, 252 Hermes' Sandals.
+# Keep pace with SomberMage's healing on the third form without changing the battle.
 PARTY = ["fixture join 2 3 4", "fixture job party 1", "fixture level party 99", "fixture give 93 4 239 4 203 4",
-         "fixture optimize party", "fixture heal"]
+         "fixture optimize party", "fixture give 252 4", *(f"equip c{i} 252 5" for i in range(1, 5)), "fixture heal"]
 WEAK = ["fixture join 2 3 4", "fixture level party 1", "fixture heal"]
 # Ramuh: his statue asks twice (event 166), and the fight begins under the party that said yes (event 681)
 AFTER = {681: (166, (0, 0))}
