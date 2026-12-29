@@ -37,9 +37,9 @@ A local read-only clone is at `mods/career-day/source` (git-ignored). Nothing fr
 Career Day is event-heavy, but its events are the SNES game's own event bytecode, which the kit's event
 VM runs once it has an FF V dialect. It adds almost no new maps.
 
-## Story playthrough and port version 17
+## Story playthrough and port version 18
 
-New seeds use SNES battle rules by default. Regenerate older seeds to pick up the changes to story objects, gates, doors, switches and world maps. The battle option saved with an older seed still applies when that seed is ported again.
+New seeds use SNES battle rules by default. Regenerate older seeds to pick up the changes to story objects, gates, doors, switches, world maps and the sunken Walse countdown. The battle option saved with an older seed still applies when that seed is ported again.
 
 Before packaging, rebuild both base files with the current porter. The bundle rejects bases that lack the Fight or passive skill records. Run the ROM comparisons for both profiles and the bundle check. A matching seed patch alone missed incomplete monster scripts and battle data in older base files.
 
@@ -52,6 +52,14 @@ The same save went back to World 1. The Sandworm trigger now accepts a northboun
 The party took the right vine in the Tower of Walse and crossed the Big Bridge. The empty chest in Castle Exdeath brought out Gilgamesh. Defeating Exdeath opened World 3. The party cleared the Pyramid, the Island Shrine and both sides of Fork Tower. Reentering World 3 through the warp room after receiving the Submarine Key enabled the dive. After the submarine entered the cave, the party reached Istory Falls on foot.
 
 After Istory Falls and the sunken Tower of Walse, the party had 50 of 110 tracked rewards outside ordinary chests and 20 of 21 key items. That save crossed all four tablet gates in the Rift, freed the prisoner, beat Necrophobe and reached Exdeath through all five portals. The last field save still had the same rewards. The remaining key item, the Moogle Suit, is optional on this route.
+
+The continuing save defeated Neo Exdeath and returned to the title after the credits. That test used the harness to answer the two final prompts. The route now answers them at normal speed, declines writing completed-game data and confirms the return to the title. It also tests Game Over and Load at Walse. The loss fixture sets the party to 1 HP after the battle starts because the entry event can heal the party.
+
+A longer run uncovered a countdown left running after the party used the WarpShard to leave sunken Walse. It expired in the Rift and reloaded a save from before the fourth tablet gate. In port 18, the eight timer flag clears in the WarpShard event stop the remaster and kit timers as well. A fresh SNES run of seed 12345 collected the Third Tablet, left the tower, crossed the fourth gate and kept its progress beyond the old timeout. It beat Necrophobe, crossed the five portals, defeated Neo Exdeath and returned through the credits to the title without manual input. All 524 route stops passed. The final field save had 50 rewards and 20 key items. The route covers the progression needed for this seed.
+
+All 99 isolated SNES fights on this seed passed, covering 75 events, 22 monster chests and two formations. The separate battle tests checked 17 monster script cases, seven scripted endings and six cases that switch between SNES and remaster rules. These totals overlap the story and do not count toward the 110 tracked rewards.
+
+The fresh run used the port 18 build before the final title-screen timer change. Changing seeds in one launch could leave the previous time, jobs and battle count under the new seed name until the player left the title. The kit now switches the clock and summary when the active seed changes at the title.
 
 The desktop tests use an independent copy of the Fork Tower save. A title reload in Istory Falls kept the right room and the WarpShard worked. The tablet gates refused entry with too few tablets. After defeating Necrophobe and seeing Gilgamesh, the party could walk on. A separate test crossed all the portals to the final room. They confirmed that the party can fly into the Void above Tycoon, land on the deck and enter the Rift. Other tests start inside a dungeon. Those establish individual interactions only.
 

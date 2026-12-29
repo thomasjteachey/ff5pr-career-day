@@ -70,9 +70,14 @@ c8,11 -> 69
 # first a lost fight: the party at 1 HP, its commands left alone; the Game Over menu's Load, then the same boss again
 do keepalive off
 do fights on
-do fixture hurt party 1 0
 do fights case fall
 do snesev play fall e4 secs=240
+# The event can restore field HP. Set up the loss on the four battle units instead.
+do until battle phase Play 90 every 0.5
+do unithp p0 1 0
+do unithp p1 1 0
+do unithp p2 1 0
+do unithp p3 1 0
 do until game over menu: [A-Z] 300 check fights menu every 1
 do sleep 8
 do until game over menu: none 90 check fights menu load every 1
@@ -234,7 +239,7 @@ fly163,92
 fly163,88
 fly169,88
 fly170,88 -> 210
-c58,34 -> 211
+c58,34 -> 211, fight
 e109 side=below -> fight      # the first stone: the boss stands in the way over
 c47,10 -> 1
 
@@ -656,11 +661,15 @@ do until scene battle;.*players \[Butz [^,]*\]; enemies \[monster 514 1800 every
 do sleep 40
 do press action
 do until script sc_e_0162_54 60 every 1
+# At normal speed decline the completed-game save, then confirm the return to the title.
+do turbo off
 do sleep 6
-do press cancel
-do sleep 3
-do press left
+do press right 6
+do sleep 1
+do press action
 do sleep 2
+do press left 6
+do sleep 1
 do press action
 do until title window \( 420 every 1
 do sleep 3

@@ -9,6 +9,16 @@ import cd_story as cd  # noqa: E402
 
 
 class StoryTest(unittest.TestCase):
+    def test_loss_is_prepared_in_battle_before_the_game_over_load(self):
+        route = cd.story.Route.read(cd.ROUTE)
+        doc = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="water")
+        steps = doc["runs"][0]["requests"][1]["steps"]
+        i = steps.index("snesev play fall e4 secs=240")
+        self.assertEqual(steps[i + 1], "until battle phase Play 90 every 0.5")
+        self.assertEqual(steps[i + 2:i + 6], [f"unithp p{n} 1 0" for n in range(4)])
+        self.assertIn("check fights menu every", steps[i + 6])
+        self.assertIn("check fights menu load", steps[i + 8])
+
     def test_title_loads_the_last_field_save_but_never_saves_over_it(self):
         route = cd.story.Route.read(cd.ROUTE)
         doc = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="void")
@@ -19,6 +29,9 @@ class StoryTest(unittest.TestCase):
         win = next(i for i, step in enumerate(title["steps"]) if "end judgment Win" in step)
         self.assertEqual(title["steps"][win + 1:win + 3], ["fights on", "turbo 10"])
         self.assertNotIn("fights on auto", title["steps"][win + 1:])
+        prompt = title["steps"].index("until script sc_e_0162_54 60 every 1")
+        self.assertEqual([s for s in title["steps"][prompt + 1:] if s.startswith(("press ", "turbo "))],
+                         ["turbo off", "press right 6", "press action", "press left 6", "press action"])
         restart = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="title")
         self.assertEqual(restart["runs"][0]["requests"][0]["steps"][0],
                          "load " + str(route.slot(route.leg("void"))))
