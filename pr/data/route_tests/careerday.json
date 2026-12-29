@@ -14,6 +14,12 @@
  "start_pass": ["field state Player", "items: 1 item events; content \\d+ \\(SNES item 238\\)", "cdbgm: 2\\b",
                 "\\\"position\\\":\\{\\\"x\\\":185\\.0,\\\"y\\\":134\\.0,[^}]*\\},\\\"direction\\\":\\d+,\\\"id\\\":6,\\\"mapId\\\":1"],
  "legs": [
+  {"id": "tycoon-gate", "about": "The guard calls the gate event. The native portcullis rises and the party walks through its center.",
+   "do": ["warp 70 1", "until scene field; map 70;.*field state Player 60", "sleep 2", "snesev place 32 41", "snesev talk e101",
+          "until room change: sc_map_20050_gate_2 20 check logfile every 0.5", "sleep 2", "snesev bit 105",
+          "until p@32,3[6789] 12 check snesev positions every 0.25 repeat hold up 8"],
+   "map": 70, "snes_map": 72, "pass": ["talk e101: routed", "bit 105 1", "snesev positions: positions .*p@32,3[6789]"],
+   "fail": "Exception|\\[Error|missing primitive: tiles|sc_e_0037"},
   {"id": "warp-area", "about": "the WarpShard (owned from the start) used from the field: Career Day's warp event on the VM takes the party to the warp area", "do": "useitem", "map": 656, "snes_map": 510},
   {"id": "world-1", "about": "the World 1 star loads the destination at (184,133) (website base; the progressive base's star landed at 145,115)", "from": "warp-area", "do": ["snesev talk e9002", "until warp: SNES map 0 -> PR map 1 point 22\\b 90 check logfile", "until p@184,133\\b 90 check snesev positions"], "answer": [0], "map": 1},
   {"id": "world-2", "about": "the warp area's world 2 star", "from": "warp-area", "do": "talk e9003", "answer": [0], "map": 12},
