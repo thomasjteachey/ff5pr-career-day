@@ -330,12 +330,21 @@ def base_wording(profile):
         R.set_assets("ff5", before)
 
 
+def missing_battle_data(regions):
+    """Older sparse bases read omitted records as zeros. Check the Fight command and passive skills before packaging."""
+    import ff5_battle as battle
+    start, _, size = battle.COMMAND_RECORDS
+    skills, count, width = battle.SKILLS
+    required = [("Fight", start + battle.FIGHT * size, size), ("passive skills", skills, count * width)]
+    return [name for name, pos, length in required
+            if not any(offset <= pos and pos + length <= offset + len(data) for offset, data in regions)]
+
+
 def verify(profile):
-    """Refuse a shipped base data file whose recorded known patches lack the profile's (missing_patches), or that
-    carries lines in RPGe's words (built before they were zeroed)."""
+    """Refuse a base that lacks required patches or battle data, or still carries RPGe's wording."""
     path, _ = _data_paths(profile)
-    _, facts = BD.load(path, sparse=True)
-    missing = missing_patches(facts, profile)
+    images, facts = BD.load(path, sparse=True)
+    missing = missing_patches(facts, profile) + missing_battle_data(images["mod"][1])
     if missing:
         raise SystemExit(f"cd_basedata: data/{os.path.basename(path)} lacks {', '.join(missing)}: rebuild it with "
                          f"tools/cd_basedata.py build --profile {profile}")
