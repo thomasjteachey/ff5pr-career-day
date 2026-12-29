@@ -1220,7 +1220,8 @@ result: `docs/event-fights.md`. What it found:
   bosses (Omega, Shinryu, Exdeath, the portal boss) also have elements, immunities, a kind and starting statuses of their own.
 - **Later forms.** The remaster keeps a row of its own for each later stage of a boss (Necrophobe, Tonberry, Metamorph,
   Zephyrus). They kept vanilla's HP, EXP and drops, so a seed's Necrophobe grew back to 44,044 HP and gave no EXP.
-- **The portal boss** (event 1468) is drawn as another monster by seed (Cherie, Iron Giant; three different ones in a trio).
+- **The portal boss** (event 1468) uses monster 381's current name in the timer, tracker and practice list. The original message key is shared with Liquid Flame and no longer identifies the portal boss after the port splits the names.
+  It is drawn as another monster by seed (Cherie, Iron Giant, or three different ones in a trio).
   The port showed the three bosses whose rows it took. Its own colors aren't ported: the forms look alike.
 - **Backgrounds.** A shuffled boss brought the background of its own home along: in a seed, more than half of the event fights were
   fought in front of another place. On the SNES the event or the map names it (`$1124`, byte 24 of a map's properties), so

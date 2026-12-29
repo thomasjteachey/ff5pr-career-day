@@ -23,7 +23,7 @@ namespace CareerDay
     //   jobs        for the summary and the tracker only
     static class CdRun
     {
-        sealed class Boss { public int Party, Number; public string Name; public string[] Keys; }
+        sealed class Boss { public int Party, Number, Monster; public string Name; public string[] Keys; }
         sealed class Place { public int Map, Point; public string Name, Key; }
 
         static readonly List<Boss> bosses = new List<Boss>();
@@ -212,7 +212,9 @@ namespace CareerDay
 
         static string NameOf(Boss b)
         {
-            var name = b.Keys.Length == 0 ? b.Name : string.Join(" & ", b.Keys.Select(k => PortTrack.Text(k, "")));
+            // The port can give a renamed monster its own key when it shared one with another boss.
+            var name = b.Monster > 0 ? PortTrack.Text(Master.Get<Last.Data.Master.Monster>(b.Monster)?.MesIdName, b.Name)
+                : b.Keys.Length == 0 ? b.Name : string.Join(" & ", b.Keys.Select(k => PortTrack.Text(k, "")));
             if (name == "" || name.StartsWith(" & ") || name.EndsWith(" & ")) name = b.Name;
             return b.Number > 0 ? $"{name} {b.Number}" : name;
         }
@@ -326,6 +328,7 @@ namespace CareerDay
                 {
                     Party = b.GetProperty("party").GetInt32(), Name = b.GetProperty("name").GetString(),
                     Number = b.TryGetProperty("n", out var n) ? n.GetInt32() : 0,
+                    Monster = b.TryGetProperty("monster", out var m) ? m.GetInt32() : 0,
                     Keys = b.TryGetProperty("key", out var k) ? k.GetString().Split(',') : Array.Empty<string>(),
                 };
                 bosses.Add(boss);
