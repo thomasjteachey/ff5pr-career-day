@@ -821,6 +821,21 @@ field).
   router picks 169 (8 of its objects on the field, none of the others'), and NPC 62 routed there says line 659 as the
   PR's `N110_C00_273_02_01` ("Some books in the basement...").
 
+#### Gates opened by more than one trigger (2026-12-29)
+
+At Castle Tycoon the guard (entity 101) calls event 686 through 496. Only the three floor triggers
+named the remaster's gate script. The guard used to set temporary bit 105 hex and play the sound
+while the bars stayed down. The kit now resolves the script from the active calls at the tile write.
+The existing port 18 tables suffice. Leave the castle and return to clear the temporary bit if an
+old build already ran the event. The route test talks to the guard and walks north through the gate.
+
+The 11 audit seeds contained 482–487 distinct reachable tile commands each. I compared triggers
+and their callees with room scripts and collision objects. Other routes to the same script include
+Surgate Castle (including the library) and the Island Shrine entrance. A shared routine alone does
+not prove a blocked path. Some steps already use the right object and many tile writes only animate
+a scene. When several different scripts match, the original object still decides. Commands without
+a matching remaster script or explicit translation still need individual review.
+
 #### Rooms by their doors, warps on their cell (2026-12-24)
 
 Tiles alone give a room to the wrong one of the maps that share a layout, and about 110 warps landed on the room's
