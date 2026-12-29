@@ -3,6 +3,7 @@
 # Which fight stands where, and what each reward is, come from this seed's spoiler: another seed needs another route.
 port web-12345
 seed 12345
+barriers end.14
 
 # the WarpShard from the item menu, to the room of the stars (map 656). Career Day refuses it in the crystal rooms, in
 # Karnak Castle, on the canal, in Ronka's outer rooms, on the fleet and in Fork Tower: those are left by their own ways.
@@ -12,75 +13,6 @@ do until field state Menu 15
 do sleep 1
 do snesev useitem
 free -> 656, loose
-
-# Teleport out of a dungeon, from the Magic menu: member 1 learns it and changes jobs for it (the game's own job change),
-# then is a Freelancer in the best gear again
-def teleport
-do fixture give 418 1
-do fixture job 1 16 999
-do fixture job 1 6
-do fixture heal
-do press menu
-do sleep 2
-do press down
-do sleep 0.5
-do press down
-do sleep 0.5
-do press down
-do sleep 0.5
-do press action
-do sleep 1
-do press action
-do sleep 1.4
-do press right
-do sleep 0.5
-do press right
-do sleep 0.5
-do press action
-do sleep 1.2
-do press left
-do sleep 0.5
-do press action
-do sleep 1.6
-do press action
-do sleep 1.5
-do press menu
-do sleep 1.5
-do press action
-do sleep 1
-do press menu
-do sleep 2
-do until field state Player 12 check state every 0.5
-do fixture heal
-do press menu
-do sleep 2
-do press down
-do sleep 0.5
-do press action
-do sleep 0.9
-do press action
-do sleep 1.3
-do press down
-do sleep 0.5
-do press down
-do sleep 0.5
-do press action
-do sleep 1.3
-do press down
-do sleep 0.5
-do press down
-do sleep 0.5
-do press right
-do sleep 0.5
-do press right
-do sleep 0.5
-do press action
-do sleep 6
-
-def freelancer
-do fixture job 1 1
-do fixture optimize party
-do fixture heal
 
 # saved, out to the title by the four shoulder buttons, and that save loaded there
 def reload
@@ -318,14 +250,31 @@ c172,165
 ride
 fly178,163
 land -> 347
-e34 -> fight, key SandWormBait
+# Rest below deck to start the attack, then talk to Xezat before fighting the boss.
+c17,23 -> 349
+c11,6 -> 350
+c14,5 -> 351
+c5,13 side=below answer 0 -> bit +6C
+c5,15 -> 350
+c9,2 -> 349
+c10,16 -> 347
+e39 -> bit +507
+e9005 -> fight
+e9006 -> fight
+e9007 -> fight
+e9001 -> fight, key SandWormBait
 e9000 -> 12
 
 leg moogle The Moogle Forest and the waterway: 4th Tablet
+# The Hiryuu cannot cross the mountains. Return to the airship on the shore.
 ride
-fly180,81
+fly172,165
 land
-c180,80 -> 324
+c171,165
+ride -> song 33
+fly179,80
+land
+c180,80 side=left -> 324
 e3
 c27,24 -> 325
 c54,36 -> 326
@@ -334,22 +283,23 @@ c93,36 -> fight, key 4th Tablet
 use shard
 e9003 -> 12
 
-leg bal The Castle of Bal: Trench Page, Ramuh's place
+leg bal The Castle of Bal: Trench Page and the locked basement door
 ride
-fly84,176
+fly85,176
 land
 c84,175 -> 167
 c20,36 -> fight, key Trench Page
 c36,27 -> 171
 c16,6 -> 172
 c5,9 -> 173
-c6,5 -> fight
+# Odin is on the far side of the lock, reached from Jachol in World 3.
+a6,50 side=below
 use shard
 e9003 -> 12
 
 leg drakenvale Drakenvale
 ride
-fly80,136
+fly82,144
 land
 c80,135 -> 330
 c14,21 -> 332
@@ -386,11 +336,13 @@ ride
 fly54,131
 land
 c54,130 -> 286
-c53,13 side=below -> fight
+# Come along the bank, then face north. The quicksand immediately below carries the party west.
+c53,14 side=right
+c53,13 side=below -> fight, bit +3E
 use shard
 e9002 -> 1
 
-leg catapult Gohn's ruins and the Catapult
+leg catapult Gohn's ruins and the Catapult: 2nd Tablet
 ride
 fly64,163
 land
@@ -403,8 +355,13 @@ c6,3 -> 292
 c10,4 -> 294
 c5,3 -> 295
 c22,13 -> 296
-c35,4 -> 250
-e9007 -> 1, fight
+c33,17 -> bit +43
+c35,17 -> 297
+c6,5 -> 296
+e44 side=above -> 601, bit +B1
+e9000/46 -> 1, fight, bit +44, key 2nd Tablet
+use shard
+e9002 -> 1
 
 leg gohn The Gohn Meteorite: Big Bridge Key
 ride
@@ -418,7 +375,7 @@ c15,9 -> fight, key Big Bridge Key
 use shard
 e9002 -> 1
 
-leg jachol Jachol Cave: 2nd Tablet, out by Teleport
+leg jachol Tower of Walse: Fire Lash
 ride
 fly196,89
 land
@@ -430,18 +387,16 @@ c7,4 -> 238
 c7,4 -> 239
 c7,3 -> 240
 c9,3 -> 241
-c5,5 -> 242
+e16 side=below -> 242
 c7,5 -> 243
-c12,19 -> fight, key 2nd Tablet
-use teleport
-free -> 1, loose
-use freelancer
+c12,19 side=below -> fight, bit +27
+c12,7 side=below -> 1, bit +1E3
 
 leg bridge The Big Bridge, end to end
 use shard
 e9003 -> 12
 ride
-fly144,156
+fly145,155
 land
 c144,155 -> 320
 c15,106 -> 321
@@ -453,13 +408,18 @@ c15,9 -> 323
 c9,6 -> 12
 
 leg exdeath Castle Exdeath as it really is: PyramidPage, Exdeath
+# The airship is on the far side of the bridge. Return to the World 2 landing.
+use shard
+e9003 -> 12
 ride
 fly160,156
 land
-c160,155 -> 385
-c18,14 -> 391
-c4,1 -> 392
-c15,10 -> 393
+# Use the Bracelet on the false wall in the third room.
+c160,155 -> 311
+c18,11 -> 317
+c3,1 -> 318
+c16,10 -> 319
+c19,12 -> 393
 c12,2 -> 394
 c8,21 -> 395
 c10,3 -> 396
@@ -467,12 +427,18 @@ c13,16 -> 397
 c6,2 -> 398
 c4,6 -> 399
 c13,3 -> 400
-c11,7 -> 401
-c11,6 -> fight
+c6,7 -> 401
+c8,12 -> 400
+c14,8 -> 401
+c22,5 -> 401
+e60 side=below -> fight
 c11,10 -> 400
+e20 side=above
 c14,8 -> 401
 c18,15 -> 402
 c3,2 -> 403
+# The empty chest brings Gilgamesh to the stairs.
+e15 side=below -> bit +14A
 c15,4 -> fight, key PyramidPage
 c15,2 -> 405
 c4,3 -> 406
@@ -484,13 +450,17 @@ e9008 -> 19
 
 leg pyramid The Pyramid of Moore
 ride
-fly44,123
+fly51,121
 land
 c44,122 -> 410
-c25,46 -> 411, fight
+c25,46 -> 410, fight, bit +82
+c25,46 side=below -> 411
+a9,6 side=below
+a10,6 side=below
+a11,6 side=below
 c7,9 -> 415
 c13,12 -> 416
-c15,6 -> 417
+c15,6 side=below -> 417
 c10,8 -> 418
 c6,5 -> 419
 c12,20 -> 421
@@ -498,29 +468,42 @@ c15,11 -> 423
 c16,16 -> 424
 c5,9 -> 425
 c12,6 -> 426
-c11,11 -> 410
+c11,13 side=below -> 410, fight
 
 leg shrine The Island Shrine: 1st Tablet
+c25,54 -> 19
+ride
+fly125,155
+land
 c132,155 -> 427
-c8,12 -> fight
+c8,12 side=below -> fight
+c8,11 side=below -> bit +15F
 c8,6 -> 428
 c17,32 -> 429
 c10,9 -> 430
+e14 side=below -> bit +164
 c7,11 -> 433
 c14,6 -> 434
 c7,6 -> 435
-c19,12 -> 442
-c16,9 -> fight, key 1st Tablet
+c19,8 -> 436
+c15,6 -> 438
+c10,6 -> 439
+c12,6 -> 441
+c7,6 -> 442
+e9000 side=below -> fight, key 1st Tablet
 
 leg fork Fork Tower: the party split in two, Submarine Key, Walse Tower Key
+use shard
+e9008 -> 19
 ride
-fly206,201
+fly206,202
 land
 c206,200 -> 443
-c11,8
-c11,8
-c15,8
-c15,8 -> 444
+c13,18 side=below -> 443, bit +15E, bit +160, party
+c11,8 -> 443, bit +161, party
+c11,8 -> 443, bit +162, party
+c15,8 -> 443, bit +163, party
+c15,8 -> 444, party
 c15,51 -> 445
 c10,9 -> 446
 c10,13 -> 447
@@ -533,7 +516,7 @@ c13,24 -> 449
 c6,7 -> 450
 c10,6 -> 451
 c9,11 -> 649
-c15,13 -> 453
+c15,13 -> 453, party
 c31,51 -> 454
 c10,9 -> 455
 c10,13 -> 456
@@ -547,62 +530,136 @@ c6,7 -> 459
 c10,6 -> 460
 c8,11 -> 651
 c31,12 -> 461
-e1 -> 452, fight
-e1 -> 19, fight
+e1 -> 452, fight, party, key Walse Tower Key
+e1 -> 19, fight, party, key Submarine Key
 
 leg falls Istory Falls: Ifrits Fire
+# Return by the stars so the ship gets its submarine upgrade.
+use shard
+e9008 -> 19, bit +1F9
 ride
-fly56,45
+# Land at sea, dive, and take the underwater cave to the falls.
+fly57,67
 land
+land -> 29
+fly57,66
+fly57,65 -> 620
+c7,5 -> 475
+c19,13 -> 19
 c56,44 -> 476
 c14,10 -> 477
 c14,14 -> 478
-c5,22 -> 479
+c5,22 side=above -> 479
 c18,34 -> 480
 c9,15 -> 481
 c18,12 -> 483
-c8,22 -> 484
+e20
+do sleep 1
+c8,22 side=above -> 484
 e4
-c12,20 -> fight, key Ifrits Fire
-c12,44 -> 19
+c12,22 side=below -> bit +100
+a12,20 side=below -> fight, key Ifrits Fire
 
-leg end The door into the Rift, and the end
+leg sunken The sunken Tower of Walse and Gogo: 3rd Tablet
 use shard
-e9002 -> 1
+e9008 -> 19
 ride
-fly84,78
+fly196,98
 land
-c84,79 -> 250
-c30,17 -> 525
-c53,13 -> 526
-c4,7 -> 527
-c4,9 -> 528
+land -> 29
+fly200,98
+fly200,89
+fly196,89
+fly196,88
+fly196,87 -> 622
+c7,5 -> 485
+c11,17 -> 486
+c10,9 -> 487
+c10,16 -> 488
+c10,5 -> 489
+c10,12 -> 490
+c10,11 -> 491
+c10,11 -> 492
+c10,6 -> 493
+c10,6 -> 494
+e8 side=above answer 1 -> fight, key 3rd Tablet
+
+leg rift Into the Void above Tycoon
+use shard
+e9008 -> 19
+ride
+fly183,134
+fly183,135 -> 606
+c7,17 -> 525
+c53,14 side=below -> 526
+e5 side=below -> 527
+c4,9 side=above -> 528
 c10,20 -> 529
 c21,2 -> 530
-c12,5 -> 531
-c4,6 -> 532
-c4,9 -> 534
+c12,6 side=below -> 531
+e6 side=below -> 532
+c4,9 side=above -> 534
 c30,3 -> 536
 c4,20 -> 533
 c50,28 -> 543
-c52,43 -> 544
+e13 side=below -> bit +101
+c52,43 -> fight, bit +179
+c52,43 side=below -> 544
+
+leg caves The caves and the way to the castle
 c6,21 -> 545
 c21,5 -> 546
 c16,9 -> 548
 c3,8 -> 545
 c41,9 -> 550
-c3,2 -> 551
-c5,12 -> 552
+c3,3 side=below -> 551
+e27 side=below -> fight, bit +171
+c5,11 -> 552
 c28,21 -> 553
-c22,50 -> 554
-c12,9 -> 555
-c2,1 -> 563
+
+leg end The castle and the last stretch
+e31 side=below
+c22,50 side=below -> 554
+c12,7 -> 560
+e40 side=below -> fight, bit +172
+a23,8 side=below -> bit +197, bit +199
+c24,3 -> 557
+c9,6 -> 553
+c33,43 -> 561
+c4,5 -> 553
+c22,44 side=below -> 563
 c6,7 -> fight
 c5,5 -> 564
 c10,8 -> 652
-c22,30 -> fight
+c22,30 secs=1200 -> fight
+
+leg void The portals to the last battle
 c22,11 -> 565
 c22,18 -> 566
 c28,3 -> 567
 c21,4 -> 568
 c18,6 -> 569
+
+# The ending never hands the field back. Take the last step ourselves and follow the remaster to the title.
+leg title Exdeath, the credits, The End and the title screen
+free -> 569
+do fights case last
+do snesev place 30 19
+do press up 5
+do until scene battle; map 569;.*battle phase Play 180 every 0.5 repeat press action
+do until enemies \[.*\]; end judgment Win 1800 every 0.5
+do turbo 10
+do until pr script \d+: .*sc_e_0162_47 900 check logfile every 1 repeat press action
+do until scene battle;.*players \[Butz [^,]*\]; enemies \[monster 514 1800 every 1
+do sleep 40
+do press action
+do until script sc_e_0162_54 60 every 1
+do sleep 6
+do press cancel
+do sleep 3
+do press left
+do sleep 2
+do press action
+do until title window \( 420 every 1
+do sleep 3
+do state
