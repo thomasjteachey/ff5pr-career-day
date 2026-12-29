@@ -51,6 +51,7 @@ namespace CareerDay
             // the installed seed's port on the kit's hosts; one controller, one input on the Steam Deck; test runs.
             // The port is ours: our kit copy hosts it, not another kit plugin's that loaded first (PortClaim).
             PortClaim.Own(ModFolder);
+            SnesEventRunner.EventBegan += GhidoPassages.Bind;
             Features = new FeatureHost(Config, harmony);
             Features.Add(new SingleGamepad());
             Features.ApplyAll();
