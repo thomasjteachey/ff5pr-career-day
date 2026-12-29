@@ -19,6 +19,9 @@ class StoryTest(unittest.TestCase):
         win = next(i for i, step in enumerate(title["steps"]) if "end judgment Win" in step)
         self.assertEqual(title["steps"][win + 1:win + 3], ["fights on", "turbo 10"])
         self.assertNotIn("fights on auto", title["steps"][win + 1:])
+        prompt = title["steps"].index("until script sc_e_0162_54 60 every 1")
+        self.assertEqual([s for s in title["steps"][prompt + 1:] if s.startswith(("press ", "turbo "))],
+                         ["turbo off", "press right 6", "press action", "press left 6", "press action"])
         restart = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="title")
         self.assertEqual(restart["runs"][0]["requests"][0]["steps"][0],
                          "load " + str(route.slot(route.leg("void"))))

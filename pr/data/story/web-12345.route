@@ -656,11 +656,15 @@ do until scene battle;.*players \[Butz [^,]*\]; enemies \[monster 514 1800 every
 do sleep 40
 do press action
 do until script sc_e_0162_54 60 every 1
+# At normal speed decline the completed-game save, then confirm the return to the title.
+do turbo off
 do sleep 6
-do press cancel
-do sleep 3
-do press left
+do press right 6
+do sleep 1
+do press action
 do sleep 2
+do press left 6
+do sleep 1
 do press action
 do until title window \( 420 every 1
 do sleep 3
