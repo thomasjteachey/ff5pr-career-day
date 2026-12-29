@@ -40,6 +40,11 @@ class CdRunList(unittest.TestCase):
         names = [(b["name"], b.get("n", 0)) for b in RUN["bosses"]]
         self.assertEqual(len(names), len(set(names)))
 
+    def test_portal_boss_uses_the_seeds_monster_name(self):
+        portal = next(b for b in RUN["bosses"] if b["party"] == number("PortalParty"))
+        self.assertEqual(portal["monster"], 381)
+        self.assertNotIn("key", portal)
+
     def test_the_last_fight_is_no_boss(self):
         parties = {b["party"] for b in RUN["bosses"]}
         last = {int(x) for x in re.search(r"lastParties = new HashSet<int> \{ ([\d, ]+) \}", CS).group(1).split(",")}
@@ -81,6 +86,8 @@ class CdRunList(unittest.TestCase):
         parties, maps, areas = table("monster_party"), table("map"), table("area")
         for b in RUN["bosses"]:
             self.assertIn(b["party"], parties, b["name"])
+            if "monster" in b:
+                self.assertIn(b["monster"], [int(parties[b["party"]][f"monster{i}"]) for i in range(1, 10)])
             for key in b.get("key", "").split(","):
                 if key:
                     self.assertIn(key, words, b["name"])
