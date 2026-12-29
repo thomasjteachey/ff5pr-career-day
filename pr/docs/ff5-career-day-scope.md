@@ -37,6 +37,12 @@ A local read-only clone is at `mods/career-day/source` (git-ignored). Nothing fr
 Career Day is event-heavy, but its events are the SNES game's own event bytecode, which the kit's event
 VM runs once it has an FF V dialect. It adds almost no new maps.
 
+## Story playthrough and port version 17
+
+New seeds use SNES battle rules by default. Regenerate older seeds to pick up the changes to story objects, gates, doors, switches and world maps. The battle option saved with an older seed still applies when that seed is ported again.
+
+On seed 12345 the first run reached World 2 from New Game and stopped at Xezat's Fleet. The port now ties the ships to the two SNES world changes and their Hiryuu landings to the seed's own event. The kit's [comparison of world changes](../../kit/pr/docs/ff5-world-changes.md) covers all five surface and underwater maps. Landing on the fleet, the remaining route and a complete SNES run still need in-game confirmation.
+
 ## Decision: both kinds of battle, behind a switch (user, 2026-12-28)
 
 "no these aren't out of scope, they're in scope with a toggle (similar to WC)", about the battle engine and the monster
