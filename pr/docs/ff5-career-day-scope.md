@@ -836,6 +836,17 @@ not prove a blocked path. Some steps already use the right object and many tile 
 a scene. When several different scripts match, the original object still decides. Commands without
 a matching remaster script or explicit translation still need individual review.
 
+Ghido's Cave showed a different failure at the same command. Putting the stone in the upper
+right chest set bit 103 hex, yet the door at (4,4) stayed solid. The wall switch set A6 and
+the cells at (32,16) and (32,17) still blocked the party. The native chest scripts include
+their own choices and inventory state. GhidoPassages supplies only the animation, collision
+and corresponding remaster flags at each matching tile write in these two rooms. The SNES
+event still decides which chest gets the stone or awards a randomized reward. All 11 audit
+seeds had the same 25 writes across the chest and switch routines.
+
+The delayed snake trap on Pyramid map 420 still has untranslated graphics and actors.
+The party walked back through the threshold to map 419 after the timer expired.
+
 #### Rooms by their doors, warps on their cell (2026-12-24)
 
 Tiles alone give a room to the wrong one of the maps that share a layout, and about 110 warps landed on the room's
