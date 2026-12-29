@@ -23,6 +23,7 @@ profile defaults to the original fixtures (build/career-day-gen). Use --rom to s
 """
 import argparse
 import ast
+import base64
 import json
 import os
 import shutil
@@ -179,7 +180,8 @@ def _roms(profile=LEGACY_BASE, rom=None):
 # 16: a chest that gives a job, an ability, a progressive reward or another player's thing stays open once opened
 #     (kit port_ff5.chest_scripts, own_line); a gil reward is the game's own GetItem.
 # 17: doors, gate switches, story objects, vehicle landings and world music follow the seed.
-PORT_VERSION = "17"
+# 18: the WarpShard timer flags cancel the remaster clock too.
+PORT_VERSION = "18"
 
 
 def line_texts(profile):
@@ -207,6 +209,26 @@ def declared(ids):
     return [{"id": i, "data": by_id[i]["pr"]["data"]} for i in ids]
 
 
+def warp_timer(pkg):
+    """Mirror the WarpShard's timer cancellation in the PR and kit clocks."""
+    import ff5_events as events
+
+    # open_world/warp_area.asm. After warping to map 510 this event clears NPC
+    # flags 538..53F instead of issuing 7C. Keep the writes and mirror the first.
+    warp = bytes.fromhex("E1 FE 01 03 13 00")
+    clears = b"".join(bytes((0xCB, i, 5)) for i in range(0x38, 0x40))
+    code = base64.b64decode(pkg["code"])
+    start = pkg["events"][138]
+    pos = code.find(warp + clears, start, pkg["events"][139])
+    if pos < 0:
+        return False
+    row = pkg["pr_ops"].setdefault(str(pos + len(warp)), {"ops": []})
+    stop = events.timer_ops(0x7C, b"", (), events.pr_op)
+    if row["ops"][-len(stop):] != stop:
+        row["ops"].extend(stop)
+    return True
+
+
 def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options=None, done=None, room=None):
     import cd_room
     import port_ff5 as PF
@@ -224,6 +246,12 @@ def _port(mod, name, van, out, cleared_dialogue=(), profile=LEGACY_BASE, options
     if room:
         cd_room.before_port(room, p)
     p.run()
+    vm = Path(out) / "event_vm.json"
+    if vm.is_file():
+        from snes_event_common import write_json
+        pkg = json.loads(vm.read_text(encoding="utf-8"))
+        if warp_timer(pkg):
+            write_json(str(vm), pkg)
     if room:
         cd_room.write_room(room, out)
     if done:

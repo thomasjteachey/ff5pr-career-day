@@ -239,7 +239,7 @@ fly163,92
 fly163,88
 fly169,88
 fly170,88 -> 210
-c58,34 -> 211
+c58,34 -> 211, fight
 e109 side=below -> fight      # the first stone: the boss stands in the way over
 c47,10 -> 1
 

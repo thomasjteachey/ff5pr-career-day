@@ -14,6 +14,28 @@ from prkit import data, magicite, mods  # noqa: E402
 
 
 class CdPortVersion(unittest.TestCase):
+    def test_warpshard_mirrors_only_its_own_timer_clear(self):
+        import base64
+        import cd_basedata
+        warp = bytes.fromhex("E1 FE 01 03 13 00")
+        flags = bytes.fromhex("CB 38 05 CB 39 05 CB 3A 05 CB 3B 05 CB 3C 05 CB 3D 05 CB 3E 05 CB 3F 05")
+        event = warp + flags + b"\xff"
+        start = len(event)
+        addr = str(start + len(warp))
+        pkg = {"events": [0] * 138 + [start, 2 * start], "pr_ops": {addr: {"ops": [{"mnemonic": "Wait"}]}}}
+        for data in (event + event, event + event[:-2] + b"\x04\xff"):
+            pkg["code"] = base64.b64encode(data).decode("ascii")
+            if data.endswith(event):
+                self.assertTrue(cd_basedata.warp_timer(pkg))
+                self.assertTrue(cd_basedata.warp_timer(pkg))
+                self.assertEqual(list(pkg["pr_ops"]), [addr])
+                ops = pkg["pr_ops"][addr]["ops"]
+                self.assertEqual([op["mnemonic"] for op in ops], ["Wait", "FinishTimer", "SysCall"])
+                self.assertEqual(ops[-1]["operands"]["sValues"][0], "KIT:timer_reset 0")
+            else:
+                self.assertFalse(cd_basedata.warp_timer(pkg))
+            self.assertEqual(base64.b64decode(pkg["code"]), data)
+
     def test_plugin_matches_porter(self):
         import re
         import cd_basedata
