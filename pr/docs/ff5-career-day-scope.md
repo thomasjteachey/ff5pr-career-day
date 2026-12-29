@@ -45,7 +45,15 @@ Before packaging, rebuild both base files with the current porter. The bundle re
 
 The release gate makes two seeds at the title in one launch (`cd-gen-2`). The FF V airship hooks register once per process and read the current seed's event bits on each call. Registering them again during a live reload stopped the second seed from loading. The battle host also leaves Pantera's images alone when the last enemy dies before the split.
 
-On seed 12345 the first run reached World 2 from New Game and stopped at Xezat's Fleet. The port now ties the ships to the two SNES world changes and their Hiryuu landings to the seed's own event. The kit's [comparison of world changes](../../kit/pr/docs/ff5-world-changes.md) covers all five surface and underwater maps. Landing on the fleet, the remaining route and a complete SNES run still need in-game confirmation.
+On seed 12345 the first run reached World 2 from New Game and stopped at Xezat's Fleet. The port now ties the ships to the two SNES world changes and their Hiryuu landings to the seed's own event. The kit's [comparison of world changes](../../kit/pr/docs/ff5-world-changes.md) covers all five surface and underwater maps. The continuing save landed on the fleet, started the attack by resting below deck and won the boss reward. In a separate run the party cleared all three guards on the way to the boss. Landing in World 2 stopped the airship music.
+
+The same save went back to World 1. The Sandworm trigger now accepts a northbound step from the bank instead of requiring an approach through moving sand. The Catapult boarding switch follows the SNES flag for the airship at the lift. Its warp takes the party to the deck with the Cray Claw encounter. Both fights awarded their rewards. The Gohn Meteorite then gave the Big Bridge Key.
+
+The party took the right vine in the Tower of Walse and crossed the Big Bridge. The empty chest in Castle Exdeath brought out Gilgamesh. Defeating Exdeath opened World 3. The party cleared the Pyramid, the Island Shrine and both sides of Fork Tower. Reentering World 3 through the warp room after receiving the Submarine Key enabled the dive. After the submarine entered the cave, the party reached Istory Falls on foot.
+
+The desktop tests use an independent copy of the Fork Tower save. They confirmed that the party can fly into the Void above Tycoon, land on the deck and enter the Rift. Other tests start inside a dungeon. Those establish individual interactions only.
+
+The story test uses a level 99 party with test equipment and automatic battles. It places the party beside each destination and uses the game controls for the final step or interaction. It checks progression, rewards and battles. It does not measure difficulty or establish that every intervening tile can be walked.
 
 ## Decision: both kinds of battle, behind a switch (user, 2026-12-28)
 
