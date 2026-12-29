@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PR = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import cd_audit  # noqa: E402  (kitpath: the kit's tools)
-from audit import gate, story  # noqa: E402
+from audit import fights, gate, story  # noqa: E402
 
 ROUTE = os.path.join(PR, "data", "story", "web-12345.route")
 WORK = os.path.join(cd_audit.PROFILE.work, "story")
@@ -68,6 +68,48 @@ def seed_port(name):
     return cd_audit.open_port(folders[0])
 
 
+def prepare(doc, barrier_fight=None):
+    """The last battle and the credits can take longer than a whole dungeon. No field save at the title."""
+    run = doc["runs"][0]
+    ids = [r["id"] for r in run["requests"] if r["id"] != "start"]
+    if barrier_fight:
+        for req in run["requests"]:
+            steps = req["steps"]
+            for index, s in enumerate(steps):
+                if s.startswith("snesev play " + barrier_fight + " "):
+                    # In party 502 auto-battle keeps targeting Necrophobe at 1 HP.
+                    # Aim at the two remaining Barriers until Gilgamesh arrives.
+                    steps[index + 1:index + 1] = [
+                        r"until monster 386 0/\d+, monster 386 0/ 300 every 1",
+                        "fights on", "autobattle off",
+                        "until monster 477 480 every 0.8 repeat press action ; press left ; press action",
+                        "fights on auto",
+                    ]
+                    break
+    if "title" in ids:
+        run["minutes"] += 90
+        req = next(r for r in run["requests"] if r["id"] == "title")
+        if req["steps"][-1].startswith("save "):
+            req["steps"].pop()
+        req.setdefault("pass", []).append(r'\[fight\] \{.*"case":"last".*"party":504,"end":"Win","over":true')
+    return ids
+
+
+def ending(log):
+    """A win alone does not show that the closing scenes ran and returned control to the title."""
+    last = fights.read_log(log).get("last", {})
+    if not any(f["party"] == 504 and f["end"] == "Win" for f in last.get("fights", [])):
+        return "no completed victory over the final boss"
+    transcript = os.path.splitext(log)[0] + ".harness.txt"
+    if not os.path.isfile(transcript):
+        return "missing title screen transcript"
+    with open(transcript, encoding="utf8", errors="replace") as f:
+        tail = f.read().rsplit("] --- title\n", 1)[-1]
+    if r"matched: title window \(" not in tail or "] --- title: steps ok" not in tail:
+        return "no return to the title"
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cd_story.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--route", default=ROUTE)
@@ -83,6 +125,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     route = story.Route.read(a.route)
     port = seed_port(route.settings["port"])
+    planned = []
     logs = a.read
     if not logs:
         if not (a.zip or a.dry):
@@ -100,6 +143,7 @@ def main(argv=None):
         else:
             doc = story.batch("cd-story", route, steps(START, seed), steps(LOAD, seed) if a.first else [],
                               PARTY, shots, frame, a.first, a.last, a.turbo)
+        planned = prepare(doc, route.settings.get('barriers'))
         logs = story.play(doc, WORK, a.workshop, a.machine, SAVES, {"CD_ZIP": os.path.abspath(a.zip)} if a.zip else {}, a.dry,
                           whole=not a.only)
         if a.dry:
@@ -108,7 +152,13 @@ def main(argv=None):
     for log in logs:
         seen.update(story.read_log(log))
     text, faults = story.table(port, route, seen, names(port), HARMLESS)
-    left = [s.id for leg in route.legs for s in leg.stops if s.id not in seen]
+    left = [s.id for leg in route.legs if not planned or leg.id in planned for s in leg.stops if s.id not in seen]
+    if planned and left:
+        faults += 1
+    if any(s.id in seen for leg in route.legs if leg.id == "title" for s in leg.stops):
+        why = ending(logs[-1]) if logs else "no log"
+        text += "\n  " + ("FAULT " + why if why else "Won the last battle and reached the title.")
+        faults += int(bool(why))
     text += f"\n\n{len(seen)} stop(s) played, {faults} fault(s)" + (f", {len(left)} not played (from {left[0]})" if left else "")
     with open(os.path.join(WORK, "report.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(text + "\n")
