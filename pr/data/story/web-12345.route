@@ -1,0 +1,608 @@
+# Career Day seed 12345 with the website's default options, New Game to the credits (tools/cd_story.py).
+# How a line reads: kit tools/audit/story.py. The cells are the Pixel Remaster rooms' own; "-> 203" is PR map 203.
+# Which fight stands where, and what each reward is, come from this seed's spoiler: another seed needs another route.
+port web-12345
+seed 12345
+
+# the WarpShard from the item menu, to the room of the stars (map 656). Career Day refuses it in the crystal rooms, in
+# Karnak Castle, on the canal, in Ronka's outer rooms, on the fleet and in Fork Tower: those are left by their own ways.
+def shard
+do press menu
+do until field state Menu 15
+do sleep 1
+do snesev useitem
+free -> 656, loose
+
+# Teleport out of a dungeon, from the Magic menu: member 1 learns it and changes jobs for it (the game's own job change),
+# then is a Freelancer in the best gear again
+def teleport
+do fixture give 418 1
+do fixture job 1 16 999
+do fixture job 1 6
+do fixture heal
+do press menu
+do sleep 2
+do press down
+do sleep 0.5
+do press down
+do sleep 0.5
+do press down
+do sleep 0.5
+do press action
+do sleep 1
+do press action
+do sleep 1.4
+do press right
+do sleep 0.5
+do press right
+do sleep 0.5
+do press action
+do sleep 1.2
+do press left
+do sleep 0.5
+do press action
+do sleep 1.6
+do press action
+do sleep 1.5
+do press menu
+do sleep 1.5
+do press action
+do sleep 1
+do press menu
+do sleep 2
+do until field state Player 12 check state every 0.5
+do fixture heal
+do press menu
+do sleep 2
+do press down
+do sleep 0.5
+do press action
+do sleep 0.9
+do press action
+do sleep 1.3
+do press down
+do sleep 0.5
+do press down
+do sleep 0.5
+do press action
+do sleep 1.3
+do press down
+do sleep 0.5
+do press down
+do sleep 0.5
+do press right
+do sleep 0.5
+do press right
+do sleep 0.5
+do press action
+do sleep 6
+
+def freelancer
+do fixture job 1 1
+do fixture optimize party
+do fixture heal
+
+# saved, out to the title by the four shoulder buttons, and that save loaded there
+def reload
+do save 20
+do seedrun reset
+do until reset title 60 check seedrun status every 1
+do until title window \( 60 every 1
+do seedrun status
+do sleep 2
+do load 20 title
+do until scene field; map \d+;(?!.*title window) 90 every 1
+do sleep 3
+
+leg wind The Wind Shrine: Bracelet, the Wind Crystal
+ride
+fly182,53
+land
+c182,52 -> 202
+c26,13 -> 203
+c16,11 -> 204
+c6,10 -> 203
+c9,15 -> 205
+e17 side=below -> fight, key Bracelet
+c14,10 -> 208
+c15,12 -> 209
+c13,18 -> 209      # the crystal
+c13,4 -> 202     # the pad beyond it: up to the shrine's own hall
+c18,21 -> 1
+
+leg mountain North Mountain: a boss (the other's place, 233 (15,13), answers in the third world only)
+ride
+fly226,65
+land
+c226,39 -> 226
+c36,40 -> 227
+c5,9 -> 228
+c29,15 -> 229
+c21,12 -> 230
+c10,12 -> 231
+c4,11 -> 232
+c31,12 -> 232, fight
+c10,11 -> 233
+use shard
+e9002 -> 1
+
+leg water The Water Tower below Castle Walse: Anti Barrier
+ride
+fly210,116
+land
+c210,115 -> 54
+c36,15 -> 66
+c4,4 -> 67
+c8,11 -> 68
+c8,11 -> 69
+# first a lost fight: the party at 1 HP, its commands left alone; the Game Over menu's Load, then the same boss again
+do keepalive off
+do fights on
+do fixture hurt party 1 0
+do fights case fall
+do snesev play fall e4 secs=240
+do until game over menu: [A-Z] 300 check fights menu every 1
+do sleep 8
+do until game over menu: none 90 check fights menu load every 1
+do until play done fall 240 check snesev play status every 1
+do keepalive fit
+do fights on auto
+do fixture heal
+e4 -> 69, fight, key Anti Barrier
+c6,12 -> 68
+c8,8 -> 67
+c8,8 -> 66
+c8,11 -> 54
+c27,54 -> 1
+
+leg library The Library of the Ancients: Adamantite
+ride
+fly79,120
+land
+c79,119 -> 272
+c7,13 -> 275
+e20 side=below    # the bookcase
+c19,5 -> 276
+c6,13 -> 277
+e31 side=below    # the bookcase
+c5,5 -> 278
+c3,4 -> 279
+e4 -> 279, fight, key Adamantite
+c5,11 -> 278
+c6,13 -> 277
+c11,4 -> 276
+c6,2 -> 275
+c8,12 -> 272
+c12,19 side=above -> 1
+
+leg meteor The Karnak Meteorite: Steamship Key
+ride
+fly121,92
+land
+c121,91 -> 249
+e9000 side=below  # Cid stands in the doorway until spoken to
+c12,7 -> 248
+c13,7 -> 247
+e8 -> 249, fight, key Steamship Key
+use shard
+e9002 -> 1
+
+leg fireship The fire-powered ship and Karnak Castle: Elder Branch, and out through the gate
+ride
+fly84,78
+land
+c84,79 -> 250
+c17,11 -> 251
+c15,17 -> 252
+c9,12 -> 253
+c14,6 -> 257
+e5 side=right     # the lift's lever
+c5,9 -> 255
+c6,6 -> 635
+e5 side=right
+c5,9 -> 261
+c18,18 -> 262         # through the pipes to the other side of the deck
+c3,5 -> 261
+c10,25 -> 263
+e9 side=right
+c4,9 -> 265
+c14,11 -> 638
+e5 side=right
+c5,9 -> 268
+c6,9 -> 269
+c5,4 -> 270
+c18,7 -> 271
+c15,24 -> fight, key Elder Branch
+c15,7 -> 104
+c12,20 -> 103
+c11,4 -> 102
+c4,3 -> 101
+c23,4 -> 100
+c16,6 -> 99
+c14,16 -> 98
+c17,6 -> 96
+c15,23 -> 95
+c23,34 side=above # the castle's gate opens
+c23,35 side=above -> fight
+c23,43 -> 1       # the crystal, and out of the castle before it blows up
+
+leg tycoon The Tycoon Meteorite: Falls Page
+ride
+fly175,143
+land
+c175,142 -> 189
+c39,15 -> 190
+e4
+c11,10 -> fight, key Falls Page
+c11,18 -> 189
+use shard
+e9002 -> 1
+
+leg walse The Walse Meteorite: Shrine Page
+ride
+fly204,85
+land
+c204,84 -> 244
+e9000 -> fight, key Shrine Page
+c12,19 -> 1
+
+leg ronka The flying Ronka Ruins, by the airship's own climb: Hiryuu Call, Mirage Radar
+ride
+climb -> 299
+fly16,14 -> fight, key Hiryuu Call     # the great cannon in front
+fly16,12 -> 633
+c8,17 -> 300
+c4,7 -> 301
+c18,17 -> 302
+c18,8 -> 304
+c29,11 -> 302
+c22,5 -> 304
+c25,12 -> 305
+c31,14 -> 304
+c39,30 -> 305
+c28,21 -> 304
+c9,23 -> 305
+c11,4 -> 646
+e58             # the switch that opens the wall
+c25,39 -> 647
+e1 -> fight, key Mirage Radar
+c23,28 -> 646   # the wall stands open still
+c10,14 -> 305
+c9,12 -> 304
+c29,33 -> 305
+c34,19 -> 304
+c31,21 -> 305
+c23,1 -> 304
+c25,7 -> 302
+c26,8 -> 304
+c21,11 -> 302
+c22,18 -> 301
+c9,3 -> 300
+c15,4 -> 633
+e5 -> 299       # the ship's wheel, and aboard
+fly16,27 -> 1
+
+leg crescent Crescent: the house whose way out has a step trigger in front of it
+ride
+fly216,202
+land
+c216,201 -> 123
+c21,33 -> 124
+e14 answer 0      # a night at the inn
+c15,22 -> 123
+c46,39 -> 125
+e2 -> 123
+c24,44 -> 1
+
+leg canal Torna Canal, sailed into with the airship as a ship, and the ship graveyard
+ride
+fly170,92
+land
+fly163,92
+fly163,88
+fly169,88
+fly170,88 -> 210
+c58,34 -> 211
+e109 side=below -> fight      # the first stone: the boss stands in the way over
+c47,10 -> 1
+
+leg world2 Over to the second world
+use shard
+e9003 -> 12
+
+leg fleet Xezat's Fleet: SandWormBait
+ride
+fly171,165      # (the Hiryuu waits on the shore: it lands on the fleet, the airship would float beside it)
+land
+c172,165
+ride
+fly178,163
+land -> 347
+e34 -> fight, key SandWormBait
+e9000 -> 12
+
+leg moogle The Moogle Forest and the waterway: 4th Tablet
+ride
+fly180,81
+land
+c180,80 -> 324
+e3
+c27,24 -> 325
+c54,36 -> 326
+c7,12 -> 325
+c93,36 -> fight, key 4th Tablet
+use shard
+e9003 -> 12
+
+leg bal The Castle of Bal: Trench Page, Ramuh's place
+ride
+fly84,176
+land
+c84,175 -> 167
+c20,36 -> fight, key Trench Page
+c36,27 -> 171
+c16,6 -> 172
+c5,9 -> 173
+c6,5 -> fight
+use shard
+e9003 -> 12
+
+leg drakenvale Drakenvale
+ride
+fly80,136
+land
+c80,135 -> 330
+c14,21 -> 332
+c8,5 -> 333
+c24,11 -> 334
+c5,24 -> 335
+c42,27 -> 336
+c6,11 -> 337
+c53,29 -> 340
+c6,34 -> 342
+c19,21 -> fight
+use shard
+e9003 -> 12
+
+leg castle Castle Exdeath, the first way in
+ride
+fly160,156
+land
+c160,155 -> 311
+c6,14 -> 314
+c18,12 -> 315
+c6,8 -> 316
+c14,16 -> fight
+use shard
+e9003 -> 12
+
+leg back Back in the first world: the save loaded from the title
+use shard
+e9002 -> 1
+use reload
+
+leg desert The Desert of Shifting Sands: the Sandworm's place
+ride
+fly54,131
+land
+c54,130 -> 286
+c53,13 side=below -> fight
+use shard
+e9002 -> 1
+
+leg catapult Gohn's ruins and the Catapult
+ride
+fly64,163
+land
+c64,162 -> 287
+c34,23 -> 288
+c9,5 -> 289
+c10,9 -> 290
+c12,2 -> 291
+c6,3 -> 292
+c10,4 -> 294
+c5,3 -> 295
+c22,13 -> 296
+c35,4 -> 250
+e9007 -> 1, fight
+
+leg gohn The Gohn Meteorite: Big Bridge Key
+ride
+fly62,161
+land
+c62,160 -> 307
+e26/9000
+c12,7 -> 308
+c12,9 -> 309
+c15,9 -> fight, key Big Bridge Key
+use shard
+e9002 -> 1
+
+leg jachol Jachol Cave: 2nd Tablet, out by Teleport
+ride
+fly196,89
+land
+c196,88 -> 234
+c7,3 -> 235
+c7,9 -> 236
+c5,3 -> 237
+c7,4 -> 238
+c7,4 -> 239
+c7,3 -> 240
+c9,3 -> 241
+c5,5 -> 242
+c7,5 -> 243
+c12,19 -> fight, key 2nd Tablet
+use teleport
+free -> 1, loose
+use freelancer
+
+leg bridge The Big Bridge, end to end
+use shard
+e9003 -> 12
+ride
+fly144,156
+land
+c144,155 -> 320
+c15,106 -> 321
+c9,6 -> 320
+c15,61 -> 322
+c4,4 -> fight
+c4,3 -> 320
+c15,9 -> 323
+c9,6 -> 12
+
+leg exdeath Castle Exdeath as it really is: PyramidPage, Exdeath
+ride
+fly160,156
+land
+c160,155 -> 385
+c18,14 -> 391
+c4,1 -> 392
+c15,10 -> 393
+c12,2 -> 394
+c8,21 -> 395
+c10,3 -> 396
+c13,16 -> 397
+c6,2 -> 398
+c4,6 -> 399
+c13,3 -> 400
+c11,7 -> 401
+c11,6 -> fight
+c11,10 -> 400
+c14,8 -> 401
+c18,15 -> 402
+c3,2 -> 403
+c15,4 -> fight, key PyramidPage
+c15,2 -> 405
+c4,3 -> 406
+c8,14 -> 12, fight
+
+leg world3 Over to the third world
+use shard
+e9008 -> 19
+
+leg pyramid The Pyramid of Moore
+ride
+fly44,123
+land
+c44,122 -> 410
+c25,46 -> 411, fight
+c7,9 -> 415
+c13,12 -> 416
+c15,6 -> 417
+c10,8 -> 418
+c6,5 -> 419
+c12,20 -> 421
+c15,11 -> 423
+c16,16 -> 424
+c5,9 -> 425
+c12,6 -> 426
+c11,11 -> 410
+
+leg shrine The Island Shrine: 1st Tablet
+c132,155 -> 427
+c8,12 -> fight
+c8,6 -> 428
+c17,32 -> 429
+c10,9 -> 430
+c7,11 -> 433
+c14,6 -> 434
+c7,6 -> 435
+c19,12 -> 442
+c16,9 -> fight, key 1st Tablet
+
+leg fork Fork Tower: the party split in two, Submarine Key, Walse Tower Key
+ride
+fly206,201
+land
+c206,200 -> 443
+c11,8
+c11,8
+c15,8
+c15,8 -> 444
+c15,51 -> 445
+c10,9 -> 446
+c10,13 -> 447
+c8,16 -> 444
+c17,36 -> 447
+c10,13 -> 448
+c10,13 -> 449
+c10,14 -> 648
+c13,24 -> 449
+c6,7 -> 450
+c10,6 -> 451
+c9,11 -> 649
+c15,13 -> 453
+c31,51 -> 454
+c10,9 -> 455
+c10,13 -> 456
+c8,16 -> 453
+c33,36 -> 456
+c10,13 -> 457
+c10,13 -> 458
+c10,14 -> 650
+c29,24 -> 458
+c6,7 -> 459
+c10,6 -> 460
+c8,11 -> 651
+c31,12 -> 461
+e1 -> 452, fight
+e1 -> 19, fight
+
+leg falls Istory Falls: Ifrits Fire
+ride
+fly56,45
+land
+c56,44 -> 476
+c14,10 -> 477
+c14,14 -> 478
+c5,22 -> 479
+c18,34 -> 480
+c9,15 -> 481
+c18,12 -> 483
+c8,22 -> 484
+e4
+c12,20 -> fight, key Ifrits Fire
+c12,44 -> 19
+
+leg end The door into the Rift, and the end
+use shard
+e9002 -> 1
+ride
+fly84,78
+land
+c84,79 -> 250
+c30,17 -> 525
+c53,13 -> 526
+c4,7 -> 527
+c4,9 -> 528
+c10,20 -> 529
+c21,2 -> 530
+c12,5 -> 531
+c4,6 -> 532
+c4,9 -> 534
+c30,3 -> 536
+c4,20 -> 533
+c50,28 -> 543
+c52,43 -> 544
+c6,21 -> 545
+c21,5 -> 546
+c16,9 -> 548
+c3,8 -> 545
+c41,9 -> 550
+c3,2 -> 551
+c5,12 -> 552
+c28,21 -> 553
+c22,50 -> 554
+c12,9 -> 555
+c2,1 -> 563
+c6,7 -> fight
+c5,5 -> 564
+c10,8 -> 652
+c22,30 -> fight
+c22,11 -> 565
+c22,18 -> 566
+c28,3 -> 567
+c21,4 -> 568
+c18,6 -> 569
