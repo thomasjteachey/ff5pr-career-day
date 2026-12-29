@@ -51,11 +51,13 @@ The same save went back to World 1. The Sandworm trigger now accepts a northboun
 
 The party took the right vine in the Tower of Walse and crossed the Big Bridge. The empty chest in Castle Exdeath brought out Gilgamesh. Defeating Exdeath opened World 3. The party cleared the Pyramid, the Island Shrine and both sides of Fork Tower. Reentering World 3 through the warp room after receiving the Submarine Key enabled the dive. After the submarine entered the cave, the party reached Istory Falls on foot.
 
-After Istory Falls and the sunken Tower of Walse, the party had 50 of 110 tracked rewards outside ordinary chests and 20 of 21 key items. That save crossed the first three tablet gates in the Rift, cleared the caves and reached the castle. The remaining key item, the Moogle Suit, is optional on this route.
+After Istory Falls and the sunken Tower of Walse, the party had 50 of 110 tracked rewards outside ordinary chests and 20 of 21 key items. That save crossed all four tablet gates in the Rift, freed the prisoner, beat Necrophobe and reached Exdeath through all five portals. The last field save still had the same rewards. The remaining key item, the Moogle Suit, is optional on this route.
 
 The desktop tests use an independent copy of the Fork Tower save. A title reload in Istory Falls kept the right room and the WarpShard worked. The tablet gates refused entry with too few tablets. After defeating Necrophobe and seeing Gilgamesh, the party could walk on. A separate test crossed all the portals to the final room. They confirmed that the party can fly into the Void above Tycoon, land on the deck and enter the Rift. Other tests start inside a dungeon. Those establish individual interactions only.
 
-The story test uses a level 99 party with test equipment and automatic battles. It places the party beside each destination and uses the game controls for the final step or interaction. It checks progression, rewards and battles. It does not measure difficulty or establish that every intervening tile can be walked.
+The story test asks for level 99, gives the party test equipment and uses automatic battles. It places the party beside each destination and uses the game controls for the final step or interaction. It checks progression, rewards and battles. It does not measure difficulty or establish that every intervening tile can be walked.
+
+The separate event battle test gives the party Hermes' Sandals to keep up with the healing in SomberMage's third form. Entering a room clears temporary switches, so the isolated tests for Gilgamesh and Shiva set their switches inside the room. The story route still operates the switches in play.
 
 ## Decision: both kinds of battle, behind a switch (user, 2026-12-28)
 
