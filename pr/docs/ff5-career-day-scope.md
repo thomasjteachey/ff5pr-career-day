@@ -41,6 +41,8 @@ VM runs once it has an FF V dialect. It adds almost no new maps.
 
 New seeds use SNES battle rules by default. Regenerate older seeds to pick up the changes to story objects, gates, doors, switches and world maps. The battle option saved with an older seed still applies when that seed is ported again.
 
+Before packaging, rebuild both base files with the current porter. The bundle rejects bases that lack the Fight or passive skill records. Run the ROM comparisons for both profiles and the bundle check. A matching seed patch alone missed incomplete monster scripts and battle data in older base files.
+
 On seed 12345 the first run reached World 2 from New Game and stopped at Xezat's Fleet. The port now ties the ships to the two SNES world changes and their Hiryuu landings to the seed's own event. The kit's [comparison of world changes](../../kit/pr/docs/ff5-world-changes.md) covers all five surface and underwater maps. Landing on the fleet, the remaining route and a complete SNES run still need in-game confirmation.
 
 ## Decision: both kinds of battle, behind a switch (user, 2026-12-28)

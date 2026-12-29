@@ -87,6 +87,16 @@ class CdBasePatches(unittest.TestCase):
         for profile, need in cd_basedata.PATCHES.items():
             self.assertLessEqual(set(need), ids, profile)
 
+    def test_sparse_bases_need_the_battle_records(self):
+        import cd_basedata
+        import ff5_battle as battle
+        start, _, size = battle.COMMAND_RECORDS
+        skills, count, width = battle.SKILLS
+        fight = start + battle.FIGHT * size
+        regions = [(fight, bytes(size)), (skills, bytes(count * width))]
+        self.assertEqual(cd_basedata.missing_battle_data(regions), [])
+        self.assertEqual(cd_basedata.missing_battle_data([(fight, bytes(size - 1))]), ["Fight", "passive skills"])
+
     def test_shipped_base_data_has_the_patches(self):
         import cd_basedata
         for profile in cd_basedata.DATA:
