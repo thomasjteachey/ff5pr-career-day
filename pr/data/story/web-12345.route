@@ -648,6 +648,8 @@ do snesev place 30 19
 do press up 5
 do until scene battle; map 569;.*battle phase Play 180 every 0.5 repeat press action
 do until enemies \[.*\]; end judgment Win 1800 every 0.5
+# Keep recording the victory. Leave the scripted battles in the credits to the game.
+do fights on
 do turbo 10
 do until pr script \d+: .*sc_e_0162_47 900 check logfile every 1 repeat press action
 do until scene battle;.*players \[Butz [^,]*\]; enemies \[monster 514 1800 every 1
