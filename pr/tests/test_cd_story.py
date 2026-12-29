@@ -11,14 +11,14 @@ import cd_story as cd  # noqa: E402
 class StoryTest(unittest.TestCase):
     def test_title_loads_the_last_field_save_but_never_saves_over_it(self):
         route = cd.story.Route.read(cd.ROUTE)
-        doc = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="end")
-        self.assertEqual(cd.prepare(doc), ["end", "title"])
+        doc = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="void")
+        self.assertEqual(cd.prepare(doc), ["void", "title"])
         _, rift, title = doc["runs"][0]["requests"]
-        self.assertEqual(rift["steps"][-1], "save " + str(route.slot(route.leg("end"))))
+        self.assertEqual(rift["steps"][-1], "save " + str(route.slot(route.leg("void"))))
         self.assertFalse(any(s.startswith("save ") for s in title["steps"]))
         restart = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="title")
         self.assertEqual(restart["runs"][0]["requests"][0]["steps"][0],
-                         "load " + str(route.slot(route.leg("end"))))
+                         "load " + str(route.slot(route.leg("void"))))
 
     def test_target_the_barriers_only_in_their_own_battle(self):
         route = cd.story.Route.read(cd.ROUTE)

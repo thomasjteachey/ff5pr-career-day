@@ -3,7 +3,7 @@
 # Which fight stands where, and what each reward is, come from this seed's spoiler: another seed needs another route.
 port web-12345
 seed 12345
-barriers end.12
+barriers end.14
 
 # the WarpShard from the item menu, to the room of the stars (map 656). Career Day refuses it in the crystal rooms, in
 # Karnak Castle, on the canal, in Ronka's outer rooms, on the fleet and in Fork Tower: those are left by their own ways.
@@ -620,16 +620,20 @@ c28,21 -> 553
 leg end The castle and the last stretch
 e31 side=below
 c22,50 side=below -> 554
-c4,11 -> 556
-c4,6 -> 553
-c11,43 -> 562
+c12,7 -> 560
+e40 side=below -> fight, bit +172
+a23,8 side=below -> bit +197, bit +199
+c24,3 -> 557
+c9,6 -> 553
+c33,43 -> 561
 c4,5 -> 553
 c22,44 side=below -> 563
-c6,7 -> bit +199
 c6,7 -> fight
 c5,5 -> 564
 c10,8 -> 652
 c22,30 secs=1200 -> fight
+
+leg void The portals to the last battle
 c22,11 -> 565
 c22,18 -> 566
 c28,3 -> 567
