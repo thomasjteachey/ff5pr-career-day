@@ -54,7 +54,7 @@
   {"party": 477, "name": "Grand Mummy", "key": "MSG_MON_NAME_82"},
   {"party": 480, "name": "Mecha Head", "key": "MSG_MON_NAME_245"},
   {"party": 491, "name": "Bandercoeurl", "key": "MSG_MON_NAME_203"},
-  {"party": 492, "name": "Liquid Flame", "key": "MSG_MON_NAME_274", "n": 2},
+  {"party": 492, "name": "Portal boss", "monster": 381, "n": 2},
   {"party": 493, "name": "Kuza Beast", "key": "MSG_MON_NAME_79"},
   {"party": 494, "name": "Soul Cannon", "key": "MSG_MON_NAME_146", "n": 2},
   {"party": 438, "name": "Shinryu", "key": "MSG_MON_NAME_123"},
