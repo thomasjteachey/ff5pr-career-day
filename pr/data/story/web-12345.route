@@ -70,9 +70,14 @@ c8,11 -> 69
 # first a lost fight: the party at 1 HP, its commands left alone; the Game Over menu's Load, then the same boss again
 do keepalive off
 do fights on
-do fixture hurt party 1 0
 do fights case fall
 do snesev play fall e4 secs=240
+# The event can restore field HP. Set up the loss on the four battle units instead.
+do until battle phase Play 90 every 0.5
+do unithp p0 1 0
+do unithp p1 1 0
+do unithp p2 1 0
+do unithp p3 1 0
 do until game over menu: [A-Z] 300 check fights menu every 1
 do sleep 8
 do until game over menu: none 90 check fights menu load every 1

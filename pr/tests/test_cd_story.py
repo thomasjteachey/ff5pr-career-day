@@ -9,6 +9,16 @@ import cd_story as cd  # noqa: E402
 
 
 class StoryTest(unittest.TestCase):
+    def test_loss_is_prepared_in_battle_before_the_game_over_load(self):
+        route = cd.story.Route.read(cd.ROUTE)
+        doc = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="water")
+        steps = doc["runs"][0]["requests"][1]["steps"]
+        i = steps.index("snesev play fall e4 secs=240")
+        self.assertEqual(steps[i + 1], "until battle phase Play 90 every 0.5")
+        self.assertEqual(steps[i + 2:i + 6], [f"unithp p{n} 1 0" for n in range(4)])
+        self.assertIn("check fights menu every", steps[i + 6])
+        self.assertIn("check fights menu load", steps[i + 8])
+
     def test_title_loads_the_last_field_save_but_never_saves_over_it(self):
         route = cd.story.Route.read(cd.ROUTE)
         doc = cd.story.batch("test", route, [], ["load SLOT"], [], "shots", {}, first="void")
