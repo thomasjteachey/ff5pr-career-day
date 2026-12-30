@@ -120,11 +120,38 @@ namespace CareerDay
     {
         public CareerDayRunner(IntPtr ptr) : base(ptr) { }
 
+        static SnesEventPackage bound;
+
+        // Tycoon's southbound step is also a floor transition. Starting the portcullis
+        // after the seed event lets a held direction move onto the closed gate's layer.
+        // Give the native action the step and let the kit run the seed flags afterwards.
+        // Rebind on seed changes so already generated ports get the same behavior.
+        static void BindTycoonGate(SnesEventPackage package)
+        {
+            if (package == bound) return;
+            bound = package;
+            if (package == null || !package.Maps.TryGetValue(72, out var map)) return;
+            var room = map.PrRooms.Find(r => r.Id == 70);
+            if (room == null) return;
+            for (int tile = 154; tile <= 156; tile++)
+            {
+                if (!room.Shows.TryGetValue(tile, out var show) || show.Script != "sc_map_20050_gate_2" ||
+                    !show.Events.SetEquals(new[] { 686 })) continue;
+                room.Gates[tile] = show.Events;
+                room.Shows.Remove(tile);
+                // The guard and his interaction object still need the room script
+                // when their conversation calls the same opening event.
+                room.Shows.TryAdd(101, show);
+                room.Shows.TryAdd(163, show);
+            }
+        }
+
         void Update()
         {
             try
             {
                 Plugin.Features?.Update();
+                BindTycoonGate(SnesEventRunner.Package);
                 CdSeeds.Update();
                 if (Plugin.Screen != null) CdRun.Update();
                 if (Plugin.Screen != null && Plugin.Screen.Active) { Plugin.Screen.Poll(); Plugin.Screen.PollJoin(); Plugin.Screen.Update(); }
