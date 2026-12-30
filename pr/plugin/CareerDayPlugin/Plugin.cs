@@ -19,7 +19,7 @@ namespace CareerDay
     public class Plugin : BasePlugin
     {
         public const string Guid = "prmod.cd";
-        public const string Version = "0.1.22";
+        public const string Version = "0.1.23";
         public const string ModFolder = "CareerDay";   // its Magicite folder and its data folder (BepInEx/CareerDay)
         internal static FeatureHost Features;
         internal static ModDataDir Data;
@@ -122,15 +122,26 @@ namespace CareerDay
 
         static SnesEventPackage bound;
 
+        static void BindEvents()
+        {
+            var package = SnesEventRunner.Package;
+            if (package == bound) return;
+            bound = package;
+            if (package == null) return;
+
+            // Use the game's Event state for the whole scene. Otherwise held input
+            // can walk the party away from the position the script restores.
+            // Apply on load so existing seeds get the same behavior as new ones.
+            SnesEventRunner.Dialect.EventState = true;
+            BindTycoonGate(package);
+        }
+
         // Tycoon's southbound step is also a floor transition. Starting the portcullis
         // after the seed event lets a held direction move onto the closed gate's layer.
         // Give the native action the step and let the kit run the seed flags afterwards.
-        // Rebind on seed changes so already generated ports get the same behavior.
         static void BindTycoonGate(SnesEventPackage package)
         {
-            if (package == bound) return;
-            bound = package;
-            if (package == null || !package.Maps.TryGetValue(72, out var map)) return;
+            if (!package.Maps.TryGetValue(72, out var map)) return;
             var room = map.PrRooms.Find(r => r.Id == 70);
             if (room == null) return;
             for (int tile = 154; tile <= 156; tile++)
@@ -151,7 +162,7 @@ namespace CareerDay
             try
             {
                 Plugin.Features?.Update();
-                BindTycoonGate(SnesEventRunner.Package);
+                BindEvents();
                 CdSeeds.Update();
                 if (Plugin.Screen != null) CdRun.Update();
                 if (Plugin.Screen != null && Plugin.Screen.Active) { Plugin.Screen.Poll(); Plugin.Screen.PollJoin(); Plugin.Screen.Update(); }
