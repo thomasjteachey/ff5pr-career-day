@@ -181,7 +181,8 @@ def _roms(profile=LEGACY_BASE, rom=None):
 #     (kit port_ff5.chest_scripts, own_line); a gil reward is the game's own GetItem.
 # 17: doors, gate switches, story objects, vehicle landings and world music follow the seed.
 # 18: the WarpShard timer flags cancel the remaster clock too.
-PORT_VERSION = "18"
+# 19: the events say when a room they warp to is lit (kit ff5_events.LIGHT): it stays black until they have set it up.
+PORT_VERSION = "19"
 
 
 def line_texts(profile):
