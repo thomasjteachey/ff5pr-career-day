@@ -73,8 +73,8 @@ namespace CareerDay
             string seedId = Started != "" ? Started : installed;
             if (seedId == "") seedId = Lib.Active?.Id ?? "";
             // A port from an older Career Day: one already re-ported goes in now (a copy); otherwise the generator
-            // re-ports it in the background (up to two minutes: never in the game's start), and Update takes it in
-            // at the title screen. Until then the game plays the older port.
+            // re-ports it in the background from the title screen on (up to two minutes), and Update takes it in there.
+            // Until then the game plays the older port.
             if (seedId != "" && Setup.Done && !CurrentPort(MagiciteDir.FolderPath(Plugin.ModFolder)))
             {
                 try
@@ -144,20 +144,31 @@ namespace CareerDay
         static Task<string> updating;
         static Seed updatingSeed;
 
-        // a seed's port being made again for this Career Day (StartUpdate)
-        public static bool Updating => updating != null;
+        // a seed's port being made again for this Career Day, or about to be (StartUpdate)
+        public static bool Updating => updatingSeed != null;
 
+        // Only noted here: Update starts the work once the title screen is up, as a seed made there is. The generator's
+        // Python runs in the game's process and sets its working folder; while the game was still starting, that closed
+        // it without an error line (2026-12-26 and 2027-01-01, every start with an older seed).
         static void StartUpdate(Seed seed)
         {
             updatingSeed = seed;
-            Kit.Info($"[cd] seed {seed.Id}'s port is from an older Career Day: porting it again in the background");
-            updating = Task.Run(() => PortFor(seed));
+            Kit.Info($"[cd] seed {seed.Id}'s port is from an older Career Day: to be ported again at the title screen");
         }
 
-        // every frame (CareerDayRunner): a finished re-port goes in at the title screen, where the game takes it in
+        // every frame (CareerDayRunner), at the title screen: an older port is made again in the background, and goes in
+        // when it's finished
         public static void Update()
         {
-            if (updating == null || !updating.IsCompleted || !LivePort.Possible) return;
+            if (updatingSeed == null || !LivePort.Possible) return;
+            if (updating == null)
+            {
+                var older = updatingSeed;
+                Kit.Info($"[cd] porting seed {older.Id} again in the background");
+                updating = Task.Run(() => PortFor(older));
+                return;
+            }
+            if (!updating.IsCompleted) return;
             var job = updating;
             var seed = updatingSeed;
             updating = null;
